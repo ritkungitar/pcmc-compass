@@ -498,6 +498,9 @@ Object.assign(STRINGS.en, {
   savedCsvDone: "Shortlist file downloaded.",
   savedPrintTitle: "My PCMC Compass shortlist",
   savedPrintNote: "Always check official dates and fees before you apply or pay.",
+  savedShare: "Share shortlist",
+  savedShareCopied: "Shortlist link copied. Open it to load these items.",
+  savedSharedToast: "Shortlist loaded from the shared link.",
   guideLinkStates: "Colleges by state",
   footerStates: "Colleges by state",
 });
@@ -510,6 +513,9 @@ Object.assign(STRINGS.hi, {
   savedCsvDone: "शॉर्टलिस्ट फ़ाइल डाउनलोड हो गई।",
   savedPrintTitle: "मेरी PCMC Compass शॉर्टलिस्ट",
   savedPrintNote: "आवेदन या भुगतान से पहले आधिकारिक तारीखें और फ़ीस ज़रूर जाँचें।",
+  savedShare: "शॉर्टलिस्ट शेयर करें",
+  savedShareCopied: "शॉर्टलिस्ट लिंक कॉपी हो गया। इसे खोलने पर ये आइटम लोड होंगे।",
+  savedSharedToast: "शेयर किए लिंक से शॉर्टलिस्ट लोड हो गई।",
   guideLinkStates: "राज्य के हिसाब से कॉलेज",
   footerStates: "राज्य के हिसाब से कॉलेज",
 });

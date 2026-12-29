@@ -21,6 +21,10 @@
     .util-wrap { width: min(920px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
     .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
     .news-meta { font-size: 0.85rem; color: var(--muted); }
+    .news-search { margin: 8px 0 2px; display: flex; }
+    .news-search input { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+    .news-search input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .news-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); text-transform: none; }
     .news-list { display: grid; gap: 10px; }
     .news-item { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
     .news-item h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
@@ -59,6 +63,11 @@
 
     <section aria-labelledby="news-title">
       <h2 id="news-title" data-t="newsTitle">Latest circulars</h2>
+      <div class="news-search">
+        <label class="sr-only" for="news-filter" data-t="searchLabel">Search circulars</label>
+        <input id="news-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Search by exam or portal…" data-t-ph="searchPh" />
+      </div>
+      <p class="news-meta" id="news-count" aria-live="polite"></p>
       <div class="news-list" id="news-list">
         <p class="empty-news" data-t="loading">Loading latest circulars…</p>
       </div>
@@ -102,6 +111,12 @@
         title: "Exam news and official circulars",
         lead: "Short notices collected from official exam portals. Every item opens the official source. Always read the full notice before you act or pay a fee.",
         newsTitle: "Latest circulars",
+        searchLabel: "Search circulars",
+        searchPh: "Search by exam or portal…",
+        countAll: "{n} circulars",
+        countSome: "{n} of {total} circulars",
+        noneMatch: "No circular matches that word. Clear the search to see all circulars.",
+        autoFlag: "Auto-collected",
         portalsTitle: "Official portals we track",
         loading: "Loading latest circulars…",
         empty: "No circulars could be loaded right now. Open the official exam portals below, or check the exam list on the home page.",
@@ -122,6 +137,12 @@
         title: "परीक्षा समाचार और आधिकारिक सर्कुलर",
         lead: "आधिकारिक परीक्षा पोर्टलों से जुटाए छोटे नोटिस। हर आइटम आधिकारिक स्रोत खोलता है। कोई कदम उठाने या फ़ीस भरने से पहले पूरा नोटिस ज़रूर पढ़ें।",
         newsTitle: "नवीनतम सर्कुलर",
+        searchLabel: "सर्कुलर खोजें",
+        searchPh: "परीक्षा या पोर्टल से खोजें…",
+        countAll: "{n} सर्कुलर",
+        countSome: "{total} में से {n} सर्कुलर",
+        noneMatch: "इस शब्द से कोई सर्कुलर नहीं मिला। सभी देखने के लिए सर्च हटाएँ।",
+        autoFlag: "स्वतः जुटाए",
         portalsTitle: "आधिकारिक पोर्टल जिन्हें हम देखते हैं",
         loading: "नवीनतम सर्कुलर आ रहे हैं…",
         empty: "अभी सर्कुलर लोड नहीं हो सके। नीचे दिए आधिकारिक पोर्टल खोलें, या होम पेज की परीक्षा सूची देखें।",
@@ -155,6 +176,7 @@
     function applyLang() {
       document.documentElement.lang = lang === "hi" ? "hi" : "en";
       document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+      document.querySelectorAll("[data-t-ph]").forEach((el) => { el.placeholder = t(el.dataset.tPh); });
       const btn = document.getElementById("lang-toggle");
       if (btn) {
         btn.innerHTML =
@@ -173,30 +195,48 @@
         (meta.source || "");
       const circulars = Array.isArray(data.circulars) ? data.circulars : [];
       const list = document.getElementById("news-list");
+      const countEl = document.getElementById("news-count");
       if (!circulars.length) {
         list.innerHTML = '<p class="empty-news">' + esc(t("empty")) + "</p>";
+        if (countEl) countEl.textContent = "";
       } else {
         const sorted = circulars.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-        list.innerHTML = sorted
-          .map((c) => {
-            const title = c.title || c.name || "Official update";
-            const url = c.url || c.link || "";
-            const portal = c.portal || c.source || "";
-            const date = c.date || "";
-            const summary = c.summary || c.note || "";
-            const link = url
-              ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("open")) + "</a>"
-              : "";
-            return (
-              '<article class="news-item">' +
-              '<span class="news-tag">' + esc(portal) + (date ? " · " + esc(fmt(date) || date) : "") + "</span>" +
-              "<h3>" + esc(title) + "</h3>" +
-              (summary ? '<p class="small muted">' + esc(summary) + "</p>" : "") +
-              (link ? '<p class="small">' + link + "</p>" : "") +
-              "</article>"
-            );
-          })
-          .join("");
+        const q = (document.getElementById("news-filter")?.value || "").trim().toLowerCase();
+        const shown = sorted.filter((c) => {
+          if (!q) return true;
+          const hay = [c.title, c.name, c.portal, c.source, c.summary, c.note].filter(Boolean).join(" ").toLowerCase();
+          return q.split(/\s+/).every((word) => hay.includes(word));
+        });
+        if (countEl) {
+          countEl.textContent = q
+            ? t("countSome").replace("{n}", shown.length).replace("{total}", sorted.length)
+            : t("countAll").replace("{n}", sorted.length);
+        }
+        if (!shown.length) {
+          list.innerHTML = '<p class="empty-news">' + esc(t("noneMatch")) + "</p>";
+        } else {
+          list.innerHTML = shown
+            .map((c) => {
+              const title = c.title || c.name || "Official update";
+              const url = c.url || c.link || "";
+              const portal = c.portal || c.source || "";
+              const date = c.date || "";
+              const summary = c.summary || c.note || "";
+              const flag = c.verified === false ? '<span class="news-flag">' + esc(t("autoFlag")) + "</span>" : "";
+              const link = url
+                ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("open")) + "</a>"
+                : "";
+              return (
+                '<article class="news-item">' +
+                '<span class="news-tag">' + esc(portal) + (date ? " · " + esc(fmt(date) || date) : "") + flag + "</span>" +
+                "<h3>" + esc(title) + "</h3>" +
+                (summary ? '<p class="small muted">' + esc(summary) + "</p>" : "") +
+                (link ? '<p class="small">' + link + "</p>" : "") +
+                "</article>"
+              );
+            })
+            .join("");
+        }
       }
       const portals = Array.isArray(data.portals) ? data.portals : [];
       const grid = document.getElementById("portal-grid");
@@ -225,6 +265,9 @@
       }
     }
 
+    document.getElementById("news-filter").addEventListener("input", () => {
+      if (DATA) render(DATA);
+    });
     document.getElementById("lang-toggle").addEventListener("click", () => {
       lang = lang === "hi" ? "en" : "hi";
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}

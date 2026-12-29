@@ -2210,10 +2210,67 @@ function buildPrintSheet(rows) {
   el.innerHTML = `<h1>${esc(t("savedPrintTitle"))}</h1><p>${rows.length} · ${esc(t("savedPrintNote"))}</p>${items}`;
 }
 
+function encodeShortlist(saved) {
+  try {
+    const json = JSON.stringify({ exam: saved.exam || [], college: saved.college || [], stream: saved.stream || [], course: saved.course || [] });
+    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  } catch {
+    return "";
+  }
+}
+
+function decodeShortlist(code) {
+  try {
+    let b64 = String(code || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const json = decodeURIComponent(escape(atob(b64)));
+    const data = JSON.parse(json);
+    return data && typeof data === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+// Merge a shared shortlist (#shortlist=...) into the local saved items.
+function openShortlistFromHash() {
+  const m = /^#shortlist=(.+)$/.exec(location.hash || "");
+  if (!m) return;
+  let code = m[1];
+  try {
+    code = decodeURIComponent(code);
+  } catch {
+    /* keep raw */
+  }
+  const data = decodeShortlist(code);
+  if (data) {
+    let added = 0;
+    for (const type of ["exam", "college", "stream", "course"]) {
+      const list = Array.isArray(data[type]) ? data[type] : [];
+      for (const raw of list.slice(0, 200)) {
+        const id = String(raw).slice(0, 200);
+        if (id && !state.saved[type].includes(id)) {
+          state.saved[type].push(id);
+          added += 1;
+        }
+      }
+    }
+    if (added) {
+      persistSavedLocal();
+      updateSavedBadge();
+    }
+    activateTab("saved", { updateHash: true, scroll: true });
+    renderSaved();
+    if (added) toast(t("savedSharedToast"), "success");
+  } else {
+    history.replaceState(null, "", `${location.pathname}${location.search}#saved`);
+  }
+}
+
 function setupSavedTools() {
   const copyBtn = $("#saved-copy");
   const csvBtn = $("#saved-csv");
   const printBtn = $("#saved-print");
+  const shareBtn = $("#saved-share");
   copyBtn?.addEventListener("click", async () => {
     const text = shortlistText(savedExportRows());
     let copied = false;
@@ -2251,6 +2308,23 @@ function setupSavedTools() {
     if (!rows.length) return;
     buildPrintSheet(rows);
     window.print();
+  });
+  shareBtn?.addEventListener("click", async () => {
+    if (!totalSaved()) return;
+    const code = encodeShortlist(state.saved);
+    if (!code) return;
+    const url = `${location.origin}${location.pathname}${location.search}#shortlist=${code}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch {
+      /* try the old way below */
+    }
+    if (!copied) copied = copyTextFallback(url);
+    toast(copied ? t("savedShareCopied") : `${t("shareCopyFail")} ${url}`, copied ? "success" : "info");
   });
 }
 
@@ -3430,9 +3504,11 @@ async function init() {
   window.addEventListener("hashchange", () => {
     if (/^#college-/.test(location.hash || "")) openCollegeFromHash();
     else if (/^#state-/.test(location.hash || "")) openStateFromHash();
+    else if (/^#shortlist=/.test(location.hash || "")) openShortlistFromHash();
   });
   openCollegeFromHash();
   openStateFromHash();
+  openShortlistFromHash();
 
   // Homepage CTAs: jump straight into the full colleges directory.
   $$("[data-explore]").forEach((el) => {
