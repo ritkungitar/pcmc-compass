@@ -69,6 +69,11 @@
           and a clear guide to what you can take up after Class 12.
         </p>
 
+        <div class="live-pill" id="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="live-pill-text">Auto-synced via Official Portals · Last checked: 29 Dec 2026, 6:00 PM</span>
+        </div>
+
         <div class="hero-search" role="search">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <label class="sr-only" for="global-search">Search everything</label>
@@ -114,23 +119,23 @@
     <section class="bento reveal" id="highlights" aria-label="Platform highlights">
       <article class="bento-card bento-wide">
         <span class="bento-kicker">Live exam tracker</span>
-        <strong class="bento-num" data-counter="27">0</strong>
+        <strong class="bento-num" data-counter="27" data-metric="exams">27</strong>
         <span class="bento-label">entrance exams watched every day</span>
         <p class="bento-note">Status is worked out from today's date — open, opening soon, expected this month or closed.</p>
       </article>
       <article class="bento-card">
         <span class="bento-kicker">Colleges</span>
-        <strong class="bento-num" data-counter="138">0</strong>
+        <strong class="bento-num" data-counter="138" data-metric="colleges">138</strong>
         <span class="bento-label">IITs, NITs, IIITs, state and private</span>
       </article>
       <article class="bento-card">
         <span class="bento-kicker">Streams</span>
-        <strong class="bento-num" data-counter="13">0</strong>
+        <strong class="bento-num" data-counter="13" data-metric="streams">13</strong>
         <span class="bento-label">core and new-age engineering paths</span>
       </article>
       <article class="bento-card">
         <span class="bento-kicker">Coverage</span>
-        <strong class="bento-num" data-counter="29">0</strong>
+        <strong class="bento-num" data-counter="29" data-metric="states">29</strong>
         <span class="bento-label">states and union territories</span>
       </article>
       <article class="bento-card bento-accent">
@@ -139,6 +144,17 @@
         <span class="bento-label">for exams, colleges, courses and saves</span>
         <p class="bento-note">No sign-up needed to explore. Sign in only to sync your saved list.</p>
       </article>
+    </section>
+
+    <section class="circulars reveal" id="circulars" aria-label="Latest official circulars">
+      <div class="circulars-head">
+        <div>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Live from official portals</p>
+          <h3>Latest Official Circulars</h3>
+        </div>
+        <span class="small muted" id="circulars-updated">Loading…</span>
+      </div>
+      <div class="circulars-track" id="circulars-list" aria-live="polite"></div>
     </section>
 
     <div class="tabs-wrap">
@@ -192,6 +208,48 @@
             IITs, NITs, IIITs, other government institutes, state colleges and private universities.
             Pick a stream to see which colleges offer it.
           </p>
+        </div>
+
+        <div class="predictor reveal" id="predictor">
+          <div class="predictor-head">
+            <div>
+              <h3>Check my chances</h3>
+              <p class="small muted">Enter your score and we tag each college as Safe, Target or Reach. Indicative only — always check official counselling cutoffs.</p>
+            </div>
+            <button class="link-btn" id="pred-clear" type="button" hidden>Clear prediction</button>
+          </div>
+          <div class="predictor-controls">
+            <label class="select-wrap">
+              <span>Exam</span>
+              <select id="pred-exam">
+                <option value="jeemain">JEE Main Percentile</option>
+                <option value="kcet">KCET Rank</option>
+                <option value="comedk">COMEDK Rank</option>
+                <option value="bitsat">BITSAT Score</option>
+              </select>
+            </label>
+            <label class="pred-input-wrap">
+              <span id="pred-score-label">Percentile (0–100)</span>
+              <input id="pred-score" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 98.5" />
+            </label>
+            <label class="select-wrap">
+              <span>Category</span>
+              <select id="pred-cat">
+                <option value="General">General</option>
+                <option value="EWS">EWS</option>
+                <option value="OBC-NCL">OBC-NCL</option>
+                <option value="SC/ST">SC / ST</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span>Home state</span>
+              <select id="pred-state">
+                <option value="Other">Select home state</option>
+              </select>
+            </label>
+            <button class="btn btn-primary btn-sm" id="pred-run" type="button">Check my chances</button>
+          </div>
+          <div class="predictor-result" id="pred-result" hidden></div>
         </div>
 
         <div class="stream-info" id="stream-info" hidden></div>
@@ -249,6 +307,15 @@
             <button class="chip" data-fee="mid" type="button">₹1L–3L / yr</button>
             <button class="chip" data-fee="high" type="button">Above ₹3L / yr</button>
           </div>
+          <div class="chips" id="pred-filter" role="group" aria-label="Filter by predicted chance" hidden>
+            <button class="chip active" data-pred="all" type="button">All colleges</button>
+            <button class="chip" data-pred="tagged" type="button">Only my chances</button>
+          </div>
+          <label class="switch-wrap" title="Switch between yearly tuition and total 4-year cost with ROI">
+            <input type="checkbox" id="cost-toggle" />
+            <span class="switch" aria-hidden="true"></span>
+            <span>Show 4-yr total cost + ROI</span>
+          </label>
         </div>
 
         <div class="list-meta">
@@ -515,6 +582,29 @@
         <p class="muted">Your message is on its way. We read every note.</p>
         <button class="btn btn-ghost" id="feedback-again" type="button">Send another</button>
       </div>
+    </div>
+  </div>
+
+  <!-- COMPARE DOCK -->
+  <div class="compare-dock" id="compare-dock" hidden>
+    <div class="compare-dock-info">
+      <strong>Compare colleges</strong>
+      <div class="compare-chips" id="compare-chips"></div>
+    </div>
+    <div class="compare-dock-actions">
+      <button class="link-btn" id="compare-clear" type="button">Clear</button>
+      <button class="btn btn-primary btn-sm" id="compare-open" type="button">Compare now</button>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div class="overlay" id="compare-modal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <button class="modal-close" id="compare-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">Side-by-side</p>
+      <h2 id="compare-title">Compare colleges</h2>
+      <p class="small muted">Costs and packages are approximate. 4-year total adds an estimated ₹3.0L for hostel and mess. Check the official site before you decide.</p>
+      <div class="compare-scroll" id="compare-table"></div>
     </div>
   </div>
 

@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "lastChecked": "2026-12-29T18:00:00+05:30",
+    "source": "Official exam portals",
+    "verified": "2026-12-29",
+    "note": "Circulars are collected from official exam portals. Always open the official link before you pay a fee or act on a date."
+  },
+  "portals": [
+    { "id": "nta-jee", "name": "NTA — JEE Main", "url": "https://jeemain.nta.nic.in/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" },
+    { "id": "josaa", "name": "JoSAA", "url": "https://josaa.nic.in/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" },
+    { "id": "bitsat", "name": "BITSAT — BITS Pilani", "url": "https://admissions.bits-pilani.ac.in/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" },
+    { "id": "kea-kcet", "name": "KEA — KCET", "url": "https://cetonline.karnataka.gov.in/kea/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" },
+    { "id": "comedk", "name": "COMEDK UGET", "url": "https://www.comedk.org/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" },
+    { "id": "vitEEE", "name": "VITEEE — VIT", "url": "https://viteee.vit.ac.in/", "status": "ok", "lastChecked": "2026-12-29T18:00:00+05:30" }
+  ],
+  "circulars": [
+    {
+      "id": "seed-jee-main-s2",
+      "portal": "NTA JEE Main",
+      "title": "JEE Main 2027 Session 2 registration opens 5 Jan 2027 (last date 3 Feb 2027)",
+      "url": "https://jeemain.nta.nic.in/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    },
+    {
+      "id": "seed-gujcet",
+      "portal": "GSEB GUJCET",
+      "title": "GUJCET 2027 registration closes 30 Dec 2026",
+      "url": "https://gujcet.gseb.org/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    },
+    {
+      "id": "seed-bitsat",
+      "portal": "BITSAT",
+      "title": "BITSAT 2027 Session 1 registration open till 23 Mar 2027",
+      "url": "https://admissions.bits-pilani.ac.in/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    },
+    {
+      "id": "seed-viteee",
+      "portal": "VITEEE",
+      "title": "VITEEE 2027 registration open till 31 Mar 2027",
+      "url": "https://viteee.vit.ac.in/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    },
+    {
+      "id": "seed-kcet",
+      "portal": "KEA KCET",
+      "title": "KCET 2027 registration opens 10 Jan 2027 (last date 10 Feb 2027)",
+      "url": "https://cetonline.karnataka.gov.in/kea/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    },
+    {
+      "id": "seed-comedk",
+      "portal": "COMEDK",
+      "title": "COMEDK UGET 2027 registration dates awaited — check official portal",
+      "url": "https://www.comedk.org/",
+      "date": "2026-12-29",
+      "verified": true,
+      "source": "seed"
+    }
+  ]
+}

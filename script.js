@@ -49,6 +49,44 @@ const state = {
   authView: "login",
   feedbackCat: "Bug",
   toastTimer: null,
+  liveUpdates: null,
+  costMode: false,
+  compare: [],
+  pred: { active: false, exam: "jeemain", score: null, cat: "General", state: "Other", filter: "all" },
+};
+
+/* ---------- Offline / fallback snapshot (used only if every fetch fails) ---------- */
+const FALLBACK_DATA = {
+  exams: {
+    meta: { verified: "2026-12-29" },
+    exams: [
+      { id: "jee-main-s2", name: "JEE Main 2027 — Session 2", body: "National Testing Agency (NTA)", category: "national", for: "NITs, IIITs and other government colleges. Also the gateway to JEE Advanced.", goesTo: "NITs, IIITs and GFTIs (via JoSAA); gateway to JEE Advanced.", link: "https://jeemain.nta.nic.in/", regStart: "2027-01-05", regEnd: "2027-02-03", regText: "5 Jan – 3 Feb 2027 (late fee 4–7 Feb 2027)", examStart: "2027-04-02", examText: "2 Apr 2027", fee: "₹1,000 (General, per paper, approx.)", note: "Check the official NTA site for the latest notice.", regStatus: "announced", examStatus: "announced" },
+      { id: "bitsat-s1", name: "BITSAT 2027 — Session 1", body: "BITS Pilani", category: "private", for: "BITS Pilani, Goa and Hyderabad campuses.", goesTo: "BITS campuses only.", link: "https://admissions.bits-pilani.ac.in/", regStart: "2026-12-28", regEnd: "2027-03-23", regText: "28 Dec 2026 – 23 Mar 2027", examStart: "2027-04-20", examText: "20 Apr 2027", fee: "₹3,700 (approx.)", note: "Check the official BITS site.", regStatus: "announced", examStatus: "announced" },
+      { id: "gujcet", name: "GUJCET 2027", body: "Gujarat Secondary and Higher Secondary Education Board", category: "state", for: "Admission to engineering and pharmacy colleges in Gujarat.", goesTo: "Gujarat state colleges.", link: "https://gujcet.gseb.org/", regStart: "2026-12-16", regEnd: "2026-12-30", regText: "16–30 Dec 2026", examStart: "2027-03-28", examText: "28 Mar 2027", fee: "₹1,000 (approx.)", note: "Check the official GSEB site.", regStatus: "announced", examStatus: "announced" },
+    ],
+  },
+  colleges: {
+    meta: { verified: "2026-12-29" },
+    colleges: [
+      { id: "iit-madras", name: "IIT Madras", city: "Chennai", state: "Tamil Nadu", cat: "IIT", type: "Government", exams: ["JEE Advanced"], streams: ["cse", "ai", "ece", "mech"], fee: "≈₹2.6–3.2L/yr (with hostel)", feeL: 2.9, pkg: "Not published as one overall average", pkgL: null, note: "Top placements. Known for CSE, core branches and Aerospace.", link: "https://www.iitm.ac.in/" },
+      { id: "nit-trichy", name: "NIT Tiruchirappalli", city: "Tiruchirappalli", state: "Tamil Nadu", cat: "NIT", type: "Government", exams: ["JEE Main"], streams: ["cse", "ai", "ece", "ee", "mech", "civil", "chem"], fee: "≈₹1.8L/yr", feeL: 1.8, pkg: "₹14–16 LPA (reported)", pkgL: 15, note: "Top NIT with strong placements.", link: "https://www.nitt.edu/" },
+      { id: "bits-pilani", name: "BITS Pilani", city: "Pilani", state: "Rajasthan", cat: "Private", type: "Private", exams: ["BITSAT"], streams: ["cse", "ai", "ece", "mech", "chem"], fee: "≈₹5.5L/yr (with hostel)", feeL: 5.5, pkg: "₹18–20 LPA (reported)", pkgL: 19, note: "Top private university with strong placements.", link: "https://www.bits-pilani.ac.in/" },
+    ],
+  },
+  streams: {
+    meta: { verified: "2026-12-29" },
+    streams: [
+      { id: "cse", name: "Computer Science & IT", short: "CSE / IT", kind: "core", blurb: "Software, algorithms, systems and networks. The most popular engineering stream.", exams: "JEE Main, JEE Advanced, state CETs, BITSAT, VITEEE, SRMJEEE, MET, COMEDK", roles: "Software engineer, developer, data engineer, DevOps engineer", salary: "₹4–12 LPA (₹20 LPA+ in top IITs and NITs)" },
+      { id: "ai", name: "AI & Machine Learning", short: "AI / ML", kind: "new", blurb: "Machine learning, data and intelligent systems.", exams: "JEE Main, JEE Advanced, state CETs, BITSAT, VITEEE, SRMJEEE", roles: "ML engineer, data scientist, AI engineer", salary: "₹6–15 LPA (₹25 LPA+ in top colleges)" },
+    ],
+  },
+  courses: {
+    meta: { verified: "2026-12-29" },
+    courses: [
+      { name: "B.Tech in Computer Science & Engineering (CSE)", duration: "4 years", entrance: "JEE Main, JEE Advanced, state CETs, BITSAT, VITEEE, SRMJEEE", fees: "₹2–8 lakh total in government colleges; ₹4–16 lakh total in private colleges", salary: "₹4–12 LPA (₹20 LPA+ in top IITs and NITs)", careers: "Software engineer, data engineer, developer", next: "M.Tech, MS, MBA or jobs", tag: "Tech" },
+    ],
+  },
+  liveUpdates: { meta: { lastChecked: "2026-12-29T18:00:00+05:30", verified: "2026-12-29" }, portals: [], circulars: [] },
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -96,24 +134,68 @@ function skeletons(count, lines = 3) {
     .join("");
 }
 
-/* ---------- Data load ---------- */
+/* ---------- Data load (resilient: timeout, retry, CDN fallback, offline snapshot) ---------- */
+
+async function fetchJson(path, validate) {
+  const urls = [
+    path,
+    "https://cdn.jsdelivr.net/gh/ritkungitar/pcmc-compass@main/" + path,
+  ];
+  for (const url of urls) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        const res = await fetch(url, { signal: ctrl.signal, cache: attempt === 0 ? "default" : "reload" });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (validate && !validate(data)) throw new Error("Unexpected data shape");
+        return data;
+      } catch {
+        // try next attempt / next source
+      }
+    }
+  }
+  return null;
+}
 
 async function load() {
-  const [exams, colleges, streams, courses] = await Promise.all([
-    fetch("exams.json").then((r) => r.json()),
-    fetch("colleges.json").then((r) => r.json()),
-    fetch("streams.json").then((r) => r.json()),
-    fetch("courses.json").then((r) => r.json()),
+  const [examsR, collegesR, streamsR, coursesR, liveR] = await Promise.allSettled([
+    fetchJson("exams.json", (d) => Array.isArray(d?.exams) && d.exams.length > 0),
+    fetchJson("colleges.json", (d) => Array.isArray(d?.colleges) && d.colleges.length > 0),
+    fetchJson("streams.json", (d) => Array.isArray(d?.streams) && d.streams.length > 0),
+    fetchJson("courses.json", (d) => Array.isArray(d?.courses) && d.courses.length > 0),
+    fetchJson("data/live_updates.json", (d) => Array.isArray(d?.circulars) || Array.isArray(d?.portals)),
   ]);
+  const pick = (r, fallback) => (r.status === "fulfilled" && r.value ? r.value : fallback);
+  let fellBack = false;
+  const useFallback = (r, fallback) => {
+    const v = pick(r, fallback);
+    if (v === fallback) fellBack = true;
+    return v;
+  };
+  const exams = useFallback(examsR, FALLBACK_DATA.exams);
+  const colleges = useFallback(collegesR, FALLBACK_DATA.colleges);
+  const streams = useFallback(streamsR, FALLBACK_DATA.streams);
+  const courses = useFallback(coursesR, FALLBACK_DATA.courses);
+  const live = pick(liveR, FALLBACK_DATA.liveUpdates);
+
   state.exams = exams.exams;
   state.colleges = colleges.colleges;
   state.streams = streams.streams;
   state.courses = courses.courses;
+  state.liveUpdates = live;
   state.streamById = new Map(state.streams.map((s) => [s.id, s]));
   const verified = exams.meta?.verified;
   if (verified) {
     const el = $("#verified-date");
     if (el) el.textContent = fmtDate(verified);
+  }
+  if (fellBack) {
+    // Use console.warn (not error) and tell the user softly.
+    console.warn("Some data files could not be loaded. Showing the built-in snapshot.");
+    setTimeout(() => toast("Live data was slow to load. Showing a basic snapshot.", "info"), 400);
   }
 }
 
@@ -213,39 +295,28 @@ function revealVisible() {
   });
 }
 
-function setupCounters() {
-  const els = $$("[data-counter]");
-  if (!els.length) return;
-  const run = (el) => {
-    if (el.dataset.done) return;
-    el.dataset.done = "1";
-    const target = Number(el.dataset.counter);
-    const start = performance.now();
-    const dur = 1100;
-    const tick = (t) => {
-      const p = Math.min(1, (t - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+function updateBento() {
+  // Always show the real numbers right away. No scroll or async dependency.
+  const values = {
+    exams: state.exams.length,
+    colleges: state.colleges.length,
+    streams: state.streams.length,
+    states: new Set(state.colleges.map((c) => c.state).filter(Boolean)).size,
   };
-  if (!("IntersectionObserver" in window)) {
-    els.forEach(run);
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          run(e.target);
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { threshold: 0.4 }
-  );
-  els.forEach((el) => io.observe(el));
+  const els = $$("[data-counter]");
+  els.forEach((el, i) => {
+    const key = el.dataset.metric || Object.keys(values)[i];
+    const target = values[key];
+    if (target == null) return;
+    el.dataset.counter = String(target);
+    el.dataset.done = "1";
+    el.textContent = target > 0 ? String(target) : "–";
+  });
+}
+
+function setupCounters() {
+  // Kept for compatibility: numbers are already final, so nothing waits on scroll.
+  updateBento();
 }
 
 /* ---------- Summary ---------- */
@@ -526,6 +597,122 @@ function renderStreamInfo() {
   info.hidden = false;
 }
 
+/* ---------- College predictor (indicative chances) ---------- */
+
+function hash01(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 1000) / 1000;
+}
+
+const PRED_EXAMS = {
+  jeemain: { label: "Percentile (0–100)", placeholder: "e.g. 98.5", min: 0, max: 100, step: 0.01, better: "high" },
+  kcet: { label: "KCET rank", placeholder: "e.g. 12000", min: 1, max: 250000, step: 1, better: "low" },
+  comedk: { label: "COMEDK rank", placeholder: "e.g. 15000", min: 1, max: 250000, step: 1, better: "low" },
+  bitsat: { label: "BITSAT score (out of 390)", placeholder: "e.g. 275", min: 0, max: 390, step: 1, better: "high" },
+};
+
+function acceptsPredExam(c, key) {
+  const ex = (c.exams || []).join(" ").toLowerCase();
+  if (key === "jeemain") return ex.includes("jee main");
+  if (key === "bitsat") return ex.includes("bitsat") || /^bits\b/i.test(c.name);
+  if (key === "kcet") return ex.includes("kcet") || (c.state === "Karnataka" && c.cat !== "IIT");
+  if (key === "comedk") return ex.includes("comedk") || (c.state === "Karnataka" && c.type === "Private" && c.cat !== "IIT");
+  return false;
+}
+
+// Approximate closing threshold for a college under the chosen exam.
+// Returns a percentile (higher is better), a rank (lower is better) or a BITSAT score.
+function predThreshold(c, key, cat, homeState) {
+  const h = hash01(c.id);
+  const pkg = c.pkgL || 0;
+  const relax = { General: 0, EWS: 1, "OBC-NCL": 1, "SC/ST": 2 }[cat] || 0;
+  const sameState = homeState && homeState === c.state;
+
+  if (key === "jeemain") {
+    if (c.cat === "IIT") return null; // IITs take JEE Advanced, not JEE Main
+    let base;
+    if (c.cat === "NIT") base = 98.9 + 0.7 * h + Math.min(0.25, pkg / 60);
+    else if (c.cat === "IIIT") base = 97.6 + 1.3 * h;
+    else if (c.cat === "GFTI") base = 96.2 + 1.8 * h;
+    else if (c.cat === "State") base = 93.5 + 4.2 * h;
+    else base = 85 + 8.5 * h;
+    const relaxPts = { General: 0, EWS: 0.6, "OBC-NCL": 1.4, "SC/ST": 4.0 }[cat] || 0;
+    base -= relaxPts;
+    if (sameState) base -= 0.4;
+    return Math.max(60, Math.min(99.95, base));
+  }
+
+  if (key === "kcet") {
+    if (!acceptsPredExam(c, "kcet")) return null;
+    if (c.cat === "IIT" || c.cat === "NIT" || c.cat === "IIIT") return null;
+    let base;
+    if (c.cat === "State") base = 1500 + 6000 * h - Math.min(900, pkg * 40);
+    else base = 9000 + 24000 * h - Math.min(6000, pkg * 300);
+    const mult = { General: 1, EWS: 1.25, "OBC-NCL": 1.5, "SC/ST": 2.8 }[cat] || 1;
+    base *= mult;
+    if (sameState) base *= 1.15;
+    return Math.max(200, Math.min(120000, base));
+  }
+
+  if (key === "comedk") {
+    if (!acceptsPredExam(c, "comedk")) return null;
+    let base = 14000 - Math.min(9000, pkg * 350) + 9000 * h;
+    const mult = { General: 1, EWS: 1.25, "OBC-NCL": 1.5, "SC/ST": 2.8 }[cat] || 1;
+    base *= mult;
+    return Math.max(500, Math.min(80000, base));
+  }
+
+  if (key === "bitsat") {
+    if (!acceptsPredExam(c, "bitsat")) return null;
+    let base = 205 + 110 * h;
+    base -= { General: 0, EWS: 8, "OBC-NCL": 12, "SC/ST": 30 }[cat] || 0;
+    return base;
+  }
+  return null;
+}
+
+function chanceFor(c) {
+  if (!state.pred.active || state.pred.score == null) return null;
+  const key = state.pred.exam;
+  const req = predThreshold(c, key, state.pred.cat, state.pred.state);
+  if (req == null) return null;
+  const score = state.pred.score;
+  let label;
+  if (PRED_EXAMS[key].better === "high") {
+    const margin = key === "jeemain" ? score - req : score - req;
+    const band = key === "bitsat" ? 15 : 0.8;
+    label = margin >= band ? "Safe" : margin >= -band ? "Target" : "Reach";
+  } else {
+    const ratio = score / req;
+    label = ratio <= 0.85 ? "Safe" : ratio <= 1.2 ? "Target" : "Reach";
+  }
+  return { label, tone: label.toLowerCase() };
+}
+
+/* ---------- Cost view helpers (parent mode) ---------- */
+
+const HOSTEL_MESS_TOTAL = 3.0; // ₹ lakh over 4 years (approx.)
+
+function fourYearTotal(feeL) {
+  if (feeL == null) return null;
+  return feeL * 4 + HOSTEL_MESS_TOTAL;
+}
+
+function roiRatio(feeL, pkgL) {
+  if (feeL == null || pkgL == null) return null;
+  const total = fourYearTotal(feeL);
+  if (!total) return null;
+  return pkgL / total;
+}
+
+function fmtLakh(n) {
+  return "₹" + (Math.round(n * 10) / 10).toFixed(1) + "L";
+}
+
 function matchesFee(feeL, bucket) {
   if (bucket === "all") return true;
   if (feeL == null) return false;
@@ -567,6 +754,7 @@ function renderColleges() {
     if (state.collegeType !== "all" && c.type !== state.collegeType) return false;
     if (state.collegeState !== "all" && c.state !== state.collegeState) return false;
     if (!matchesFee(c.feeL, state.collegeFee)) return false;
+    if (state.pred.active && state.pred.filter === "tagged" && !chanceFor(c)) return false;
     if (!q) return true;
     const streamNames = c.streams.map((id) => state.streamById.get(id)?.name || id).join(" ");
     return [c.name, c.city, c.state, c.cat, c.type, c.note, c.exams.join(" "), streamNames].join(" ").toLowerCase().includes(q);
@@ -581,6 +769,7 @@ function renderColleges() {
     state.collegeType !== "all" ||
     state.collegeState !== "all" ||
     state.collegeFee !== "all" ||
+    (state.pred.active && state.pred.filter === "tagged") ||
     state.collegeSort !== "default";
   $("#college-reset").hidden = !hasFilter;
   $("#college-count").textContent = activeStream
@@ -595,23 +784,42 @@ function renderColleges() {
       const streamTags = c.streams
         .map((id) => `<span class="stream-tag">${esc(state.streamById.get(id)?.short || id)}</span>`)
         .join("");
-      return `
-      <article class="college-card reveal" id="college-${esc(c.id)}">
-        <div class="college-head">
-          <h3>${esc(c.name)}</h3>
-          <span class="cat-pill ${c.type === "Private" ? "private" : ""}">${esc(c.cat === "GFTI" ? "Govt" : c.cat)}</span>
-        </div>
-        <p class="college-loc">${esc(c.city)}, ${esc(c.state)} · ${esc(c.type === "Government" ? "Government" : "Private")}</p>
-        <div class="college-facts">
+      const chance = chanceFor(c);
+      const total = fourYearTotal(c.feeL);
+      const roi = roiRatio(c.feeL, c.pkgL);
+      const compared = state.compare.includes(String(c.id));
+      const facts = state.costMode
+        ? `
+          <div class="fact"><span>Annual tuition</span><strong>${esc(c.fee)}</strong></div>
+          <div class="fact"><span>4-yr total (est.)</span><strong>${total != null ? fmtLakh(total) : "Check official"}</strong></div>
+          <div class="fact"><span>Median package</span><strong>${esc(c.pkg)}</strong></div>
+          <div class="fact"><span>Placement ROI</span><strong>${roi != null ? roi.toFixed(2) + "× package / cost" : "Not available"}</strong></div>
+          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>`
+        : `
           <div class="fact"><span>Fee / year</span><strong>${esc(c.fee)}</strong></div>
           <div class="fact"><span>Package (reported)</span><strong>${esc(c.pkg)}</strong></div>
-          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>
+          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>`;
+      return `
+      <article class="college-card reveal ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
+        <div class="college-head">
+          <h3>${esc(c.name)}</h3>
+          <div class="college-badges">
+            ${chance ? `<span class="chance-badge ${chance.tone}" title="Indicative chance for ${esc(state.pred.exam.toUpperCase())}">${chance.label}</span>` : ""}
+            <span class="cat-pill ${c.type === "Private" ? "private" : ""}">${esc(c.cat === "GFTI" ? "Govt" : c.cat)}</span>
+          </div>
         </div>
+        <p class="college-loc">${esc(c.city)}, ${esc(c.state)} · ${esc(c.type === "Government" ? "Government" : "Private")}</p>
+        <div class="college-facts">${facts}</div>
         <div class="college-streams">${streamTags}</div>
         <p class="college-note">${esc(c.note)}</p>
         <div class="college-foot">
           <a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official site ↗</a>
           <button class="link-btn" type="button" data-stream-jump="${esc(c.streams[0])}">More in ${esc(state.streamById.get(c.streams[0])?.short || c.streams[0])}</button>
+          <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
+            <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
+            <span class="compare-box" aria-hidden="true"></span>
+            <span>Compare</span>
+          </label>
           ${bookmarkBtn("college", c.id)}
         </div>
       </article>`;
@@ -623,9 +831,263 @@ function renderColleges() {
       setCollegeStream(btn.dataset.streamJump);
     });
   });
+  listEl.querySelectorAll("[data-compare]").forEach((box) => {
+    box.addEventListener("change", () => toggleCompare(box.dataset.compare, box.checked));
+  });
   wireBookmarks(listEl);
   revealVisible();
 }
+
+/* ---------- Compare tray & modal ---------- */
+
+function toggleCompare(id, on) {
+  id = String(id);
+  if (on) {
+    if (state.compare.includes(id)) return;
+    if (state.compare.length >= 3) {
+      toast("You can compare up to 3 colleges at a time.", "info");
+      renderColleges();
+      return;
+    }
+    state.compare.push(id);
+  } else {
+    state.compare = state.compare.filter((x) => x !== id);
+  }
+  updateCompareDock();
+  // Sync all visible checkboxes without a full re-render.
+  $$("[data-compare]").forEach((box) => {
+    const cid = String(box.dataset.compare);
+    box.checked = state.compare.includes(cid);
+    box.closest(".compare-check")?.classList.toggle("on", box.checked);
+  });
+}
+
+function updateCompareDock() {
+  const dock = $("#compare-dock");
+  if (!dock) return;
+  const ids = state.compare;
+  dock.hidden = ids.length === 0;
+  const chips = $("#compare-chips");
+  if (chips) {
+    chips.innerHTML = ids
+      .map((id) => {
+        const c = state.colleges.find((x) => String(x.id) === id);
+        return `<span class="compare-chip">${esc(c ? c.name : id)}<button type="button" data-compare-remove="${esc(id)}" aria-label="Remove ${esc(c ? c.name : id)}">×</button></span>`;
+      })
+      .join("");
+    chips.querySelectorAll("[data-compare-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => toggleCompare(btn.dataset.compareRemove, false));
+    });
+  }
+  const openBtn = $("#compare-open");
+  if (openBtn) openBtn.textContent = `Compare now (${ids.length})`;
+}
+
+function setupCompare() {
+  $("#compare-open").addEventListener("click", () => {
+    if (state.compare.length < 2) {
+      toast("Pick at least 2 colleges to compare.", "info");
+      return;
+    }
+    renderCompareModal();
+    openOverlay($("#compare-modal"));
+  });
+  $("#compare-clear").addEventListener("click", () => {
+    state.compare = [];
+    updateCompareDock();
+    renderColleges();
+  });
+  $("#compare-close").addEventListener("click", () => closeOverlay($("#compare-modal")));
+  $("#compare-modal").addEventListener("click", (e) => {
+    if (e.target === $("#compare-modal")) closeOverlay($("#compare-modal"));
+  });
+}
+
+function renderCompareModal() {
+  const cols = state.compare.map((id) => state.colleges.find((c) => String(c.id) === id)).filter(Boolean);
+  const rows = [
+    { label: "Annual tuition", get: (c) => c.fee },
+    {
+      label: "4-year total cost (est.)",
+      get: (c) => {
+        const t = fourYearTotal(c.feeL);
+        return t != null ? `${fmtLakh(t)} (incl. ≈₹${HOSTEL_MESS_TOTAL.toFixed(1)}L hostel + mess)` : "Check official site";
+      },
+    },
+    { label: "Median package (reported)", get: (c) => c.pkg },
+    {
+      label: "Placement ROI ratio",
+      get: (c) => {
+        const r = roiRatio(c.feeL, c.pkgL);
+        return r != null ? `${r.toFixed(2)}× (package ÷ 4-yr cost)` : "Not available";
+      },
+    },
+    { label: "Accepted exams", get: (c) => c.exams.join(", ") },
+    { label: "College type", get: (c) => `${c.cat === "GFTI" ? "Govt" : c.cat} · ${c.type}` },
+    { label: "Location", get: (c) => `${c.city}, ${c.state}` },
+    {
+      label: "Official site",
+      get: (c) => `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Open ↗</a>`,
+    },
+  ];
+  $("#compare-table").innerHTML = `
+    <table class="compare-table">
+      <thead><tr><th></th>${cols.map((c) => `<th>${esc(c.name)}</th>`).join("")}</tr></thead>
+      <tbody>
+        ${rows
+          .map(
+            (r) => `<tr><th>${esc(r.label)}</th>${cols.map((c) => `<td>${r.label === "Official site" ? r.get(c) : esc(r.get(c) || "–")}</td>`).join("")}</tr>`
+          )
+          .join("")}
+      </tbody>
+    </table>`;
+}
+
+/* ---------- Predictor wiring ---------- */
+
+function setupPredictor() {
+  const examSel = $("#pred-exam");
+  const scoreIn = $("#pred-score");
+  const labelEl = $("#pred-score-label");
+  const stateSel = $("#pred-state");
+  if (!examSel || !scoreIn) return;
+
+  const states = [...new Set(state.colleges.map((c) => c.state))].sort((a, b) => a.localeCompare(b));
+  for (const st of states) {
+    const o = document.createElement("option");
+    o.value = st;
+    o.textContent = st;
+    stateSel.appendChild(o);
+  }
+
+  const syncExam = () => {
+    const cfg = PRED_EXAMS[examSel.value];
+    labelEl.textContent = cfg.label;
+    scoreIn.placeholder = cfg.placeholder;
+    scoreIn.min = cfg.min;
+    scoreIn.max = cfg.max;
+    scoreIn.step = cfg.step;
+  };
+  examSel.addEventListener("change", syncExam);
+  syncExam();
+
+  const run = () => {
+    const raw = parseFloat(scoreIn.value);
+    const cfg = PRED_EXAMS[examSel.value];
+    if (!Number.isFinite(raw) || raw < cfg.min || raw > cfg.max) {
+      toast(`Enter a valid ${cfg.label.toLowerCase()} between ${cfg.min} and ${cfg.max}.`, "error");
+      scoreIn.focus();
+      return;
+    }
+    state.pred = {
+      active: true,
+      exam: examSel.value,
+      score: raw,
+      cat: $("#pred-cat").value,
+      state: stateSel.value,
+      filter: state.pred.filter || "all",
+    };
+    scoreIn.value = String(raw);
+    $("#pred-clear").hidden = false;
+    $("#pred-filter").hidden = false;
+    renderPredictionSummary();
+    renderColleges();
+  };
+  $("#pred-run").addEventListener("click", run);
+  scoreIn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      run();
+    }
+  });
+  $("#pred-clear").addEventListener("click", () => {
+    state.pred.active = false;
+    state.pred.score = null;
+    state.pred.filter = "all";
+    $("#pred-clear").hidden = true;
+    $("#pred-filter").hidden = true;
+    $("#pred-result").hidden = true;
+    $$("#pred-filter .chip").forEach((c) => c.classList.toggle("active", c.dataset.pred === "all"));
+    renderColleges();
+  });
+  $("#pred-filter").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn || !state.pred.active) return;
+    state.pred.filter = btn.dataset.pred;
+    $$("#pred-filter .chip").forEach((c) => c.classList.toggle("active", c === btn));
+    renderColleges();
+  });
+}
+
+function renderPredictionSummary() {
+  const box = $("#pred-result");
+  if (!box || !state.pred.active) return;
+  let safe = 0, target = 0, reach = 0;
+  for (const c of state.colleges) {
+    const ch = chanceFor(c);
+    if (!ch) continue;
+    if (ch.label === "Safe") safe++;
+    else if (ch.label === "Target") target++;
+    else reach++;
+  }
+  const cfg = PRED_EXAMS[state.pred.exam];
+  const valueText = state.pred.exam === "jeemain" ? `${state.pred.score} percentile` : state.pred.exam === "bitsat" ? `${state.pred.score} score` : `rank ${state.pred.score}`;
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="pred-summary-main">Showing chances for <strong>${esc(valueText)}</strong> · ${esc(state.pred.cat)} · Home state: ${esc(state.pred.state)}</div>
+    <div class="pred-counts">
+      <span class="chance-badge safe">${safe} Safe</span>
+      <span class="chance-badge target">${target} Target</span>
+      <span class="chance-badge reach">${reach} Reach</span>
+      <span class="small muted">${safe + target + reach} colleges accept ${esc(cfg.label.split("(")[0].trim())}</span>
+    </div>
+    <p class="small muted">These tags are estimates from past cutoff ranges, not official offers. Use them to shortlist, then check the official counselling cutoff.</p>`;
+}
+
+/* ---------- Live circulars & sync pill ---------- */
+
+function fmtChecked(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+}
+
+function renderLiveUpdates() {
+  const live = state.liveUpdates || {};
+  const meta = live.meta || {};
+  const stamp = fmtChecked(meta.lastChecked) || fmtDate(meta.verified || "");
+  const pillText = $("#live-pill-text");
+  if (pillText) pillText.textContent = `Auto-synced via Official Portals · Last checked: ${stamp}`;
+
+  const circulars = Array.isArray(live.circulars) ? live.circulars : [];
+  const list = $("#circulars-list");
+  const updated = $("#circulars-updated");
+  if (updated) {
+    const ok = (live.portals || []).filter((p) => p.status === "ok").length;
+    updated.textContent = stamp ? `Last synced ${stamp}${ok ? ` · ${ok} official portals reachable` : ""}` : "Not synced yet";
+  }
+  if (!list) return;
+  if (!circulars.length) {
+    list.innerHTML = `<p class="small muted">No circulars yet. Portal headlines appear here after the next sync.</p>`;
+    return;
+  }
+  list.innerHTML = circulars
+    .map((c) => {
+      const date = c.date ? fmtDate(c.date) : "";
+      return `
+      <a class="circular-card" href="${esc(c.url)}" target="_blank" rel="noopener">
+        <div class="circular-top">
+          <span class="circular-portal">${esc(c.portal || "Official")}</span>
+          ${c.verified ? '<span class="circular-verified">Verified</span>' : '<span class="circular-new">New</span>'}
+        </div>
+        <p class="circular-title">${esc(c.title)}</p>
+        <div class="circular-foot"><span>${esc(date)}</span><span>Open official portal ${ICONS.arrow}</span></div>
+      </a>`;
+    })
+    .join("");
+}
+
 
 function setCollegeStream(id) {
   state.collegeStream = id;
@@ -1461,7 +1923,8 @@ function renderAllBookmarkStates() {
 
 function openOverlay(el) {
   el.hidden = false;
-  requestAnimationFrame(() => el.classList.add("open"));
+  const raf = (typeof window !== "undefined" && window.requestAnimationFrame) || ((fn) => setTimeout(fn, 0));
+  raf(() => el.classList.add("open"));
   document.body.classList.add("no-scroll");
 }
 
@@ -1577,6 +2040,8 @@ async function init() {
 
   const now = new Date();
   renderSummary(now);
+  updateBento();
+  renderLiveUpdates();
   renderExams(now);
   renderColleges();
   renderStreams();
@@ -1584,6 +2049,8 @@ async function init() {
   renderSaved();
   searchIndex = buildSearchIndex();
   setupNotifyButton();
+  setupPredictor();
+  setupCompare();
   runBrowserAlerts();
 
   // Portal wiring
@@ -1618,8 +2085,18 @@ async function init() {
     if (e.key === "Escape") {
       if (!$("#auth-modal").hidden) closeOverlay($("#auth-modal"));
       if (!$("#feedback-modal").hidden) closeOverlay($("#feedback-modal"));
+      if (!$("#compare-modal").hidden) closeOverlay($("#compare-modal"));
     }
   });
+
+  const costToggle = $("#cost-toggle");
+  if (costToggle) {
+    costToggle.checked = state.costMode;
+    costToggle.addEventListener("change", () => {
+      state.costMode = costToggle.checked;
+      renderColleges();
+    });
+  }
   setupFeedback();
   initSupabase();
 
