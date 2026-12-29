@@ -3537,13 +3537,33 @@ async function init() {
     const wrap = $(".tabs-wrap");
     if (wrap) setTimeout(() => wrap.scrollIntoView({ block: "start" }), 350);
   }
+  // Deep link from /guides/ branch cards: /#stream-<id> opens the directory with that stream filter.
+  function openStreamFromHash() {
+    const m = /^#stream-([a-z0-9-]+)$/.exec(location.hash || "");
+    if (!m) return;
+    const id = m[1];
+    const stream = state.streamById.get(id);
+    if (!stream) return;
+    activateTab("colleges", { updateHash: false, scroll: false });
+    resetCollegeFilters({ render: false });
+    state.collegeStream = id;
+    const sel = $("#college-stream");
+    if (sel) sel.value = id;
+    const heading = $("#college-heading");
+    if (heading) heading.textContent = `Colleges for ${stream.name}`;
+    refreshColleges();
+    const wrap = $(".tabs-wrap");
+    if (wrap) setTimeout(() => wrap.scrollIntoView({ block: "start" }), 350);
+  }
   window.addEventListener("hashchange", () => {
     if (/^#college-/.test(location.hash || "")) openCollegeFromHash();
     else if (/^#state-/.test(location.hash || "")) openStateFromHash();
+    else if (/^#stream-/.test(location.hash || "")) openStreamFromHash();
     else if (/^#shortlist=/.test(location.hash || "")) openShortlistFromHash();
   });
   openCollegeFromHash();
   openStateFromHash();
+  openStreamFromHash();
   openShortlistFromHash();
 
   // Homepage CTAs: jump straight into the full colleges directory.

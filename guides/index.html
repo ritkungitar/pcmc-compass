@@ -38,6 +38,8 @@
     .branch-card dl { margin: 0; display: grid; gap: 4px; }
     .branch-card dt { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .branch-card dd { margin: 0 0 4px; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
+    .branch-link { margin-top: 4px; color: var(--brand); font-weight: 600; font-size: 0.86rem; text-decoration: none; }
+    .branch-link:hover, .branch-link:focus-visible { text-decoration: underline; }
     .note-strip { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
     .guide-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
     .guide-nav a { font-size: 0.82rem; line-height: 1.2; padding: 7px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-2); text-decoration: none; background: var(--surface); }
@@ -676,21 +678,25 @@
       }).join("");
     }
 
+    const BRANCH_STREAM = { cse: "cse", aiml: "ai", ece: "ece", eee: "ee", mech: "mech", civil: "civil", chem: "chem", aero: "aero", biotech: "bio" };
+
     function renderBranches() {
       const el = document.getElementById("branch-grid");
       if (!el) return;
       const labels = lang === "hi"
-        ? { study: "क्या पढ़ेंगे", jobs: "नौकरियाँ", pay: "शुरुआती वेतन (अंदाज़ा)", fit: "किसके लिए सही" }
-        : { study: "What you study", jobs: "Typical jobs", pay: "Starting pay (rough guide)", fit: "Who should pick it" };
+        ? { study: "क्या पढ़ेंगे", jobs: "नौकरियाँ", pay: "शुरुआती वेतन (अंदाज़ा)", fit: "किसके लिए सही", link: "इस ब्रांच के कॉलेज देखें →" }
+        : { study: "What you study", jobs: "Typical jobs", pay: "Starting pay (rough guide)", fit: "Who should pick it", link: "See colleges for this branch →" };
       el.innerHTML = BRANCHES.map((b) => {
         const d = b[lang] || b.en;
+        const stream = BRANCH_STREAM[b.id];
+        const link = stream ? '<a class="branch-link" href="../#stream-' + stream + '">' + labels.link + "</a>" : "";
         return (
           '<article class="branch-card"><h3>' + d.name + "</h3><dl>" +
           "<dt>" + labels.study + "</dt><dd>" + d.study + "</dd>" +
           "<dt>" + labels.jobs + "</dt><dd>" + d.jobs + "</dd>" +
           "<dt>" + labels.pay + "</dt><dd>" + d.pay + "</dd>" +
           "<dt>" + labels.fit + "</dt><dd>" + d.fit + "</dd>" +
-          "</dl></article>"
+          "</dl>" + link + "</article>"
         );
       }).join("");
     }
