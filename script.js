@@ -3192,12 +3192,20 @@ async function init() {
       state.colleges.find((c) => String(c.id) === slug) ||
       state.remoteColleges.rows.find((c) => String(c.id) === slug) ||
       null;
-    if (!target && state.supabase && !state.remoteColleges.disabled) {
-      try {
-        const { data } = await state.supabase.from("colleges").select(COLLEGE_COLUMNS).eq("slug", slug).maybeSingle();
-        if (data) target = collegeFromRow(data);
-      } catch {
-        /* not found */
+    if (!target) {
+      // Fresh page load: the Supabase client is imported asynchronously. Wait for it.
+      let waited = 0;
+      while (!state.supabase && !state.remoteColleges.disabled && waited < 8000) {
+        await new Promise((r) => setTimeout(r, 250));
+        waited += 250;
+      }
+      if (state.supabase && !state.remoteColleges.disabled) {
+        try {
+          const { data } = await state.supabase.from("colleges").select(COLLEGE_COLUMNS).eq("slug", slug).maybeSingle();
+          if (data) target = collegeFromRow(data);
+        } catch {
+          /* not found */
+        }
       }
     }
     if (!target) return;
