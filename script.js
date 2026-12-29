@@ -741,7 +741,9 @@ function renderStreamInfo() {
     info.hidden = true;
     return;
   }
-  const count = state.colleges.filter((c) => c.streams.includes(s.id)).length;
+  const count = state.remoteColleges.active
+    ? state.remoteColleges.total || 0
+    : state.colleges.filter((c) => c.streams.includes(s.id)).length;
   info.innerHTML = `
     <h3>${esc(s.name)}</h3>
     <p class="stream-blurb">${esc(s.blurb)}</p>
@@ -972,8 +974,42 @@ function feeTextFor(c) {
   return `≈₹${fmtRupees(min ?? max)}/yr`;
 }
 
+// Derive stream ids from course names when an imported college has no streams array yet.
+// Keep this in sync with scripts/backfill-streams.mjs.
+function streamsForCourse(name) {
+  const s = String(name || "").toLowerCase();
+  const out = new Set();
+  if (/artificial intelligence|machine learning|\bai\b|\bml\b|data science|data engineering/.test(s)) out.add("ai");
+  if (/cyber|information security/.test(s)) out.add("cyber");
+  if (/robotic|mechatronic/.test(s)) out.add("robotics");
+  if (/aeronautic|aerospace|avionic/.test(s)) out.add("aero");
+  if (/biotech|bio[- ]?technology|biomedical|bio[- ]?medical|bioinformatics|biological/.test(s)) out.add("bio");
+  if (/chemical|petrochemical|polymer/.test(s)) out.add("chem");
+  if (/civil|construction/.test(s)) out.add("civil");
+  if (/mechanical|automobile|automotive/.test(s)) out.add("mech");
+  if (/energy|renewable|solar/.test(s)) out.add("energy");
+  if (/mathematic/.test(s)) out.add("math");
+  const eee = /electrical\s*(and|&)\s*electronics|electronics\s*(and|&)\s*electrical/.test(s);
+  if (eee) out.add("ee");
+  else if (/electrical|power system|power engineering/.test(s)) out.add("ee");
+  if (!eee && /electronics|communication|telecommunication|vlsi|embedded|instrumentation/.test(s)) out.add("ece");
+  if (/computer science|computer engineering|computer technology|information technology|software engineering|computer application|\bcomputer\b/.test(s)) out.add("cse");
+  return [...out];
+}
+
+function deriveStreamsFromCourses(courses) {
+  const list = Array.isArray(courses) ? courses : [];
+  const out = new Set();
+  for (const c of list) {
+    const name = typeof c === "string" ? c : c?.name || "";
+    for (const id of streamsForCourse(name)) out.add(id);
+  }
+  return [...out];
+}
+
 function collegeFromRow(r) {
   const m = r.meta || {};
+  const rowStreams = Array.isArray(m.streams) && m.streams.length ? m.streams : deriveStreamsFromCourses(m.courses);
   return {
     id: r.slug || m.id || String(r.id),
     name: r.name || m.name || "College",
@@ -982,7 +1018,7 @@ function collegeFromRow(r) {
     cat: m.cat || (r.type === "Government" ? "GFTI" : r.type === "Private" ? "Private" : r.type || ""),
     type: m.type || r.type || "",
     exams: Array.isArray(r.exam_accepted) && r.exam_accepted.length ? r.exam_accepted : m.exams || [],
-    streams: Array.isArray(m.streams) ? m.streams : [],
+    streams: rowStreams,
     fee: m.fee || "",
     feeL: typeof m.feeL === "number" ? m.feeL : r.annual_fee_min != null ? r.annual_fee_min / 100000 : null,
     feeMin: r.annual_fee_min,
@@ -1206,9 +1242,7 @@ function renderColleges() {
   const displayRows = pinned ? [pinned, ...rows] : rows;
   const shown = displayRows.length;
   const totalText = Math.max(total, shown).toLocaleString("en-IN");
-  const countText = remote
-    ? t("showingOfEst", { shown, total: totalText })
-    : t("showingOf", { shown, total: totalText });
+  const countText = t("showingOf", { shown, total: totalText });
   $("#college-count").textContent = activeStream ? `${countText} · ${activeStream.name}` : countText;
   $("#college-empty").hidden = rows.length !== 0;
 
@@ -1269,8 +1303,9 @@ async function loadRemoteColleges({ append = false } = {}) {
   const from = (page - 1) * COLLEGE_PAGE_SIZE;
   const to = from + COLLEGE_PAGE_SIZE - 1; // range is zero-based and inclusive
   try {
-    let q = state.supabase.from("colleges").select(COLLEGE_COLUMNS, { count: "estimated" });
+    let q = state.supabase.from("colleges").select(COLLEGE_COLUMNS, { count: "exact" });
     if (state.collegeState !== "all") q = q.eq("state", state.collegeState);
+    if (state.collegeStream !== "all") q = q.contains("meta", { streams: [state.collegeStream] });
     if (state.collegeBudget !== "all") {
       if (state.collegeBudget === "u25k") q = q.lt("annual_fee_min", 25000);
       else if (state.collegeBudget === "25k-1l") q = q.gte("annual_fee_min", 25000).lt("annual_fee_min", 100000);
@@ -1907,7 +1942,8 @@ function renderLiveUpdates() {
 function setCollegeStream(id) {
   state.collegeStream = id;
   $("#college-stream").value = id;
-  renderColleges();
+  state.collegePage = 1;
+  refreshColleges();
   const top = $("#colleges");
   if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -3571,7 +3607,7 @@ async function init() {
   $("#college-stream").addEventListener("change", (e) => {
     state.collegeStream = e.target.value;
     state.collegePage = 1;
-    renderColleges();
+    refreshColleges();
   });
   $("#college-state").addEventListener("change", (e) => {
     state.collegeState = e.target.value;

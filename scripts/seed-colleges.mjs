@@ -382,6 +382,37 @@ function cleanCollegeName(raw) {
   return fixed.join(", ");
 }
 
+// Derive stream ids from course names. Keep in sync with site/script.js and scripts/backfill-streams.mjs.
+function streamsForCourse(name) {
+  const s = String(name || "").toLowerCase();
+  const out = new Set();
+  if (/artificial intelligence|machine learning|\bai\b|\bml\b|data science|data engineering/.test(s)) out.add("ai");
+  if (/cyber|information security/.test(s)) out.add("cyber");
+  if (/robotic|mechatronic/.test(s)) out.add("robotics");
+  if (/aeronautic|aerospace|avionic/.test(s)) out.add("aero");
+  if (/biotech|bio[- ]?technology|biomedical|bio[- ]?medical|bioinformatics|biological/.test(s)) out.add("bio");
+  if (/chemical|petrochemical|polymer/.test(s)) out.add("chem");
+  if (/civil|construction/.test(s)) out.add("civil");
+  if (/mechanical|automobile|automotive/.test(s)) out.add("mech");
+  if (/energy|renewable|solar/.test(s)) out.add("energy");
+  if (/mathematic/.test(s)) out.add("math");
+  const eee = /electrical\s*(and|&)\s*electronics|electronics\s*(and|&)\s*electrical/.test(s);
+  if (eee) out.add("ee");
+  else if (/electrical|power system|power engineering/.test(s)) out.add("ee");
+  if (!eee && /electronics|communication|telecommunication|vlsi|embedded|instrumentation/.test(s)) out.add("ece");
+  if (/computer science|computer engineering|computer technology|information technology|software engineering|computer application|\bcomputer\b/.test(s)) out.add("cse");
+  return [...out];
+}
+
+function deriveStreamsFromCourses(courses) {
+  const out = new Set();
+  for (const c of Array.isArray(courses) ? courses : []) {
+    const name = typeof c === "string" ? c : c?.name || "";
+    for (const id of streamsForCourse(name)) out.add(id);
+  }
+  return [...out];
+}
+
 function recordToRow(rec, stateNameFromPayload) {
   const name = first(rec, ["name", "college_name", "college", "institute_name", "institution_name"]);
   if (!name) return null;
@@ -443,6 +474,7 @@ function recordToRow(rec, stateNameFromPayload) {
     .sort((a, b) => (levelOrder[a.level] ?? 9) - (levelOrder[b.level] ?? 9) || (b.intake || 0) - (a.intake || 0))
     .slice(0, 30);
   const levels = [...new Set(courses.map((c) => c.level).filter(Boolean))];
+  const streams = deriveStreamsFromCourses(courses);
   const seats = {};
   if (ugSeats > 0) seats.ug = ugSeats;
   if (pgSeats > 0) seats.pg = pgSeats;
@@ -459,6 +491,7 @@ function recordToRow(rec, stateNameFromPayload) {
     programmes: programmeNames,
     courses,
     levels,
+    streams,
     seats,
   };
 
