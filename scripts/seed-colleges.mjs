@@ -366,6 +366,22 @@ function isEngineeringRecord(rec) {
   return ENGINEERING_RE.test(String(blob));
 }
 
+// Repair common AICTE name problems: serial numbers, lowercase after commas, lowercase dotted initials.
+function cleanCollegeName(raw) {
+  let text = String(raw || "").trim().replace(/\s+/g, " ");
+  if (!text) return text;
+  const parts = text.split(",").map((x) => x.trim()).filter(Boolean);
+  // Drop a leading serial code like "122," only when a real name follows.
+  if (parts.length > 1 && /^\d{1,4}[.)]?$/.test(parts[0])) parts.shift();
+  const fixed = parts.map((part) =>
+    part
+      .replace(/(^|[\s\-\/(])([a-z])/g, (m, pre, ch) => pre + ch.toUpperCase())
+      .replace(/\b([a-z])\.(?=[a-z]\.)/gi, (m, ch) => ch.toUpperCase() + ".")
+      .replace(/\b([a-z])\.(\s|$)/g, (m, ch, tail) => ch.toUpperCase() + "." + tail)
+  );
+  return fixed.join(", ");
+}
+
 function recordToRow(rec, stateNameFromPayload) {
   const name = first(rec, ["name", "college_name", "college", "institute_name", "institution_name"]);
   if (!name) return null;
@@ -379,7 +395,8 @@ function recordToRow(rec, stateNameFromPayload) {
     parseFee(first(rec, ["fee_min", "min_fee"]));
   const feeMax = parseFee(first(rec, ["annual_fee_max", "fee_max", "max_fee"])) ?? fee;
 
-  const cleanName = /[a-z]/.test(String(name)) ? String(name) : titleCase(name);
+  const rawName = String(name);
+  const cleanName = /[a-z]/.test(rawName) ? cleanCollegeName(rawName) : cleanCollegeName(titleCase(rawName));
   const cleanCity = city ? titleCase(String(city)) : null;
   const cleanDistrict = district ? titleCase(String(district)) : null;
   const cleanState = rawState ? titleCase(String(rawState)) : null;

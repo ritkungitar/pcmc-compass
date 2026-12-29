@@ -824,6 +824,14 @@ function examMatches(exams, chip) {
   });
 }
 
+// Search link for colleges whose official website is not linked yet.
+// Bing is used because Google often shows a captcha ("sorry") page to visitors.
+function officialSearchUrl(c) {
+  const place = [c.city, c.state].filter(Boolean).join(" ");
+  const q = [c.name, place, "official website"].filter(Boolean).join(" ");
+  return `https://www.bing.com/search?q=${encodeURIComponent(q)}`;
+}
+
 // Scholarship / TFW flags. Government colleges are assumed scholarship/TFW friendly
 // (AICTE TFW scheme and NSP/state scholarships). Always check the official site.
 function hasTfw(c) {
@@ -1024,7 +1032,7 @@ function collegeCardHtml(c) {
     : "";
   const siteLink = c.link
     ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("officialSite"))} ↗</a>`
-    : `<a class="link-btn" href="https://www.google.com/search?q=${encodeURIComponent(c.name + " official website")}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`;
+    : `<a class="link-btn" href="${esc(officialSearchUrl(c))}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`;
   const courseText = courseSummary(c, 4);
   const seatBits = [];
   if (c.seats && c.seats.ug) seatBits.push(`UG ${c.seats.ug}`);
@@ -1646,7 +1654,7 @@ function renderCompareModal() {
       get: (c) =>
         c.link
           ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("cmpOpen"))}</a>`
-          : `<a class="link-btn" href="https://www.google.com/search?q=${encodeURIComponent(c.name + " official website")}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`,
+          : `<a class="link-btn" href="${esc(officialSearchUrl(c))}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`,
     },
   ];
   $("#compare-table").innerHTML = `
@@ -2970,12 +2978,21 @@ async function init() {
     const reportBtnEl = e.target.closest("[data-report-data]");
     if (!siteBtn && !reportBtnEl) return;
     openFeedback();
+    // Pick the Content category for data and link fixes.
+    const contentChip = $('#feedback-cats .chip[data-cat="Content"]');
+    if (contentChip) {
+      state.feedbackCat = "Content";
+      $$("#feedback-cats .chip").forEach((c) => c.classList.toggle("active", c === contentChip));
+    }
     const msg = $("#feedback-message");
     if (msg) {
       msg.value = siteBtn
         ? t("feedbackPrefill").replace("{name}", siteBtn.dataset.sendSite)
         : t("feedbackPrefillData").replace("{name}", reportBtnEl.dataset.reportData);
-      setTimeout(() => msg.focus(), 60);
+      setTimeout(() => {
+        msg.focus();
+        msg.scrollIntoView({ block: "center", behavior: "smooth" });
+      }, 250);
     }
   });
 

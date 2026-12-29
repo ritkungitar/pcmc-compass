@@ -376,14 +376,14 @@ Object.assign(STRINGS.en, {
   notHere: "Not published here — check the official site.",
   sendSite: "Know the official site? Send it to us",
   sourceLabel: "Source",
-  feedbackPrefill: "Official website suggestion for {name}: ",
+  feedbackPrefill: "Official website for {name}: ",
 });
 Object.assign(STRINGS.hi, {
   noLinkNote: "वेबसाइट अभी लिंक नहीं है। हम सिर्फ़ जाँची हुई लिंक दिखाते हैं।",
   notHere: "यहाँ नहीं दिया है — आधिकारिक साइट पर देखें।",
   sendSite: "आधिकारिक साइट पता है? हमें भेजें",
   sourceLabel: "स्रोत",
-  feedbackPrefill: "{name} के लिए आधिकारिक वेबसाइट सुझाव: ",
+  feedbackPrefill: "{name} की आधिकारिक वेबसाइट: ",
 });
 
 // Pass 5: trust labels + guided shortlist wizard
