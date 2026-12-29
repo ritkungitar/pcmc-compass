@@ -1,0 +1,3469 @@
+{
+  "meta": {
+    "title": "Engineering colleges in India: 138 options by stream and exam",
+    "verified": "2026-12-29",
+    "note": "Fees are approximate yearly amounts in INR (general category; hostel and mess usually extra). Packages are the latest reported figure and may be an average or a median; many colleges do not publish one overall average. Always check the official site."
+  },
+  "colleges": [
+    {
+      "id": "iit-madras",
+      "name": "IIT Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "aero",
+        "bio"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top placements. Known for CSE, core branches and Aerospace.",
+      "link": "https://www.iitm.ac.in/"
+    },
+    {
+      "id": "iit-bombay",
+      "name": "IIT Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "aero",
+        "energy"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹26.5 LPA avg (2024–25, all programmes)",
+      "pkgL": 26.45,
+      "pkgKind": "avg",
+      "note": "Top CSE and placements. Offers Energy Science and Aerospace.",
+      "link": "https://www.iitb.ac.in/"
+    },
+    {
+      "id": "iit-delhi",
+      "name": "IIT Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "energy",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top CSE and core branches. Offers Energy Engineering and Maths & Computing.",
+      "link": "https://home.iitd.ac.in/"
+    },
+    {
+      "id": "iit-kharagpur",
+      "name": "IIT Kharagpur",
+      "city": "Kharagpur",
+      "state": "West Bengal",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "aero"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Large campus. Strong in CSE, core branches and Aerospace.",
+      "link": "https://www.iitkgp.ac.in/"
+    },
+    {
+      "id": "iit-kanpur",
+      "name": "IIT Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "aero",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong CSE. Offers Aerospace and Maths & Scientific Computing.",
+      "link": "https://www.iitk.ac.in/"
+    },
+    {
+      "id": "iit-roorkee",
+      "name": "IIT Roorkee",
+      "city": "Roorkee",
+      "state": "Uttarakhand",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "energy",
+        "bio"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong core branches. Offers Energy Engineering and Biosciences.",
+      "link": "https://www.iitr.ac.in/"
+    },
+    {
+      "id": "iit-guwahati",
+      "name": "IIT Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "bio"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹25.2 LPA avg (2024–25, B.Tech)",
+      "pkgL": 25.21,
+      "pkgKind": "avg",
+      "note": "Strong CSE and core branches. Green campus.",
+      "link": "https://www.iitg.ac.in/"
+    },
+    {
+      "id": "iit-hyderabad",
+      "name": "IIT Hyderabad",
+      "city": "Sangareddy",
+      "state": "Telangana",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "aero",
+        "bio",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹20.3 LPA avg (2024–25, all programmes)",
+      "pkgL": 20.26,
+      "pkgKind": "avg",
+      "note": "One of the first IITs with a B.Tech in AI. Also Aerospace, Biomedical and Maths & Computing.",
+      "link": "https://www.iith.ac.in/"
+    },
+    {
+      "id": "iit-gandhinagar",
+      "name": "IIT Gandhinagar",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Modern campus. Publishes a median package, not an average.",
+      "link": "https://www.iitgn.ac.in/"
+    },
+    {
+      "id": "iit-ropar",
+      "name": "IIT Ropar",
+      "city": "Rupnagar",
+      "state": "Punjab",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "bio",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹23.1 LPA avg (2024–25, UG)",
+      "pkgL": 23.07,
+      "pkgKind": "avg",
+      "note": "Strong CSE. Also AI, Biomedical and Maths & Computing.",
+      "link": "https://www.iitrpr.ac.in/"
+    },
+    {
+      "id": "iit-bhubaneswar",
+      "name": "IIT Bhubaneswar",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹15 LPA avg (2024–25, institute-wide)",
+      "pkgL": 15,
+      "pkgKind": "avg",
+      "note": "Known for core branches and CSE.",
+      "link": "https://www.iitbbs.ac.in/"
+    },
+    {
+      "id": "iit-patna",
+      "name": "IIT Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹19.8 LPA avg (2024–25, B.Tech)",
+      "pkgL": 19.8,
+      "pkgKind": "avg",
+      "note": "Offers AI & Data Science.",
+      "link": "https://www.iitp.ac.in/"
+    },
+    {
+      "id": "iit-indore",
+      "name": "IIT Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "energy",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Maths & Computing and a new Energy & Sustainability programme.",
+      "link": "https://www.iiti.ac.in/"
+    },
+    {
+      "id": "iit-mandi",
+      "name": "IIT Mandi",
+      "city": "Mandi",
+      "state": "Himachal Pradesh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "bio"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹22.4 LPA avg (2024–25, B.Tech)",
+      "pkgL": 22.38,
+      "pkgKind": "avg",
+      "note": "Strong CSE and Data Science. Hill campus.",
+      "link": "https://www.iitmandi.ac.in/"
+    },
+    {
+      "id": "iit-jodhpur",
+      "name": "IIT Jodhpur",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "aero",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "New Aerospace B.Tech (from 2026) and Maths & Computing.",
+      "link": "https://www.iitj.ac.in/"
+    },
+    {
+      "id": "iit-bhu",
+      "name": "IIT (BHU) Varanasi",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "bio"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹23.5 LPA avg (2024–25, B.Tech; press report)",
+      "pkgL": 23.49,
+      "pkgKind": "avg",
+      "note": "Strong core branches. Biomedical Engineering offered.",
+      "link": "https://www.iitbhu.ac.in/"
+    },
+    {
+      "id": "iit-ism-dhanbad",
+      "name": "IIT (ISM) Dhanbad",
+      "city": "Dhanbad",
+      "state": "Jharkhand",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹19.7 LPA avg (2024–25, B.Tech)",
+      "pkgL": 19.7,
+      "pkgKind": "avg",
+      "note": "Known for mining and earth sciences. Also Maths & Computing.",
+      "link": "https://www.iitism.ac.in/"
+    },
+    {
+      "id": "iit-tirupati",
+      "name": "IIT Tirupati",
+      "city": "Tirupati",
+      "state": "Andhra Pradesh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Newer IIT. Core branches and CSE.",
+      "link": "https://www.iittp.ac.in/"
+    },
+    {
+      "id": "iit-palakkad",
+      "name": "IIT Palakkad",
+      "city": "Palakkad",
+      "state": "Kerala",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹13.2 LPA avg (2025 batch, institute-wide)",
+      "pkgL": 13.24,
+      "pkgKind": "avg",
+      "note": "Newer IIT. Offers Data Science.",
+      "link": "https://iitpkd.ac.in/"
+    },
+    {
+      "id": "iit-jammu",
+      "name": "IIT Jammu",
+      "city": "Jammu",
+      "state": "Jammu & Kashmir",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹13.7 LPA avg (2024–25, B.Tech)",
+      "pkgL": 13.7,
+      "pkgKind": "avg",
+      "note": "Newer IIT. Core branches and CSE.",
+      "link": "https://www.iitjammu.ac.in/"
+    },
+    {
+      "id": "iit-bhilai",
+      "name": "IIT Bhilai",
+      "city": "Bhilai",
+      "state": "Chhattisgarh",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "robotics"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹15.1 LPA avg (2024–25, B.Tech)",
+      "pkgL": 15.1,
+      "pkgKind": "avg",
+      "note": "Offers Data Science & AI and Mechatronics (robotics route).",
+      "link": "https://www.iitbhilai.ac.in/"
+    },
+    {
+      "id": "iit-goa",
+      "name": "IIT Goa",
+      "city": "Ponda",
+      "state": "Goa",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Newer IIT. Offers Maths & Computing.",
+      "link": "https://www.iitgoa.ac.in/"
+    },
+    {
+      "id": "iit-dharwad",
+      "name": "IIT Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "cat": "IIT",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem",
+        "math"
+      ],
+      "fee": "≈₹2.6–3.2L/yr (with hostel)",
+      "feeL": 2.9,
+      "pkg": "≈ ₹14.7 LPA avg (2024–25)",
+      "pkgL": 14.7,
+      "pkgKind": "avg",
+      "note": "Newer IIT. Offers Maths & Computing.",
+      "link": "https://www.iitdh.ac.in/"
+    },
+    {
+      "id": "nit-tiruchirappalli",
+      "name": "NIT Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹14.4 LPA median (2023–24, NIRF)",
+      "pkgL": 14.35,
+      "pkgKind": "median",
+      "note": "Top NIT. Strong CSE and core branches.",
+      "link": "https://www.nitt.edu/"
+    },
+    {
+      "id": "nit-rourkela",
+      "name": "NIT Rourkela",
+      "city": "Rourkela",
+      "state": "Odisha",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "chem",
+        "bio"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹14.1 LPA avg (2024–25, B.Tech)",
+      "pkgL": 14.05,
+      "pkgKind": "avg",
+      "note": "Offers dedicated AI and Biomedical Engineering.",
+      "link": "https://www.nitrkl.ac.in/"
+    },
+    {
+      "id": "nit-surathkal",
+      "name": "NIT Karnataka, Surathkal",
+      "city": "Surathkal, Mangaluru",
+      "state": "Karnataka",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹18 LPA avg (2024–25, report)",
+      "pkgL": 18,
+      "pkgKind": "avg",
+      "note": "Top NIT for placements. Near the coast.",
+      "link": "https://www.nitk.ac.in/"
+    },
+    {
+      "id": "nit-calicut",
+      "name": "NIT Calicut",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹13.9 LPA avg (2025–26, UG)",
+      "pkgL": 13.87,
+      "pkgKind": "avg",
+      "note": "Strong CSE and core branches.",
+      "link": "https://www.nitc.ac.in/"
+    },
+    {
+      "id": "nit-warangal",
+      "name": "NIT Warangal",
+      "city": "Warangal",
+      "state": "Telangana",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one average (branch-wise data)",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top NIT. Strong CSE and core branches.",
+      "link": "https://www.nitw.ac.in/"
+    },
+    {
+      "id": "mnit-jaipur",
+      "name": "MNIT Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem",
+        "math"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹11 LPA median (2023–24, NIRF)",
+      "pkgL": 11,
+      "pkgKind": "median",
+      "note": "Offers Maths & Computing.",
+      "link": "https://www.mnit.ac.in/"
+    },
+    {
+      "id": "vnit-nagpur",
+      "name": "VNIT Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹9 LPA median (2023–24, NIRF)",
+      "pkgL": 9,
+      "pkgKind": "median",
+      "note": "Strong core branches.",
+      "link": "https://www.vnit.ac.in/"
+    },
+    {
+      "id": "nit-durgapur",
+      "name": "NIT Durgapur",
+      "city": "Durgapur",
+      "state": "West Bengal",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹11.2 LPA median (2023–24, NIRF)",
+      "pkgL": 11.24,
+      "pkgKind": "median",
+      "note": "Strong CSE and core branches.",
+      "link": "https://www.nitdgp.ac.in/"
+    },
+    {
+      "id": "nit-silchar",
+      "name": "NIT Silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹11 LPA median (2023–24, NIRF)",
+      "pkgL": 11,
+      "pkgKind": "median",
+      "note": "Strong core branches.",
+      "link": "https://www.nits.ac.in/"
+    },
+    {
+      "id": "nit-patna",
+      "name": "NIT Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "robotics"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹7 LPA median (2023–24, NIRF)",
+      "pkgL": 7,
+      "pkgKind": "median",
+      "note": "Offers Mechatronics & Automation (robotics route).",
+      "link": "https://www.nitp.ac.in/"
+    },
+    {
+      "id": "nit-jalandhar",
+      "name": "Dr B R Ambedkar NIT Jalandhar",
+      "city": "Jalandhar",
+      "state": "Punjab",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹7.9 LPA median (2023–24, NIRF)",
+      "pkgL": 7.94,
+      "pkgKind": "median",
+      "note": "Strong CSE and core branches.",
+      "link": "https://www.nitj.ac.in/"
+    },
+    {
+      "id": "mnnit-allahabad",
+      "name": "MNNIT Allahabad",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong CSE and core branches.",
+      "link": "https://www.mnnit.ac.in/"
+    },
+    {
+      "id": "nit-kurukshetra",
+      "name": "NIT Kurukshetra",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "≈ ₹11 LPA avg (2025–26, UG)",
+      "pkgL": 11,
+      "pkgKind": "avg",
+      "note": "Strong CSE and core branches.",
+      "link": "https://nitkkr.ac.in/"
+    },
+    {
+      "id": "nit-jamshedpur",
+      "name": "NIT Jamshedpur",
+      "city": "Jamshedpur",
+      "state": "Jharkhand",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong core branches.",
+      "link": "https://www.nitjsr.ac.in/"
+    },
+    {
+      "id": "nit-raipur",
+      "name": "NIT Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong CSE and core branches.",
+      "link": "https://www.nitrr.ac.in/"
+    },
+    {
+      "id": "nit-hamirpur",
+      "name": "NIT Hamirpur",
+      "city": "Hamirpur",
+      "state": "Himachal Pradesh",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Hill campus. Core branches and CSE.",
+      "link": "https://nith.ac.in/"
+    },
+    {
+      "id": "nit-srinagar",
+      "name": "NIT Srinagar",
+      "city": "Srinagar",
+      "state": "Jammu & Kashmir",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Core branches and CSE.",
+      "link": "https://www.nitsri.ac.in/"
+    },
+    {
+      "id": "nit-agartala",
+      "name": "NIT Agartala",
+      "city": "Agartala",
+      "state": "Tripura",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Core branches and CSE.",
+      "link": "https://www.nita.ac.in/"
+    },
+    {
+      "id": "nit-meghalaya",
+      "name": "NIT Meghalaya",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Core branches and CSE.",
+      "link": "https://www.nitm.ac.in/"
+    },
+    {
+      "id": "nit-andhra",
+      "name": "NIT Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "cat": "NIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹1.25L/yr (+hostel)",
+      "feeL": 1.25,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Core branches and CSE.",
+      "link": "https://www.nitandhra.ac.in/"
+    },
+    {
+      "id": "iiit-hyderabad",
+      "name": "IIIT Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (percentile)",
+        "UGEE"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "₹5L/yr (2026–27 tuition)",
+      "feeL": 5,
+      "pkg": "≈ ₹30.8 LPA avg (2025–26, all programmes)",
+      "pkgL": 30.75,
+      "pkgKind": "avg",
+      "note": "Top AI research. 4-year seats use JEE Main percentile; dual degrees use UGEE. Not in JoSAA.",
+      "link": "https://www.iiit.ac.in/"
+    },
+    {
+      "id": "iiit-delhi",
+      "name": "IIIT Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JAC Delhi)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "math"
+      ],
+      "fee": "≈₹4–5L/yr (check notice)",
+      "feeL": 4.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers CS & AI, CS & Applied Maths and CS with Economics. Run by the Delhi government.",
+      "link": "https://www.iiitd.ac.in/"
+    },
+    {
+      "id": "iiit-allahabad",
+      "name": "IIIT Allahabad",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹33.4 LPA UG avg CTC (2026 report)",
+      "pkgL": 33.35,
+      "pkgKind": "avg",
+      "note": "Strong IT placements.",
+      "link": "https://www.iiita.ac.in/"
+    },
+    {
+      "id": "iiitdm-jabalpur",
+      "name": "IIITDM Jabalpur",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Focus on IT and design-led engineering.",
+      "link": "https://www.iiitdmj.ac.in/"
+    },
+    {
+      "id": "iiitdm-kancheepuram",
+      "name": "IIITDM Kancheepuram",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Focus on IT and design-led engineering.",
+      "link": "https://www.iiitdm.ac.in/"
+    },
+    {
+      "id": "iiitm-gwalior",
+      "name": "ABV-IIITM Gwalior",
+      "city": "Gwalior",
+      "state": "Madhya Pradesh",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹22 LPA median (2023–24, NIRF proxy)",
+      "pkgL": 22,
+      "pkgKind": "median",
+      "note": "IT and management focus.",
+      "link": "https://www.iiitm.ac.in/"
+    },
+    {
+      "id": "iiit-bhubaneswar",
+      "name": "IIIT Bhubaneswar",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "≈₹2.5L/yr",
+      "feeL": 2.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE, ECE and EEE.",
+      "link": "https://iiit-bh.ac.in/"
+    },
+    {
+      "id": "iiit-guwahati",
+      "name": "IIIT Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "≈₹2.95L/yr",
+      "feeL": 2.95,
+      "pkg": "≈ ₹17.6 LPA avg (2025–26)",
+      "pkgL": 17.64,
+      "pkgKind": "avg",
+      "note": "CSE and ECE.",
+      "link": "https://iiitg.ac.in/"
+    },
+    {
+      "id": "iiit-pune",
+      "name": "IIIT Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE and ECE.",
+      "link": "https://www.iiitp.ac.in/"
+    },
+    {
+      "id": "iiit-kota",
+      "name": "IIIT Kota",
+      "city": "Kota",
+      "state": "Rajasthan",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE and ECE.",
+      "link": "https://iiitkota.ac.in/"
+    },
+    {
+      "id": "iiit-kalyani",
+      "name": "IIIT Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹9 LPA (compiled figure; check official)",
+      "pkgL": 9,
+      "pkgKind": "reported",
+      "note": "CSE and ECE.",
+      "link": "https://iiitkalyani.ac.in/"
+    },
+    {
+      "id": "iiit-dharwad",
+      "name": "IIIT Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹9.3 LPA (compiled figure; check official)",
+      "pkgL": 9.3,
+      "pkgKind": "reported",
+      "note": "Offers Data Science and AI.",
+      "link": "https://iiitdwd.ac.in/"
+    },
+    {
+      "id": "iiit-tiruchirappalli",
+      "name": "IIIT Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹8 LPA (compiled figure; check official)",
+      "pkgL": 8,
+      "pkgKind": "reported",
+      "note": "CSE and ECE.",
+      "link": "https://www.iiitt.ac.in/"
+    },
+    {
+      "id": "iiit-sri-city",
+      "name": "IIIT Sri City",
+      "city": "Sri City",
+      "state": "Andhra Pradesh",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE and ECE.",
+      "link": "https://www.iiits.ac.in/"
+    },
+    {
+      "id": "iiit-una",
+      "name": "IIIT Una",
+      "city": "Una",
+      "state": "Himachal Pradesh",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE, IT and ECE.",
+      "link": "https://iiitu.ac.in/"
+    },
+    {
+      "id": "iiit-manipur",
+      "name": "IIIT Manipur",
+      "city": "Imphal",
+      "state": "Manipur",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE and ECE.",
+      "link": "https://www.iiitmanipur.ac.in/"
+    },
+    {
+      "id": "iiit-sonepat",
+      "name": "IIIT Sonepat",
+      "city": "Sonepat",
+      "state": "Haryana",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "CSE and IT.",
+      "link": "https://www.iiitsonepat.ac.in/"
+    },
+    {
+      "id": "iiit-bhagalpur",
+      "name": "IIIT Bhagalpur",
+      "city": "Bhagalpur",
+      "state": "Bihar",
+      "cat": "IIIT",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "robotics"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹9 LPA (compiled figure; check official)",
+      "pkgL": 9,
+      "pkgKind": "reported",
+      "note": "Offers Mechatronics (robotics route).",
+      "link": "https://iiitbh.ac.in/"
+    },
+    {
+      "id": "pec",
+      "name": "Punjab Engineering College (PEC)",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "aero"
+      ],
+      "fee": "≈₹1.9L/yr",
+      "feeL": 1.9,
+      "pkg": "≈ ₹13.6 LPA avg (2024–25)",
+      "pkgL": 13.61,
+      "pkgKind": "avg",
+      "note": "Deemed university. Offers Aerospace Engineering.",
+      "link": "https://pec.ac.in/"
+    },
+    {
+      "id": "iiests",
+      "name": "IIEST Shibpur",
+      "city": "Howrah",
+      "state": "West Bengal",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "One of the oldest engineering institutes. In JoSAA.",
+      "link": "https://www.iiests.ac.in/"
+    },
+    {
+      "id": "bit-mesra",
+      "name": "BIT Mesra",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹3.7L/yr",
+      "feeL": 3.7,
+      "pkg": "≈ ₹11.7 LPA avg (2024–25, B.Tech)",
+      "pkgL": 11.66,
+      "pkgKind": "avg",
+      "note": "JoSAA other-GFTI seat. Strong core branches.",
+      "link": "https://www.bitmesra.ac.in/"
+    },
+    {
+      "id": "assam-university",
+      "name": "Assam University",
+      "city": "Silchar",
+      "state": "Assam",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "JoSAA other-GFTI.",
+      "link": "https://www.aus.ac.in/"
+    },
+    {
+      "id": "tezpur-university",
+      "name": "Tezpur University",
+      "city": "Tezpur",
+      "state": "Assam",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "JoSAA other-GFTI.",
+      "link": "https://www.tezu.ernet.in/"
+    },
+    {
+      "id": "sliet",
+      "name": "SLIET Longowal",
+      "city": "Longowal",
+      "state": "Punjab",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "JoSAA other-GFTI.",
+      "link": "https://www.sliet.ac.in/"
+    },
+    {
+      "id": "nerist",
+      "name": "NERIST",
+      "city": "Itanagar",
+      "state": "Arunachal Pradesh",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "Own entrance (NERIST)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Check the current admission notice for the entry route.",
+      "link": "https://www.nerist.ac.in/"
+    },
+    {
+      "id": "ggu",
+      "name": "Guru Ghasidas Vishwavidyalaya",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "JoSAA other-GFTI.",
+      "link": "https://www.ggu.ac.in/"
+    },
+    {
+      "id": "mzu",
+      "name": "Mizoram University",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JoSAA/CSAB)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "JoSAA other-GFTI.",
+      "link": "https://www.mzu.edu.in/"
+    },
+    {
+      "id": "iist",
+      "name": "IIST Thiruvananthapuram",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "cat": "GFTI",
+      "type": "Government",
+      "exams": [
+        "JEE Advanced (IIST portal)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "aero"
+      ],
+      "fee": "Low government fee (check official)",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "ISRO institute. Aerospace, Avionics and Data Science. Apply on the IIST site.",
+      "link": "https://www.iist.ac.in/"
+    },
+    {
+      "id": "bits-pilani",
+      "name": "BITS Pilani (Pilani campus)",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "BITSAT"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem",
+        "math"
+      ],
+      "fee": "≈₹5.83L/yr tuition",
+      "feeL": 5.83,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top private choice. Offers Maths & Computing.",
+      "link": "https://www.bits-pilani.ac.in/"
+    },
+    {
+      "id": "bits-goa",
+      "name": "BITS Pilani (Goa campus)",
+      "city": "Zuarinagar",
+      "state": "Goa",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "BITSAT"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "≈₹5.83L/yr tuition",
+      "feeL": 5.83,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Same degree as Pilani, smaller campus.",
+      "link": "https://www.bits-pilani.ac.in/"
+    },
+    {
+      "id": "bits-hyderabad",
+      "name": "BITS Pilani (Hyderabad campus)",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "BITSAT"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "math"
+      ],
+      "fee": "≈₹5.83L/yr tuition",
+      "feeL": 5.83,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Maths & Computing.",
+      "link": "https://www.bits-pilani.ac.in/"
+    },
+    {
+      "id": "vit-vellore",
+      "name": "VIT Vellore",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "VITEEE"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "bio"
+      ],
+      "fee": "≈₹3.95–4.9L/yr (fee group)",
+      "feeL": 4.4,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Large campus. Many CSE specialisations and AI & Robotics.",
+      "link": "https://vit.ac.in/"
+    },
+    {
+      "id": "vit-chennai",
+      "name": "VIT Chennai",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "VITEEE"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "mech"
+      ],
+      "fee": "≈₹3.95–4.9L/yr (fee group)",
+      "feeL": 4.4,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Same degree as Vellore, city campus.",
+      "link": "https://vit.ac.in/"
+    },
+    {
+      "id": "mit-manipal",
+      "name": "Manipal Institute of Technology",
+      "city": "Manipal",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "MET",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹5–6.5L/yr",
+      "feeL": 5.7,
+      "pkg": "≈ ₹13.8 LPA avg (2025–26)",
+      "pkgL": 13.82,
+      "pkgKind": "avg",
+      "note": "Strong placements. Ranked among top private colleges.",
+      "link": "https://manipal.edu/mit.html"
+    },
+    {
+      "id": "mit-bengaluru",
+      "name": "Manipal Institute of Technology, Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "MET"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "≈₹4–6L/yr",
+      "feeL": 5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Computing and AI focus.",
+      "link": "https://manipal.edu/mit.html"
+    },
+    {
+      "id": "srm-kattankulathur",
+      "name": "SRM Institute of Science and Technology",
+      "city": "Chengalpattu",
+      "state": "Tamil Nadu",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "SRMJEEE",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "bio"
+      ],
+      "fee": "≈₹4–5L/yr",
+      "feeL": 4.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Large intake. Biomedical and mechatronics options.",
+      "link": "https://www.srmist.edu.in/"
+    },
+    {
+      "id": "amrita-coimbatore",
+      "name": "Amrita Vishwa Vidyapeetham, Coimbatore",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "AEEE",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "cyber"
+      ],
+      "fee": "Up to ≈₹6L/yr (rank slabs)",
+      "feeL": 6,
+      "pkg": "≈ ₹9.1 LPA avg (university-reported B.Tech)",
+      "pkgL": 9.08,
+      "pkgKind": "avg",
+      "note": "Good value with fee slabs. Offers Cybersecurity specialisations.",
+      "link": "https://www.amrita.edu/"
+    },
+    {
+      "id": "amrita-bengaluru",
+      "name": "Amrita Vishwa Vidyapeetham, Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "AEEE",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "Up to ≈₹6L/yr (rank slabs)",
+      "feeL": 6,
+      "pkg": "Not published by campus",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Same group as Coimbatore. Campus-level placement data not published.",
+      "link": "https://www.amrita.edu/"
+    },
+    {
+      "id": "amrita-amaravati",
+      "name": "Amrita Vishwa Vidyapeetham, Amaravati",
+      "city": "Amaravati",
+      "state": "Andhra Pradesh",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "AEEE",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "Up to ≈₹4.5L/yr (rank slabs)",
+      "feeL": 4.5,
+      "pkg": "Not published by campus",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Newer Amrita campus.",
+      "link": "https://www.amrita.edu/"
+    },
+    {
+      "id": "thapar",
+      "name": "Thapar Institute of Engineering and Technology",
+      "city": "Patiala",
+      "state": "Punjab",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main",
+        "Board marks route"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹5–6.5L/yr",
+      "feeL": 5.7,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong private option in Punjab.",
+      "link": "https://www.thapar.edu/"
+    },
+    {
+      "id": "kiit",
+      "name": "KIIT School of Technology",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KIITEE"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "aero"
+      ],
+      "fee": "≈₹4–4.4L/yr",
+      "feeL": 4.2,
+      "pkg": "≈ ₹8.5 LPA avg (2025, School of Technology)",
+      "pkgL": 8.5,
+      "pkgKind": "avg",
+      "note": "Large campus. Offers Aerospace Engineering.",
+      "link": "https://kiit.ac.in/"
+    },
+    {
+      "id": "lpu",
+      "name": "Lovely Professional University",
+      "city": "Phagwara",
+      "state": "Punjab",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "LPUNEST",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "robotics"
+      ],
+      "fee": "≈₹2.8–3.6L/yr before scholarship",
+      "feeL": 3.2,
+      "pkg": "Not published as one overall B.Tech average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Scholarships on board marks and entrance rank.",
+      "link": "https://www.lpu.in/"
+    },
+    {
+      "id": "chandigarh-university",
+      "name": "Chandigarh University",
+      "city": "Mohali",
+      "state": "Punjab",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "CUCET",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "aero"
+      ],
+      "fee": "≈₹2.2–3.3L/yr",
+      "feeL": 2.8,
+      "pkg": "Not published as one overall engineering average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Aerospace and many CSE specialisations.",
+      "link": "https://www.cuchd.in/"
+    },
+    {
+      "id": "shiv-nadar",
+      "name": "Shiv Nadar University",
+      "city": "Greater Noida",
+      "state": "Uttar Pradesh",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "Own application (JEE Main/SAT/boards)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹4–5L/yr",
+      "feeL": 4.5,
+      "pkg": "≈ ₹10.8 LPA avg (2024–25, engineering)",
+      "pkgL": 10.82,
+      "pkgKind": "avg",
+      "note": "Strong research focus.",
+      "link": "https://snu.edu.in/"
+    },
+    {
+      "id": "plaksha",
+      "name": "Plaksha University",
+      "city": "Mohali",
+      "state": "Punjab",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "Own rounds (JEE Main/BITSAT/SAT/boards)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "robotics",
+        "ece",
+        "bio"
+      ],
+      "fee": "≈₹8.82L/yr before aid",
+      "feeL": 8.82,
+      "pkg": "Not published for a full B.Tech batch yet",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "New university. Offers Robotics & Autonomous Systems. Financial aid available.",
+      "link": "https://plaksha.edu.in/"
+    },
+    {
+      "id": "lnmiit",
+      "name": "LNMIIT Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "mech"
+      ],
+      "fee": "≈₹5.7L/yr tuition",
+      "feeL": 5.7,
+      "pkg": "≈ ₹13.4 LPA avg (2025)",
+      "pkgL": 13.36,
+      "pkgKind": "avg",
+      "note": "Strong CSE placements.",
+      "link": "https://www.lnmiit.ac.in/"
+    },
+    {
+      "id": "pes-university",
+      "name": "PES University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main",
+        "KCET"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "bio"
+      ],
+      "fee": "₹5.7L/yr (JEE quota CSE)",
+      "feeL": 5.7,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Bengaluru location. Many CSE specialisations.",
+      "link": "https://pes.edu/"
+    },
+    {
+      "id": "rvce",
+      "name": "RV College of Engineering",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "Route-dependent (KCET lower, COMEDK higher)",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top Bengaluru private college.",
+      "link": "https://rvce.edu.in/"
+    },
+    {
+      "id": "bmsce",
+      "name": "B.M.S. College of Engineering",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Route-dependent (KCET lower, COMEDK higher)",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided, old Bengaluru college.",
+      "link": "https://bmsce.ac.in/"
+    },
+    {
+      "id": "msrit",
+      "name": "M.S. Ramaiah Institute of Technology",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Route-dependent (KCET lower, COMEDK higher)",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Established Bengaluru college.",
+      "link": "https://www.msrit.edu/"
+    },
+    {
+      "id": "dsce",
+      "name": "Dayananda Sagar College of Engineering",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "mech",
+        "bio"
+      ],
+      "fee": "Route-dependent (KCET lower, COMEDK higher)",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Bengaluru location.",
+      "link": "https://www.dsce.edu.in/"
+    },
+    {
+      "id": "reva",
+      "name": "REVA University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK",
+        "JEE Main",
+        "Own test"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "mech",
+        "aero",
+        "cyber"
+      ],
+      "fee": "≈₹3–4L/yr",
+      "feeL": 3.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Aerospace and IoT/Cyber Security specialisations.",
+      "link": "https://www.reva.edu.in/"
+    },
+    {
+      "id": "jain-university",
+      "name": "Jain University (Faculty of Engineering)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JET",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "mech",
+        "aero"
+      ],
+      "fee": "≈₹3.35L/yr (CSE)",
+      "feeL": 3.35,
+      "pkg": "≈ ₹7.6 LPA avg (B.Tech, 2026)",
+      "pkgL": 7.59,
+      "pkgKind": "avg",
+      "note": "Offers Aerospace Engineering.",
+      "link": "https://set.jainuniversity.ac.in/"
+    },
+    {
+      "id": "christ-university",
+      "name": "Christ University (School of Engineering)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "Own selection process"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "civil",
+        "mech"
+      ],
+      "fee": "≈₹2.5–3.5L/yr",
+      "feeL": 3,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Check the current entrance and eligibility rules.",
+      "link": "https://christuniversity.in/"
+    },
+    {
+      "id": "cmrit",
+      "name": "CMR Institute of Technology",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "KCET",
+        "COMEDK",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece"
+      ],
+      "fee": "≈₹2.75–4L/yr",
+      "feeL": 3.4,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Bengaluru location.",
+      "link": "https://www.cmrit.ac.in/"
+    },
+    {
+      "id": "jiit",
+      "name": "Jaypee Institute of Information Technology",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "robotics",
+        "cyber"
+      ],
+      "fee": "≈₹3.3L/yr",
+      "feeL": 3.3,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Robotics & AI and Cyber Security.",
+      "link": "https://www.jiit.ac.in/"
+    },
+    {
+      "id": "juit",
+      "name": "Jaypee University of Information Technology",
+      "city": "Waknaghat",
+      "state": "Himachal Pradesh",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "bio"
+      ],
+      "fee": "≈₹3–4L/yr",
+      "feeL": 3.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Hill campus. IT and biotech focus.",
+      "link": "https://www.juit.ac.in/"
+    },
+    {
+      "id": "nirma",
+      "name": "Nirma University (Institute of Technology)",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main",
+        "GUJCET (ACPC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "≈₹3.5–4.5L/yr",
+      "feeL": 4,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top private option in Gujarat.",
+      "link": "https://technology.nirmauni.ac.in/"
+    },
+    {
+      "id": "daiict",
+      "name": "Dhirubhai Ambani University (DA-IICT)",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "Own admission route"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "math"
+      ],
+      "fee": "≈₹2.5–3.5L/yr",
+      "feeL": 3,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "ICT and Maths & Computing focus. Check the current admission route.",
+      "link": "https://www.daiict.ac.in/"
+    },
+    {
+      "id": "upes",
+      "name": "UPES",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "UPESEAT",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "mech",
+        "aero",
+        "energy"
+      ],
+      "fee": "≈₹3.5–5L/yr",
+      "feeL": 4.2,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Offers Aerospace and Energy specialisations.",
+      "link": "https://www.upes.ac.in/"
+    },
+    {
+      "id": "sit-pune",
+      "name": "Symbiosis Institute of Technology",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "SITEEE",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "robotics",
+        "mech"
+      ],
+      "fee": "≈₹4–5L/yr",
+      "feeL": 4.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Part of Symbiosis International University.",
+      "link": "https://www.sitpune.edu.in/"
+    },
+    {
+      "id": "nmims-mpstme",
+      "name": "NMIMS (Mukesh Patel School of Technology)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "NMIMS-NPAT"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "mech"
+      ],
+      "fee": "≈₹4–5L/yr",
+      "feeL": 4.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Mumbai location.",
+      "link": "https://engineering.nmims.edu/"
+    },
+    {
+      "id": "mait",
+      "name": "Maharaja Agrasen Institute of Technology",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "cat": "Private",
+      "type": "Private",
+      "exams": [
+        "JEE Main (GGSIPU)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹1.8–2.5L/yr",
+      "feeL": 2.2,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Delhi location. Affordable private option.",
+      "link": "https://mait.ac.in/"
+    },
+    {
+      "id": "coep",
+      "name": "COEP Technological University",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "MHT CET",
+        "JEE Main (All-India)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹1.56L/yr",
+      "feeL": 1.56,
+      "pkg": "≈ ₹11.6 LPA avg (2024–25)",
+      "pkgL": 11.62,
+      "pkgKind": "avg",
+      "note": "Top Maharashtra college. Strong placements.",
+      "link": "https://www.coeptech.ac.in/"
+    },
+    {
+      "id": "vjti",
+      "name": "Veermata Jijabai Technological Institute (VJTI)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "MHT CET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹10.6 LPA avg (2024–25)",
+      "pkgL": 10.63,
+      "pkgKind": "avg",
+      "note": "Top Mumbai college.",
+      "link": "https://vjti.ac.in/"
+    },
+    {
+      "id": "sggs-nanded",
+      "name": "SGGS Institute of Engineering and Technology",
+      "city": "Nanded",
+      "state": "Maharashtra",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "MHT CET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided institute.",
+      "link": "https://www.sggs.ac.in/"
+    },
+    {
+      "id": "walchand",
+      "name": "Walchand College of Engineering",
+      "city": "Sangli",
+      "state": "Maharashtra",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "MHT CET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided autonomous college.",
+      "link": "https://www.walchandsangli.ac.in/"
+    },
+    {
+      "id": "dtu",
+      "name": "Delhi Technological University (DTU)",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JAC Delhi)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "math"
+      ],
+      "fee": "≈₹2.68L/yr",
+      "feeL": 2.68,
+      "pkg": "Not published as one average (branch-wise data)",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Strong CSE and placements. Offers Maths & Computing.",
+      "link": "https://dtu.ac.in/"
+    },
+    {
+      "id": "nsut",
+      "name": "Netaji Subhas University of Technology (NSUT)",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (JAC Delhi)"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Good Delhi option with strong CSE.",
+      "link": "https://nsut.ac.in/"
+    },
+    {
+      "id": "jadavpur",
+      "name": "Jadavpur University",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "WBJEE"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "≈₹6,000/yr (many branches)",
+      "feeL": 0.06,
+      "pkg": "Not published as one average (median only)",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Very low fee for a top college.",
+      "link": "https://jadavpuruniversity.in/"
+    },
+    {
+      "id": "kgec",
+      "name": "Kalyani Government Engineering College",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "WBJEE"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "≈₹16,800/yr (range)",
+      "feeL": 0.17,
+      "pkg": "≈ ₹5.8 LPA avg (2024; reported)",
+      "pkgL": 5.75,
+      "pkgKind": "avg",
+      "note": "Low fee. Good CSE and IT.",
+      "link": "https://www.kgec.edu.in/"
+    },
+    {
+      "id": "ceg-anna",
+      "name": "College of Engineering Guindy (Anna University)",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "TNEA"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top Tamil Nadu college. No entrance exam.",
+      "link": "https://www.annauniv.edu/"
+    },
+    {
+      "id": "psgtech",
+      "name": "PSG College of Technology",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "TNEA"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided, autonomous.",
+      "link": "https://www.psgtech.edu/"
+    },
+    {
+      "id": "tce",
+      "name": "Thiagarajar College of Engineering",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "TNEA"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided autonomous college.",
+      "link": "https://www.tce.edu/"
+    },
+    {
+      "id": "andhra-univ",
+      "name": "Andhra University College of Engineering",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "AP EAPCET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Old state university college.",
+      "link": "https://www.andhrauniversity.edu.in/"
+    },
+    {
+      "id": "jntuk-kakinada",
+      "name": "University College of Engineering, JNTU Kakinada",
+      "city": "Kakinada",
+      "state": "Andhra Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "AP EAPCET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university college.",
+      "link": "https://jntuk.edu.in/"
+    },
+    {
+      "id": "jntuh-hyd",
+      "name": "JNTUH University College of Engineering",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "TG EAPCET"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "≈₹50,000/yr (regular)",
+      "feeL": 0.5,
+      "pkg": "≈ ₹7 LPA avg (2024–25)",
+      "pkgL": 7,
+      "pkgKind": "avg",
+      "note": "Low fee. Offers CSE (AI/ML).",
+      "link": "https://jntuhceh.ac.in/"
+    },
+    {
+      "id": "osmania-uce",
+      "name": "University College of Engineering, Osmania University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "TG EAPCET"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹50,000/yr",
+      "feeL": 0.5,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Low fee. Old Hyderabad campus.",
+      "link": "https://uceou.edu/"
+    },
+    {
+      "id": "uvce",
+      "name": "University Visvesvaraya College of Engineering (UVCE)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "KCET"
+      ],
+      "streams": [
+        "cse",
+        "ai",
+        "ece",
+        "ee"
+      ],
+      "fee": "Check KEA fee notice",
+      "feeL": null,
+      "pkg": "≈ ₹7.4 LPA median (2024–25, NIRF)",
+      "pkgL": 7.42,
+      "pkgKind": "median",
+      "note": "Low fee. Offers AI & ML.",
+      "link": "https://uvce.ac.in/"
+    },
+    {
+      "id": "ldce",
+      "name": "L.D. College of Engineering",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "GUJCET (ACPC)",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Top Gujarat government college.",
+      "link": "https://ldce.ac.in/"
+    },
+    {
+      "id": "msu-baroda",
+      "name": "Faculty of Technology & Engineering, M.S. University of Baroda",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "GUJCET (ACPC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil",
+        "chem"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university college.",
+      "link": "https://www.msubaroda.ac.in/"
+    },
+    {
+      "id": "cet-trivandrum",
+      "name": "College of Engineering Trivandrum (CET)",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "KEAM"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "≈₹13,400/yr (first year)",
+      "feeL": 0.13,
+      "pkg": "≈ ₹7 LPA median (2024–25, NIRF)",
+      "pkgL": 7,
+      "pkgKind": "median",
+      "note": "Top Kerala college. Very low fee.",
+      "link": "https://www.cet.ac.in/"
+    },
+    {
+      "id": "nss-palakkad",
+      "name": "NSS College of Engineering",
+      "city": "Palakkad",
+      "state": "Kerala",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "KEAM"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided college.",
+      "link": "https://www.nssce.ac.in/"
+    },
+    {
+      "id": "mmmut",
+      "name": "Madan Mohan Malaviya University of Technology",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (UPTAC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university.",
+      "link": "https://mmmut.ac.in/"
+    },
+    {
+      "id": "hbtu",
+      "name": "Harcourt Butler Technical University",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (UPTAC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "chem"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Old UP institute. Known for chemical and core branches.",
+      "link": "https://hbtu.ac.in/"
+    },
+    {
+      "id": "knit",
+      "name": "Kamla Nehru Institute of Technology",
+      "city": "Sultanpur",
+      "state": "Uttar Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (UPTAC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided institute.",
+      "link": "https://knit.ac.in/"
+    },
+    {
+      "id": "sgsits",
+      "name": "SGSITS Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (MP DTE)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Government-aided autonomous institute.",
+      "link": "https://www.sgsits.ac.in/"
+    },
+    {
+      "id": "jec-jabalpur",
+      "name": "Jabalpur Engineering College",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (MP DTE)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Old state government college.",
+      "link": "https://www.jecjabalpur.ac.in/"
+    },
+    {
+      "id": "uiet-kurukshetra",
+      "name": "UIET, Kurukshetra University",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (Haryana)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university institute.",
+      "link": "https://uietkuk.ac.in/"
+    },
+    {
+      "id": "jcbose-ymca",
+      "name": "J.C. Bose University of Science and Technology, YMCA",
+      "city": "Faridabad",
+      "state": "Haryana",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (Haryana)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university.",
+      "link": "https://jcboseust.ac.in/"
+    },
+    {
+      "id": "mit-muzaffarpur",
+      "name": "Muzaffarpur Institute of Technology",
+      "city": "Muzaffarpur",
+      "state": "Bihar",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (UGEAC)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State government college.",
+      "link": "https://mitmuzaffarpur.org/"
+    },
+    {
+      "id": "vssut",
+      "name": "Veer Surendra Sai University of Technology (VSSUT)",
+      "city": "Burla",
+      "state": "Odisha",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (OJEE)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university.",
+      "link": "https://www.vssut.ac.in/"
+    },
+    {
+      "id": "outr",
+      "name": "Odisha University of Technology and Research (OUTR)",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "JEE Main (OJEE)"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "State university.",
+      "link": "https://outr.ac.in/"
+    },
+    {
+      "id": "assam-engg",
+      "name": "Assam Engineering College",
+      "city": "Guwahati",
+      "state": "Assam",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "Assam CEE"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "mech",
+        "civil"
+      ],
+      "fee": "Check official fee notice",
+      "feeL": null,
+      "pkg": "Not published as one overall average",
+      "pkgL": null,
+      "pkgKind": null,
+      "note": "Old Assam government college.",
+      "link": "https://aec.ac.in/"
+    },
+    {
+      "id": "gec-jhalawar",
+      "name": "Government Engineering College, Jhalawar",
+      "city": "Jhalawar",
+      "state": "Rajasthan",
+      "cat": "State",
+      "type": "Government",
+      "exams": [
+        "REAP",
+        "JEE Main"
+      ],
+      "streams": [
+        "cse",
+        "ece",
+        "ee",
+        "civil"
+      ],
+      "fee": "≈₹60,000/yr",
+      "feeL": 0.6,
+      "pkg": "≈ ₹5 LPA for CS (2024–25; not overall avg)",
+      "pkgL": 5,
+      "pkgKind": "reported",
+      "note": "State government college.",
+      "link": "https://gecj.ac.in/"
+    }
+  ]
+}

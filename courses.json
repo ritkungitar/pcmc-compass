@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "What you can do after Class 12 with PCM (and Computer Science)",
+    "verified": "2026-12-29",
+    "note": "Salary ranges are typical starting salaries in India (₹ per year, before tax) for fresh graduates. Your college, skills and internships change the number a lot."
+  },
+  "courses": [
+    {
+      "name": "B.Tech in Computer Science & Engineering (CSE)",
+      "duration": "4 years",
+      "entrance": "JEE Main, JEE Advanced (IITs), state CETs, BITSAT, VITEEE, SRMJEEE and other private tests",
+      "fees": "₹2–8 lakh total in government colleges; ₹4–16 lakh total in private colleges",
+      "salary": "₹4–12 LPA (₹20 LPA+ in top IITs and NITs)",
+      "careers": "Software engineer, backend/frontend developer, data engineer, site reliability engineer, product engineer",
+      "next": "M.Tech, MS abroad, MBA, or product management",
+      "tag": "Tech"
+    },
+    {
+      "name": "B.Tech CSE — Artificial Intelligence & Machine Learning",
+      "duration": "4 years",
+      "entrance": "Same as B.Tech CSE (JEE Main/Advanced, state CETs, private tests)",
+      "fees": "Same range as B.Tech CSE (₹2–16 lakh total)",
+      "salary": "₹5–15 LPA",
+      "careers": "AI/ML engineer, data scientist, computer vision engineer, NLP engineer, MLOps engineer",
+      "next": "M.Tech in AI, MS in ML/Data Science, research",
+      "tag": "AI/ML"
+    },
+    {
+      "name": "B.Tech in Data Science & Artificial Intelligence",
+      "duration": "4 years",
+      "entrance": "JEE Main/Advanced, state CETs, private tests",
+      "fees": "Same range as B.Tech CSE (₹2–16 lakh total)",
+      "salary": "₹5–14 LPA",
+      "careers": "Data scientist, data analyst, analytics consultant, ML engineer, BI developer",
+      "next": "MS in Data Science, M.Tech, MBA in Business Analytics",
+      "tag": "AI/ML"
+    },
+    {
+      "name": "B.Tech in Electronics & Communication (ECE) or Electrical",
+      "duration": "4 years",
+      "entrance": "JEE Main/Advanced, state CETs, private tests",
+      "fees": "₹2–14 lakh total",
+      "salary": "₹3.5–8 LPA",
+      "careers": "Embedded systems engineer, VLSI engineer, IoT engineer, robotics, power sector, EV companies",
+      "next": "M.Tech in VLSI/Embedded, MS, GATE, core PSU jobs",
+      "tag": "Core engineering"
+    },
+    {
+      "name": "B.Tech in Mechanical, Civil, Chemical or Aerospace",
+      "duration": "4 years",
+      "entrance": "JEE Main/Advanced, state CETs, private tests",
+      "fees": "₹2–14 lakh total",
+      "salary": "₹3–7 LPA",
+      "careers": "Design engineer, manufacturing, construction, process engineer, PSU jobs, consulting",
+      "next": "M.Tech, MBA, GATE, civil services",
+      "tag": "Core engineering"
+    },
+    {
+      "name": "BS-MS research programme (IISERs, IISc)",
+      "duration": "5 years (4 years at IISc)",
+      "entrance": "IAT (IISER Aptitude Test); IISc BS uses JEE Main/JEE Advanced/NEET scores",
+      "fees": "Low (₹1–2 lakh total; scholarships available)",
+      "salary": "₹4–8 LPA for research assistant or analyst roles; much higher after PhD abroad",
+      "careers": "Research scientist, data scientist, physicist, mathematician, biotech researcher",
+      "next": "PhD in India or abroad, MSc, data science roles",
+      "tag": "Research"
+    },
+    {
+      "name": "B.Sc Computer Science / B.Sc AI & ML / BCA",
+      "duration": "3 years",
+      "entrance": "Class 12 marks; CUET UG for central universities; some colleges take you directly",
+      "fees": "₹50,000 – ₹4 lakh total",
+      "salary": "₹2.5–6 LPA",
+      "careers": "Junior developer, data analyst, QA engineer, IT support, AI associate",
+      "next": "MCA, M.Sc CS/Data Science, M.Tech through GATE (some routes), direct jobs",
+      "tag": "Short degrees"
+    },
+    {
+      "name": "B.Sc Mathematics / Statistics",
+      "duration": "3 years",
+      "entrance": "Class 12 marks; CUET UG for central universities",
+      "fees": "₹30,000 – ₹2 lakh total",
+      "salary": "₹3–6 LPA (higher in analytics and actuarial roles)",
+      "careers": "Data analyst, statistician, risk analyst, actuary (with exams), teacher",
+      "next": "M.Sc Maths/Statistics, MA Economics, data science, Indian Statistical Service",
+      "tag": "Short degrees"
+    },
+    {
+      "name": "B.Sc Physics / Chemistry",
+      "duration": "3 years",
+      "entrance": "Class 12 marks; CUET UG for central universities",
+      "fees": "₹30,000 – ₹2 lakh total",
+      "salary": "₹3–6 LPA",
+      "careers": "Lab technician, research assistant, teacher, science writer, quality analyst",
+      "next": "M.Sc, PhD, B.Ed, data science",
+      "tag": "Short degrees"
+    },
+    {
+      "name": "Actuarial Science (IAI professional exams)",
+      "duration": "3–6 years (exams, with or without a degree)",
+      "entrance": "No entrance exam. Register with the Institute of Actuaries of India (IAI) along with a B.Sc/B.Com",
+      "fees": "About ₹1–3 lakh for exams over the years",
+      "salary": "₹6–10 LPA as a trainee; ₹15–25 LPA+ after full qualification",
+      "careers": "Actuary in insurance, pensions, banking risk, consulting",
+      "next": "Fellowship (FIAI/FIA), MBA, risk management",
+      "tag": "Special paths"
+    },
+    {
+      "name": "BS in Data Science & Applications (IIT Madras, online)",
+      "duration": "3–4 years (flexible, online)",
+      "entrance": "No entrance exam. Qualifying test at the end of the first term",
+      "fees": "About ₹3–4 lakh total (you pay per term)",
+      "salary": "Same job market as B.Sc; graduates have got ₹6–12 LPA roles",
+      "careers": "Data analyst, data scientist, developer",
+      "next": "M.Sc or MS, or work while you study",
+      "tag": "Special paths"
+    },
+    {
+      "name": "B.Des / B.Arch (design and architecture)",
+      "duration": "4 years (B.Des), 5 years (B.Arch)",
+      "entrance": "B.Des: NID DAT, UCEED, NIFT; B.Arch: NATA or JEE Main Paper 2",
+      "fees": "₹1–8 lakh total (varies by institute)",
+      "salary": "₹3–7 LPA",
+      "careers": "Product designer, UI/UX designer, architect, fashion designer",
+      "next": "M.Des, M.Arch, design entrepreneurship",
+      "tag": "Other options"
+    },
+    {
+      "name": "Other paths open to PCM students",
+      "duration": "Varies",
+      "entrance": "CA Foundation (after Class 12), CS Foundation, CLAT, NDA, IPMAT, CUET",
+      "fees": "₹1–10 lakh total depending on the path",
+      "salary": "₹4–10 LPA for CA/CS/law; defence pay as per government scale",
+      "careers": "Chartered accountant, company secretary, lawyer, defence officer, business manager",
+      "next": "Professional certifications, MBA, LLM",
+      "tag": "Other options"
+    }
+  ]
+}

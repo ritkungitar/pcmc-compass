@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Engineering streams in India: what each one is, exams and jobs",
+    "verified": "2026-12-29",
+    "note": "Salary ranges are typical starting salaries in India (per year, before tax). Your college, skills and internships change the number a lot."
+  },
+  "streams": [
+    {
+      "id": "cse",
+      "name": "Computer Science & IT",
+      "short": "CSE / IT",
+      "kind": "core",
+      "blurb": "Software, algorithms, systems and networks. The most popular engineering stream.",
+      "exams": "JEE Main, JEE Advanced, state CETs, BITSAT, VITEEE, SRMJEEE, MET, COMEDK",
+      "roles": "Software engineer, backend or frontend developer, data engineer, DevOps engineer, product engineer",
+      "salary": "₹4–12 LPA (₹20 LPA+ from top IITs and NITs)"
+    },
+    {
+      "id": "ai",
+      "name": "AI, Machine Learning & Data Science",
+      "short": "AI / ML",
+      "kind": "new",
+      "blurb": "Builds systems that learn from data: machine learning, computer vision, natural language and analytics.",
+      "exams": "Same as CSE. Some colleges have a separate AI/DS branch code in JoSAA or their own test.",
+      "roles": "AI/ML engineer, data scientist, data analyst, computer-vision engineer, MLOps engineer",
+      "salary": "₹5–15 LPA for AI/ML roles; ₹4–8 LPA for analytics at the start"
+    },
+    {
+      "id": "ece",
+      "name": "Electronics & Communication",
+      "short": "ECE",
+      "kind": "core",
+      "blurb": "Chips, embedded systems, communication, VLSI and IoT devices.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Embedded engineer, VLSI engineer, IoT developer, telecom engineer, hardware designer",
+      "salary": "₹3.5–8 LPA"
+    },
+    {
+      "id": "ee",
+      "name": "Electrical & Power",
+      "short": "Electrical",
+      "kind": "core",
+      "blurb": "Power generation, transmission, electric vehicles, motors and control systems.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Power engineer, EV engineer, control systems engineer, PSU jobs (NTPC, BHEL)",
+      "salary": "₹3.5–7 LPA"
+    },
+    {
+      "id": "mech",
+      "name": "Mechanical",
+      "short": "Mechanical",
+      "kind": "core",
+      "blurb": "Machines, manufacturing, thermal systems, design and automobiles.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Design engineer, manufacturing engineer, automotive engineer, PSU jobs",
+      "salary": "₹3–6 LPA"
+    },
+    {
+      "id": "civil",
+      "name": "Civil",
+      "short": "Civil",
+      "kind": "core",
+      "blurb": "Buildings, roads, bridges, water systems and infrastructure planning.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Site engineer, structural engineer, construction manager, government jobs (PWD, railways)",
+      "salary": "₹3–5 LPA"
+    },
+    {
+      "id": "chem",
+      "name": "Chemical",
+      "short": "Chemical",
+      "kind": "core",
+      "blurb": "Processes that turn raw materials into fuels, medicines, foods and materials.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Process engineer, plant engineer, quality engineer, oil and pharma companies",
+      "salary": "₹3.5–7 LPA"
+    },
+    {
+      "id": "bio",
+      "name": "Biotechnology & Biomedical",
+      "short": "Biotech",
+      "kind": "new",
+      "blurb": "Engineering for healthcare: medical devices, imaging, diagnostics and biological systems.",
+      "exams": "JEE Main, JEE Advanced, state CETs, private tests",
+      "roles": "Biomedical engineer, medical-device engineer, clinical engineer, research associate",
+      "salary": "₹3–5.5 LPA at the start; more with a master's"
+    },
+    {
+      "id": "aero",
+      "name": "Aerospace & Avionics",
+      "short": "Aerospace",
+      "kind": "new",
+      "blurb": "Aircraft, spacecraft, rockets, drones, propulsion and flight electronics.",
+      "exams": "JEE Advanced (IITs, IIST), JEE Main, state CETs, private tests",
+      "roles": "Aerospace design engineer, propulsion engineer, drone engineer, avionics engineer, ISRO/DRDO jobs",
+      "salary": "≈₹3–5.2 LPA at the start (sector estimate)"
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics & Mechatronics",
+      "short": "Robotics",
+      "kind": "new",
+      "blurb": "Machines that sense, move and act. It joins mechanics, electronics, control and software.",
+      "exams": "JEE Advanced (IIT Bhilai), JEE Main (NIT Patna, IIIT Bhagalpur), private tests",
+      "roles": "Robotics engineer, automation engineer, controls engineer, embedded systems engineer",
+      "salary": "≈₹3–7 LPA at the start"
+    },
+    {
+      "id": "energy",
+      "name": "Energy & Sustainability",
+      "short": "Energy",
+      "kind": "new",
+      "blurb": "Solar, wind, batteries, smart grids and clean-energy projects.",
+      "exams": "JEE Advanced (IIT Bombay, Delhi, Roorkee), private tests",
+      "roles": "Energy systems engineer, renewable-energy engineer, battery engineer, sustainability analyst",
+      "salary": "≈₹3–7 LPA at the start (use as a guide)"
+    },
+    {
+      "id": "math",
+      "name": "Mathematics & Computing",
+      "short": "Maths & Computing",
+      "kind": "new",
+      "blurb": "Advanced maths, statistics, algorithms and computing for analytics, finance and research.",
+      "exams": "JEE Advanced (IIT Delhi, Hyderabad, Indore, Ropar), JEE Main (MNIT Jaipur), BITSAT",
+      "roles": "Quant analyst, software engineer, data scientist, research assistant, actuary (with exams)",
+      "salary": "₹4–10 LPA (analytics at 0–3 years: ₹3.7–7.1 LPA)"
+    },
+    {
+      "id": "cyber",
+      "name": "Cyber Security",
+      "short": "Cyber Security",
+      "kind": "new",
+      "blurb": "Protects systems, networks and data. Usually a CSE or ECE specialisation, not a separate main branch.",
+      "exams": "Same as CSE or ECE at the college that offers the specialisation",
+      "roles": "Security analyst, SOC analyst, penetration tester, security engineer",
+      "salary": "≈₹3.8–7 LPA at the start"
+    }
+  ]
+}
