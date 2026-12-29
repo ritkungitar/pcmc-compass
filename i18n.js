@@ -359,7 +359,7 @@ Object.assign(STRINGS.en, {
   coursesLabel: "Courses",
   intakeLabel: "Approved intake",
   universityLabel: "University",
-  searchOfficial: "Search official site ↗",
+  searchOfficial: "Find official website ↗",
   cmpCourses: "Courses",
 });
 Object.assign(STRINGS.hi, {
@@ -368,4 +368,20 @@ Object.assign(STRINGS.hi, {
   universityLabel: "विश्वविद्यालय",
   searchOfficial: "आधिकारिक साइट खोजें ↗",
   cmpCourses: "कोर्स",
+});
+
+// Pass 4b: honest labels for colleges without a linked official site
+Object.assign(STRINGS.en, {
+  noLinkNote: "Website not linked yet. We only show links we have checked.",
+  notHere: "Not published here — check the official site.",
+  sendSite: "Know the official site? Send it to us",
+  sourceLabel: "Source",
+  feedbackPrefill: "Official website suggestion for {name}: ",
+});
+Object.assign(STRINGS.hi, {
+  noLinkNote: "वेबसाइट अभी लिंक नहीं है। हम सिर्फ़ जाँची हुई लिंक दिखाते हैं।",
+  notHere: "यहाँ नहीं दिया है — आधिकारिक साइट पर देखें।",
+  sendSite: "आधिकारिक साइट पता है? हमें भेजें",
+  sourceLabel: "स्रोत",
+  feedbackPrefill: "{name} के लिए आधिकारिक वेबसाइट सुझाव: ",
 });

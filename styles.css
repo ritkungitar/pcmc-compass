@@ -3458,3 +3458,10 @@ html[data-theme="dark"] .chip.active {
   color: var(--ink-2);
   font-weight: 600;
 }
+
+.college-source {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.76rem;
+}

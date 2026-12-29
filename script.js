@@ -877,7 +877,7 @@ function feeTextFor(c) {
   if (c.fee) return c.fee;
   const min = c.feeMin;
   const max = c.feeMax;
-  if (min == null && max == null) return "Check official site";
+  if (min == null && max == null) return t("notHere");
   if (min != null && max != null && min !== max) return `≈₹${fmtRupees(min)}–${fmtRupees(max)}/yr`;
   return `≈₹${fmtRupees(min ?? max)}/yr`;
 }
@@ -898,7 +898,7 @@ function collegeFromRow(r) {
     feeMin: r.annual_fee_min,
     feeMax: r.annual_fee_max,
     hostel: r.hostel_fee_est,
-    pkg: m.pkg || "Check official site",
+    pkg: m.pkg || "",
     pkgL: typeof m.pkgL === "number" ? m.pkgL : null,
     note: m.note || "",
     link: r.official_url || m.link || "",
@@ -1001,7 +1001,7 @@ function collegeCardHtml(c) {
   const roi = roiRatio(c.feeL, c.pkgL);
   const compared = state.compare.includes(String(c.id));
   const feeText = feeTextFor(c);
-  const pkgText = c.pkg || t("notPublished");
+  const pkgText = c.pkg || t("notHere");
   const examText = (c.exams || []).length ? c.exams.join(", ") : t("notPublished");
   const hostelText = c.hostel != null ? `≈₹${fmtRupees(c.hostel)}/yr` : "≈₹0.75L/yr (est.)";
   const facts = state.costMode
@@ -1039,6 +1039,14 @@ function collegeCardHtml(c) {
   const uniLine = uniClean
     ? `<p class="college-extra small muted"><strong>${esc(t("universityLabel"))}:</strong> ${esc(uniClean)}</p>`
     : "";
+  const noLinkLine = c.link ? "" : `<p class="college-extra small muted">${esc(t("noLinkNote"))}</p>`;
+  const sourceLine =
+    !c.isCurated && c.sourceNote
+      ? `<p class="college-extra college-source small muted">${esc(t("sourceLabel"))}: ${esc(c.sourceNote)}</p>`
+      : "";
+  const sendSiteBtn = c.link
+    ? ""
+    : `<button class="link-btn" type="button" data-send-site="${esc(c.name)}">${esc(t("sendSite"))}</button>`;
   return `
       <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
         <div class="college-head">
@@ -1050,11 +1058,12 @@ function collegeCardHtml(c) {
         </div>
         <p class="college-loc">${esc(c.city)}${c.city && c.state ? ", " : ""}${esc(c.state)}${c.type ? ` · ${esc(c.type === "Government" ? "Government" : c.type === "Private" ? "Private" : c.type)}` : ""}</p>
         <div class="college-facts">${facts}</div>
-        ${courseLine}${uniLine}
+        ${courseLine}${uniLine}${noLinkLine}
         <div class="college-streams">${streamTags}${extraTags}</div>
         ${c.note ? `<p class="college-note">${esc(c.note)}</p>` : ""}
         <div class="college-foot">
           ${siteLink}
+          ${sendSiteBtn}
           ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
             <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
@@ -1063,6 +1072,7 @@ function collegeCardHtml(c) {
           </label>
           ${bookmarkBtn("college", c.id)}
         </div>
+        ${sourceLine}
       </article>`;
 }
 
@@ -1416,7 +1426,7 @@ function renderCompareModal() {
     { label: t("cmpStateCity"), get: (c) => [c.city, c.state].filter(Boolean).join(", ") || t("notPublished") },
     { label: t("cmpCourses"), get: (c) => courseSummary(c, 6) || t("notPublished") },
     { label: t("cmpType"), get: (c) => `${c.cat === "GFTI" ? "Govt" : c.cat || "–"} · ${c.type || "–"}` },
-    { label: t("cmpPackage"), get: (c) => c.pkg || t("notPublished") },
+    { label: t("cmpPackage"), get: (c) => c.pkg || t("notHere") },
     {
       label: t("cmpRoi"),
       get: (c) => {
@@ -2746,6 +2756,18 @@ async function init() {
   }
   setupFeedback();
   initSupabase();
+
+  // "Know the official site? Send it to us" buttons on college cards.
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest("[data-send-site]");
+    if (!btn) return;
+    openFeedback();
+    const msg = $("#feedback-message");
+    if (msg) {
+      msg.value = t("feedbackPrefill").replace("{name}", btn.dataset.sendSite);
+      setTimeout(() => msg.focus(), 60);
+    }
+  });
 
   // Homepage CTAs: jump straight into the full colleges directory.
   $$("[data-explore]").forEach((el) => {
