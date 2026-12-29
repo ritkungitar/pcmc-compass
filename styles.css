@@ -2093,6 +2093,23 @@ html[data-theme="dark"] .chip.active {
   transform: translateY(0);
 }
 
+/* List cards are never hidden by the reveal animation. */
+.exam-card,
+.college-card,
+.stream-card,
+.course-card,
+.saved-card {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {

@@ -288,10 +288,20 @@ function setupReveal() {
 }
 
 function revealVisible() {
-  // Reveal anything that became visible after a tab switch.
+  // Reveal anything that is on screen now. Watch anything else, so newly added
+  // elements (filter changes, tab switches) never stay hidden below the fold.
   $$(".reveal:not(.in)").forEach((el) => {
+    if (!revealObserver) {
+      el.classList.add("in");
+      return;
+    }
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add("in");
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("in");
+      revealObserver.unobserve(el);
+    } else {
+      revealObserver.observe(el);
+    }
   });
 }
 
@@ -508,7 +518,7 @@ function renderExams(now) {
           : esc(exam.examText);
       const badge = st.state === "open" ? "OPEN" : st.state === "closed" ? "CLOSED" : st.state === "waiting" ? "NEXT" : "SOON";
       return `
-      <article class="exam-card reveal ${isOpen ? "is-open" : ""}" id="exam-${esc(exam.id)}">
+      <article class="exam-card ${isOpen ? "is-open" : ""}" id="exam-${esc(exam.id)}">
         <div class="exam-top">
           <h3>${esc(exam.name)}</h3>
           <span class="badge ${st.tone}">${badge}</span>
@@ -800,7 +810,7 @@ function renderColleges() {
           <div class="fact"><span>Package (reported)</span><strong>${esc(c.pkg)}</strong></div>
           <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>`;
       return `
-      <article class="college-card reveal ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
+      <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
         <div class="college-head">
           <h3>${esc(c.name)}</h3>
           <div class="college-badges">
@@ -1104,7 +1114,7 @@ function renderStreams() {
     .map((s) => {
       const count = state.colleges.filter((c) => c.streams.includes(s.id)).length;
       return `
-      <article class="stream-card reveal" id="stream-${esc(s.id)}">
+      <article class="stream-card" id="stream-${esc(s.id)}">
         <span class="course-tag ${s.kind === "new" ? "new" : ""}">${s.kind === "new" ? "New-age stream" : "Core stream"}</span>
         <h3>${esc(s.name)}</h3>
         <p class="stream-desc">${esc(s.blurb)}</p>
@@ -1136,7 +1146,7 @@ function renderCourses() {
   $("#course-list").innerHTML = state.courses
     .map(
       (c, i) => `
-      <article class="course-card reveal" id="course-${i}">
+      <article class="course-card" id="course-${i}">
         <span class="course-tag">${esc(c.tag)}</span>
         <h3>${esc(c.name)}</h3>
         <div class="course-meta">
