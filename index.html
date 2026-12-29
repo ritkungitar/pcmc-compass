@@ -203,7 +203,7 @@
       <section class="tabpane" id="colleges" data-pane="colleges" role="tabpanel" aria-labelledby="tab-colleges" hidden>
         <div class="pane-head reveal">
           <p class="eyebrow">02 · Engineering colleges</p>
-          <h2>138 engineering colleges across India</h2>
+          <h2 id="college-heading">138 engineering colleges across India</h2>
           <p class="section-lead">
             IITs, NITs, IIITs, other government institutes, state colleges and private universities.
             Pick a stream to see which colleges offer it.
@@ -267,18 +267,6 @@
             </select>
           </label>
           <label class="select-wrap">
-            <span>Type of college</span>
-            <select id="college-cat">
-              <option value="all">All</option>
-              <option value="IIT">IIT</option>
-              <option value="NIT">NIT</option>
-              <option value="IIIT">IIIT</option>
-              <option value="GFTI">Other govt</option>
-              <option value="State">State college</option>
-              <option value="Private">Private</option>
-            </select>
-          </label>
-          <label class="select-wrap">
             <span>State</span>
             <select id="college-state">
               <option value="all">All states</option>
@@ -295,28 +283,104 @@
           </label>
         </div>
 
-        <div class="filter-row reveal">
-          <div class="chips" id="college-type" role="group" aria-label="Filter by ownership">
-            <button class="chip active" data-type="all" type="button">All</button>
-            <button class="chip" data-type="Government" type="button">Government</button>
-            <button class="chip" data-type="Private" type="button">Private</button>
+        <details class="filter-panel reveal" id="college-filters" open>
+          <summary>
+            <span>Filters for everyone</span>
+            <span class="filter-hint">Budget, category, exam, state, college type</span>
+          </summary>
+          <div class="filter-panel-body">
+            <div class="filter-group">
+              <span class="filter-label">Budget / yearly fee</span>
+              <div class="chips" id="college-budget" role="group" aria-label="Filter by yearly fee">
+                <button class="chip active" data-budget="all" type="button">All</button>
+                <button class="chip" data-budget="u25k" type="button">Under ₹25k/yr (Govt)</button>
+                <button class="chip" data-budget="25k-1l" type="button">₹25k–₹1L/yr</button>
+                <button class="chip" data-budget="1l-3l" type="button">₹1L–₹3L/yr</button>
+                <button class="chip" data-budget="3l+" type="button">₹3L+/yr</button>
+              </div>
+              <div class="filter-toggles">
+                <label class="switch-wrap" title="Also show colleges whose fee is not confirmed yet">
+                  <input type="checkbox" id="include-unverified" />
+                  <span class="switch" aria-hidden="true"></span>
+                  <span>Include unverified fees</span>
+                </label>
+                <label class="switch-wrap" title="Show a hostel and mess cost estimate on each card">
+                  <input type="checkbox" id="hostel-toggle" />
+                  <span class="switch" aria-hidden="true"></span>
+                  <span>Show Hostel/Mess Est.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Category &amp; waiver</span>
+              <div class="chips" id="college-category" role="group" aria-label="Filter by category support">
+                <button class="chip active" data-category="all" type="button">All</button>
+                <button class="chip" data-category="General" type="button">General</button>
+                <button class="chip" data-category="EWS" type="button">EWS</button>
+                <button class="chip" data-category="OBC-NCL" type="button">OBC-NCL</button>
+                <button class="chip" data-category="SC" type="button">SC</button>
+                <button class="chip" data-category="ST" type="button">ST</button>
+                <button class="chip" data-category="PwD" type="button">PwD</button>
+              </div>
+              <div class="filter-toggles">
+                <label class="switch-wrap" title="Colleges with Tuition Fee Waiver seats">
+                  <input type="checkbox" id="tfw-toggle" />
+                  <span class="switch" aria-hidden="true"></span>
+                  <span>TFW (Tuition Fee Waiver)</span>
+                </label>
+                <label class="switch-wrap" title="Colleges friendly for NSP and state scholarships">
+                  <input type="checkbox" id="scholarship-toggle" />
+                  <span class="switch" aria-hidden="true"></span>
+                  <span>Scholarship-Friendly</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">College type</span>
+              <div class="chips" id="college-type" role="group" aria-label="Filter by college type">
+                <button class="chip active" data-type="all" type="button">All</button>
+                <button class="chip" data-type="govt-top" type="button">Govt / IIT / NIT / IIIT / GFTI</button>
+                <button class="chip" data-type="state" type="button">State Govt</button>
+                <button class="chip" data-type="autonomous" type="button">Autonomous</button>
+                <button class="chip" data-type="private" type="button">Private / Deemed</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Exam accepted</span>
+              <div class="chips" id="college-exam" role="group" aria-label="Filter by entrance exam">
+                <button class="chip active" data-exam="all" type="button">All exams</button>
+                <button class="chip" data-exam="JEE Main" type="button">JEE Main</button>
+                <button class="chip" data-exam="JEE Advanced" type="button">JEE Advanced</button>
+                <button class="chip" data-exam="BITSAT" type="button">BITSAT</button>
+                <button class="chip" data-exam="KCET" type="button">KCET</button>
+                <button class="chip" data-exam="MHT-CET" type="button">MHT-CET</button>
+                <button class="chip" data-exam="WBJEE" type="button">WBJEE</button>
+                <button class="chip" data-exam="TNEA" type="button">TNEA</button>
+                <button class="chip" data-exam="KEAM" type="button">KEAM</button>
+                <button class="chip" data-exam="GUJCET" type="button">GUJCET</button>
+                <button class="chip" data-exam="COMEDK" type="button">COMEDK</button>
+                <button class="chip" data-exam="AEEE" type="button">AEEE</button>
+                <button class="chip" data-exam="VITEEE" type="button">VITEEE</button>
+                <button class="chip" data-exam="MET" type="button">MET</button>
+              </div>
+            </div>
+
+            <div class="filter-toggles filter-toggles-wide">
+              <div class="chips" id="pred-filter" role="group" aria-label="Filter by predicted chance" hidden>
+                <button class="chip active" data-pred="all" type="button">All colleges</button>
+                <button class="chip" data-pred="tagged" type="button">Only my chances</button>
+              </div>
+              <label class="switch-wrap" title="Switch between yearly tuition and total 4-year cost with ROI">
+                <input type="checkbox" id="cost-toggle" />
+                <span class="switch" aria-hidden="true"></span>
+                <span>Show 4-yr total cost + ROI</span>
+              </label>
+            </div>
           </div>
-          <div class="chips" id="college-fee" role="group" aria-label="Filter by yearly fee">
-            <button class="chip active" data-fee="all" type="button">Any fee</button>
-            <button class="chip" data-fee="low" type="button">Under ₹1L / yr</button>
-            <button class="chip" data-fee="mid" type="button">₹1L–3L / yr</button>
-            <button class="chip" data-fee="high" type="button">Above ₹3L / yr</button>
-          </div>
-          <div class="chips" id="pred-filter" role="group" aria-label="Filter by predicted chance" hidden>
-            <button class="chip active" data-pred="all" type="button">All colleges</button>
-            <button class="chip" data-pred="tagged" type="button">Only my chances</button>
-          </div>
-          <label class="switch-wrap" title="Switch between yearly tuition and total 4-year cost with ROI">
-            <input type="checkbox" id="cost-toggle" />
-            <span class="switch" aria-hidden="true"></span>
-            <span>Show 4-yr total cost + ROI</span>
-          </label>
-        </div>
+        </details>
 
         <div class="list-meta">
           <p class="small muted" id="college-count">Loading…</p>
@@ -324,6 +388,10 @@
         </div>
 
         <div class="college-grid" id="college-list"></div>
+        <div class="load-more-wrap">
+          <button class="btn btn-ghost" id="college-load-more" type="button" hidden>Load more colleges</button>
+          <p class="small muted" id="college-load-status" hidden></p>
+        </div>
         <p class="empty" id="college-empty" hidden>No college matches these filters. Try another stream or clear the filters.</p>
         <p class="small muted reveal">
           Fees are approximate yearly amounts in INR (general category, hostel and mess usually extra).

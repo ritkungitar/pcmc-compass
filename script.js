@@ -36,12 +36,19 @@ const state = {
   examFilter: "all",
   examCategory: "all",
   collegeStream: "all",
-  collegeCat: "all",
   collegeType: "all",
   collegeState: "all",
-  collegeFee: "all",
+  collegeBudget: "all",
+  collegeCategory: "all",
+  collegeExam: "all",
   collegeQuery: "",
   collegeSort: "default",
+  collegePage: 1,
+  includeUnverified: false,
+  showHostel: false,
+  tfwOnly: false,
+  scholarshipOnly: false,
+  remoteColleges: { active: false, rows: [], total: 0, loading: false, disabled: false },
   saved: { exam: [], college: [], stream: [], course: [] },
   user: null,
   profile: null,
@@ -723,13 +730,117 @@ function fmtLakh(n) {
   return "₹" + (Math.round(n * 10) / 10).toFixed(1) + "L";
 }
 
-function matchesFee(feeL, bucket) {
+const COLLEGE_PAGE_SIZE = 24;
+const COLLEGE_COLUMNS =
+  "id,slug,name,city,district,state,type,exam_accepted,annual_fee_min,annual_fee_max,hostel_fee_est,category_support,tfw_available,scholarship_friendly,official_url,is_curated,meta";
+
+function feeRupees(c) {
+  if (typeof c.feeMin === "number") return c.feeMin;
+  if (c.feeL != null) return Number(c.feeL) * 100000;
+  return null;
+}
+
+function matchesBudget(c, bucket, includeUnverified) {
   if (bucket === "all") return true;
-  if (feeL == null) return false;
-  if (bucket === "low") return feeL < 1;
-  if (bucket === "mid") return feeL >= 1 && feeL <= 3;
-  if (bucket === "high") return feeL > 3;
+  const fee = feeRupees(c);
+  if (fee == null) return Boolean(includeUnverified);
+  if (bucket === "u25k") return fee < 25000;
+  if (bucket === "25k-1l") return fee >= 25000 && fee < 100000;
+  if (bucket === "1l-3l") return fee >= 100000 && fee <= 300000;
+  if (bucket === "3l+") return fee > 300000;
   return true;
+}
+
+const normText = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function examMatches(exams, chip) {
+  if (chip === "all") return true;
+  const want = normText(chip);
+  return (exams || []).some((e) => normText(e).includes(want));
+}
+
+function matchesType(c, typeChip) {
+  if (typeChip === "all") return true;
+  const cat = c.cat || "";
+  const topGovt = ["IIT", "NIT", "IIIT", "GFTI"];
+  if (typeChip === "govt-top") return topGovt.includes(cat);
+  if (typeChip === "state") {
+    return cat === "State" || cat === "Autonomous" || (c.type === "Government" && !topGovt.includes(cat));
+  }
+  if (typeChip === "autonomous") return c.type === "Autonomous" || cat === "Autonomous" || Boolean(c.autonomous);
+  if (typeChip === "private") return c.type === "Private" || cat === "Private" || cat === "Deemed";
+  return true;
+}
+
+function matchesCategory(c, category) {
+  if (category === "all") return true;
+  const support = c.categorySupport || [];
+  if (!support.length) return true; // support not confirmed yet: keep it visible
+  const norm = support.map(normText);
+  if (norm.includes("all") || norm.includes("general")) return true;
+  return norm.includes(normText(category));
+}
+
+function matchesCommonFilters(c) {
+  if (state.collegeType !== "all" && !matchesType(c, state.collegeType)) return false;
+  if (!matchesBudget(c, state.collegeBudget, state.includeUnverified)) return false;
+  if (!matchesCategory(c, state.collegeCategory)) return false;
+  if (!examMatches(c.exams, state.collegeExam)) return false;
+  if (state.tfwOnly && !c.tfw) return false;
+  if (state.scholarshipOnly && !c.scholarshipFriendly) return false;
+  return true;
+}
+
+function fmtRupees(n) {
+  if (n == null) return "Check official site";
+  if (n >= 100000) return Math.round(n / 10000) / 10 + "L";
+  if (n >= 1000) return Math.round(n / 1000) + "k";
+  return String(n);
+}
+
+function feeTextFor(c) {
+  if (c.fee) return c.fee;
+  const min = c.feeMin;
+  const max = c.feeMax;
+  if (min == null && max == null) return "Check official site";
+  if (min != null && max != null && min !== max) return `≈₹${fmtRupees(min)}–${fmtRupees(max)}/yr`;
+  return `≈₹${fmtRupees(min ?? max)}/yr`;
+}
+
+function collegeFromRow(r) {
+  const m = r.meta || {};
+  return {
+    id: r.slug || m.id || String(r.id),
+    name: r.name || m.name || "College",
+    city: r.city || m.city || "",
+    state: r.state || m.state || "",
+    cat: m.cat || (r.type === "Government" ? "GFTI" : r.type === "Private" ? "Private" : r.type || ""),
+    type: m.type || r.type || "",
+    exams: Array.isArray(r.exam_accepted) && r.exam_accepted.length ? r.exam_accepted : m.exams || [],
+    streams: Array.isArray(m.streams) ? m.streams : [],
+    fee: m.fee || "",
+    feeL: typeof m.feeL === "number" ? m.feeL : r.annual_fee_min != null ? r.annual_fee_min / 100000 : null,
+    feeMin: r.annual_fee_min,
+    feeMax: r.annual_fee_max,
+    hostel: r.hostel_fee_est,
+    pkg: m.pkg || "Check official site",
+    pkgL: typeof m.pkgL === "number" ? m.pkgL : null,
+    note: m.note || "",
+    link: r.official_url || m.link || "",
+    categorySupport: r.category_support || [],
+    tfw: Boolean(r.tfw_available),
+    scholarshipFriendly: Boolean(r.scholarship_friendly),
+    isCurated: Boolean(r.is_curated),
+  };
+}
+
+function findCollege(id) {
+  const key = String(id);
+  return (
+    state.remoteColleges.rows.find((c) => String(c.id) === key) ||
+    state.colleges.find((c) => String(c.id) === key) ||
+    null
+  );
 }
 
 function sortColleges(rows) {
@@ -753,78 +864,89 @@ function sortColleges(rows) {
   return rows;
 }
 
-function renderColleges() {
-  const listEl = $("#college-list");
+function localFilteredColleges() {
   const q = state.collegeQuery.trim().toLowerCase();
-  const activeStream = state.collegeStream !== "all" ? state.streamById.get(state.collegeStream) : null;
-
-  const filtered = state.colleges.filter((c) => {
+  return state.colleges.filter((c) => {
     if (state.collegeStream !== "all" && !c.streams.includes(state.collegeStream)) return false;
-    if (state.collegeCat !== "all" && c.cat !== state.collegeCat) return false;
-    if (state.collegeType !== "all" && c.type !== state.collegeType) return false;
     if (state.collegeState !== "all" && c.state !== state.collegeState) return false;
-    if (!matchesFee(c.feeL, state.collegeFee)) return false;
+    if (!matchesCommonFilters(c)) return false;
     if (state.pred.active && state.pred.filter === "tagged" && !chanceFor(c)) return false;
     if (!q) return true;
     const streamNames = c.streams.map((id) => state.streamById.get(id)?.name || id).join(" ");
-    return [c.name, c.city, c.state, c.cat, c.type, c.note, c.exams.join(" "), streamNames].join(" ").toLowerCase().includes(q);
+    return [c.name, c.city, c.state, c.cat, c.type, c.note, (c.exams || []).join(" "), streamNames]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
   });
+}
 
-  const rows = sortColleges(filtered);
-
-  const hasFilter =
-    Boolean(q) ||
+function hasCollegeFilter() {
+  return (
+    Boolean(state.collegeQuery.trim()) ||
     state.collegeStream !== "all" ||
-    state.collegeCat !== "all" ||
     state.collegeType !== "all" ||
     state.collegeState !== "all" ||
-    state.collegeFee !== "all" ||
+    state.collegeBudget !== "all" ||
+    state.collegeCategory !== "all" ||
+    state.collegeExam !== "all" ||
+    state.tfwOnly ||
+    state.scholarshipOnly ||
     (state.pred.active && state.pred.filter === "tagged") ||
-    state.collegeSort !== "default";
-  $("#college-reset").hidden = !hasFilter;
-  $("#college-count").textContent = activeStream
-    ? `Showing ${rows.length} of ${state.colleges.length} colleges · ${activeStream.name}`
-    : `Showing ${rows.length} of ${state.colleges.length} colleges`;
-  $("#college-empty").hidden = rows.length !== 0;
+    state.collegeSort !== "default"
+  );
+}
 
-  renderStreamInfo();
-
-  listEl.innerHTML = rows
-    .map((c) => {
-      const streamTags = c.streams
-        .map((id) => `<span class="stream-tag">${esc(state.streamById.get(id)?.short || id)}</span>`)
-        .join("");
-      const chance = chanceFor(c);
-      const total = fourYearTotal(c.feeL);
-      const roi = roiRatio(c.feeL, c.pkgL);
-      const compared = state.compare.includes(String(c.id));
-      const facts = state.costMode
-        ? `
-          <div class="fact"><span>Annual tuition</span><strong>${esc(c.fee)}</strong></div>
+function collegeCardHtml(c) {
+  const streams = Array.isArray(c.streams) ? c.streams : [];
+  const streamTags = streams
+    .map((id) => `<span class="stream-tag">${esc(state.streamById.get(id)?.short || id)}</span>`)
+    .join("");
+  const extraTags =
+    (c.tfw ? '<span class="stream-tag waiver">TFW</span>' : "") +
+    (c.scholarshipFriendly ? '<span class="stream-tag waiver">Scholarship-friendly</span>' : "");
+  const chance = chanceFor(c);
+  const total = fourYearTotal(c.feeL);
+  const roi = roiRatio(c.feeL, c.pkgL);
+  const compared = state.compare.includes(String(c.id));
+  const feeText = feeTextFor(c);
+  const pkgText = c.pkg || "Check official site";
+  const examText = (c.exams || []).length ? c.exams.join(", ") : "Check official site";
+  const hostelText = c.hostel != null ? `≈₹${fmtRupees(c.hostel)}/yr` : "≈₹0.75L/yr (est.)";
+  const facts = state.costMode
+    ? `
+          <div class="fact"><span>Annual tuition</span><strong>${esc(feeText)}</strong></div>
           <div class="fact"><span>4-yr total (est.)</span><strong>${total != null ? fmtLakh(total) : "Check official"}</strong></div>
-          <div class="fact"><span>Median package</span><strong>${esc(c.pkg)}</strong></div>
+          <div class="fact"><span>Median package</span><strong>${esc(pkgText)}</strong></div>
           <div class="fact"><span>Placement ROI</span><strong>${roi != null ? roi.toFixed(2) + "× package / cost" : "Not available"}</strong></div>
-          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>`
-        : `
-          <div class="fact"><span>Fee / year</span><strong>${esc(c.fee)}</strong></div>
-          <div class="fact"><span>Package (reported)</span><strong>${esc(c.pkg)}</strong></div>
-          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(c.exams.join(", "))}</strong></div>`;
-      return `
+          ${state.showHostel ? `<div class="fact"><span>Hostel/mess est.</span><strong>${esc(hostelText)}</strong></div>` : ""}
+          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(examText)}</strong></div>`
+    : `
+          <div class="fact"><span>Fee / year</span><strong>${esc(feeText)}</strong></div>
+          <div class="fact"><span>Package (reported)</span><strong>${esc(pkgText)}</strong></div>
+          ${state.showHostel ? `<div class="fact"><span>Hostel/mess est.</span><strong>${esc(hostelText)}</strong></div>` : ""}
+          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(examText)}</strong></div>`;
+  const moreBtn = streams.length
+    ? `<button class="link-btn" type="button" data-stream-jump="${esc(streams[0])}">More in ${esc(state.streamById.get(streams[0])?.short || streams[0])}</button>`
+    : "";
+  const siteLink = c.link
+    ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official site ↗</a>`
+    : `<span class="small muted">Official site: check official</span>`;
+  return `
       <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
         <div class="college-head">
           <h3>${esc(c.name)}</h3>
           <div class="college-badges">
             ${chance ? `<span class="chance-badge ${chance.tone}" title="Indicative chance for ${esc(state.pred.exam.toUpperCase())}">${chance.label}</span>` : ""}
-            <span class="cat-pill ${c.type === "Private" ? "private" : ""}">${esc(c.cat === "GFTI" ? "Govt" : c.cat)}</span>
+            <span class="cat-pill ${c.type === "Private" ? "private" : ""}">${esc(c.cat === "GFTI" ? "Govt" : c.cat || "College")}</span>
           </div>
         </div>
-        <p class="college-loc">${esc(c.city)}, ${esc(c.state)} · ${esc(c.type === "Government" ? "Government" : "Private")}</p>
+        <p class="college-loc">${esc(c.city)}${c.city && c.state ? ", " : ""}${esc(c.state)}${c.type ? ` · ${esc(c.type === "Government" ? "Government" : c.type === "Private" ? "Private" : c.type)}` : ""}</p>
         <div class="college-facts">${facts}</div>
-        <div class="college-streams">${streamTags}</div>
-        <p class="college-note">${esc(c.note)}</p>
+        <div class="college-streams">${streamTags}${extraTags}</div>
+        ${c.note ? `<p class="college-note">${esc(c.note)}</p>` : ""}
         <div class="college-foot">
-          <a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official site ↗</a>
-          <button class="link-btn" type="button" data-stream-jump="${esc(c.streams[0])}">More in ${esc(state.streamById.get(c.streams[0])?.short || c.streams[0])}</button>
+          ${siteLink}
+          ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
             <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
             <span class="compare-box" aria-hidden="true"></span>
@@ -833,8 +955,47 @@ function renderColleges() {
           ${bookmarkBtn("college", c.id)}
         </div>
       </article>`;
-    })
-    .join("");
+}
+
+function renderColleges() {
+  const listEl = $("#college-list");
+  const remote = state.remoteColleges.active;
+  const activeStream = state.collegeStream !== "all" ? state.streamById.get(state.collegeStream) : null;
+
+  let rows;
+  let total;
+  let loaded;
+  if (remote) {
+    rows = state.remoteColleges.rows.filter((c) => {
+      if (state.collegeStream !== "all" && !(c.streams || []).includes(state.collegeStream)) return false;
+      if (!matchesCommonFilters(c)) return false;
+      if (state.pred.active && state.pred.filter === "tagged" && !chanceFor(c)) return false;
+      return true;
+    });
+    if (state.collegeSort !== "default") rows = sortColleges(rows);
+    total = Math.max(state.remoteColleges.total || 0, state.remoteColleges.rows.length);
+    loaded = state.remoteColleges.rows.length;
+  } else {
+    rows = sortColleges(localFilteredColleges());
+    total = rows.length;
+    rows = rows.slice(0, state.collegePage * COLLEGE_PAGE_SIZE);
+    loaded = rows.length;
+  }
+
+  $("#college-reset").hidden = !hasCollegeFilter();
+  const countText = remote
+    ? `Showing ${rows.length} of ${total.toLocaleString("en-IN")} colleges (estimated total)`
+    : `Showing ${rows.length} of ${total} colleges`;
+  $("#college-count").textContent = activeStream ? `${countText} · ${activeStream.name}` : countText;
+  $("#college-empty").hidden = rows.length !== 0;
+
+  const heading = $("#college-heading");
+  if (heading && !hasCollegeFilter()) {
+    heading.textContent = `${total.toLocaleString("en-IN")} engineering colleges across India`;
+  }
+
+  renderStreamInfo();
+  listEl.innerHTML = rows.map(collegeCardHtml).join("");
 
   listEl.querySelectorAll("[data-stream-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -845,7 +1006,122 @@ function renderColleges() {
     box.addEventListener("change", () => toggleCompare(box.dataset.compare, box.checked));
   });
   wireBookmarks(listEl);
+
+  const moreBtn = $("#college-load-more");
+  const moreStatus = $("#college-load-status");
+  if (moreBtn) {
+    const hasMore = remote ? loaded < total : rows.length < total;
+    moreBtn.hidden = !hasMore;
+    moreBtn.disabled = remote && state.remoteColleges.loading;
+    moreBtn.textContent = remote && state.remoteColleges.loading ? "Loading…" : "Load more colleges";
+  }
+  if (moreStatus) {
+    moreStatus.hidden = loaded === 0 || !moreBtn || moreBtn.hidden;
+    moreStatus.textContent = `Showing ${loaded} of ${total.toLocaleString("en-IN")}. Load more to see the rest.`;
+  }
   revealVisible();
+}
+
+async function loadRemoteColleges({ append = false } = {}) {
+  const rc = state.remoteColleges;
+  if (!state.supabase || rc.disabled || rc.loading) return;
+  rc.loading = true;
+  const page = append ? state.collegePage + 1 : 1;
+  const from = (page - 1) * COLLEGE_PAGE_SIZE;
+  const to = from + COLLEGE_PAGE_SIZE - 1; // range is zero-based and inclusive
+  try {
+    let q = state.supabase.from("colleges").select(COLLEGE_COLUMNS, { count: "estimated" });
+    if (state.collegeState !== "all") q = q.eq("state", state.collegeState);
+    if (state.collegeBudget !== "all") {
+      if (state.collegeBudget === "u25k") q = q.lt("annual_fee_min", 25000);
+      else if (state.collegeBudget === "25k-1l") q = q.gte("annual_fee_min", 25000).lt("annual_fee_min", 100000);
+      else if (state.collegeBudget === "1l-3l") q = q.gte("annual_fee_min", 100000).lte("annual_fee_min", 300000);
+      else if (state.collegeBudget === "3l+") q = q.gt("annual_fee_min", 300000);
+      if (!state.includeUnverified) q = q.not("annual_fee_min", "is", null);
+    }
+    if (state.tfwOnly) q = q.eq("tfw_available", true);
+    if (state.scholarshipOnly) q = q.eq("scholarship_friendly", true);
+    const rawQ = state.collegeQuery.trim().replace(/[,()%]/g, " ").trim();
+    if (rawQ) q = q.or(`name.ilike.%${rawQ}%,city.ilike.%${rawQ}%,state.ilike.%${rawQ}%`);
+    const { data, error, count } = await q
+      .order("is_curated", { ascending: false })
+      .order("name", { ascending: true })
+      .range(from, to);
+    if (error) throw error;
+    const mapped = (data || []).map(collegeFromRow);
+    const unfiltered = !hasCollegeFilter();
+    if (!append && mapped.length === 0 && unfiltered) {
+      // Empty table: keep the built-in 138 curated colleges.
+      rc.active = false;
+      rc.rows = [];
+      rc.total = 0;
+      rc.loading = false;
+      renderColleges();
+      return;
+    }
+    rc.active = true;
+    rc.rows = append ? rc.rows.concat(mapped) : mapped;
+    rc.total = typeof count === "number" ? count : rc.rows.length;
+    state.collegePage = page;
+    rc.loading = false;
+    renderColleges();
+  } catch {
+    // Any error: fall back to the built-in 138 curated colleges.
+    rc.disabled = true;
+    rc.active = false;
+    rc.rows = [];
+    rc.total = 0;
+    rc.loading = false;
+    state.collegePage = 1;
+    renderColleges();
+  }
+}
+
+function refreshColleges({ resetPage = true } = {}) {
+  if (resetPage) state.collegePage = 1;
+  const rc = state.remoteColleges;
+  if (state.supabase && !rc.disabled) loadRemoteColleges({ append: false });
+  else renderColleges();
+}
+
+function resetCollegeFilters({ render = true } = {}) {
+  state.collegeStream = "all";
+  state.collegeType = "all";
+  state.collegeState = "all";
+  state.collegeBudget = "all";
+  state.collegeCategory = "all";
+  state.collegeExam = "all";
+  state.collegeQuery = "";
+  state.collegeSort = "default";
+  state.collegePage = 1;
+  state.includeUnverified = false;
+  state.showHostel = false;
+  state.tfwOnly = false;
+  state.scholarshipOnly = false;
+  const set = (sel, value) => {
+    const el = $(sel);
+    if (el) el.value = value;
+  };
+  const uncheck = (sel) => {
+    const el = $(sel);
+    if (el) el.checked = false;
+  };
+  set("#college-stream", "all");
+  set("#college-state", "all");
+  set("#college-sort", "default");
+  set("#college-search", "");
+  uncheck("#include-unverified");
+  uncheck("#hostel-toggle");
+  uncheck("#tfw-toggle");
+  uncheck("#scholarship-toggle");
+  const chip = (container, attr, value) => {
+    $$(`${container} .chip`).forEach((c) => c.classList.toggle("active", c.dataset[attr] === value));
+  };
+  chip("#college-type", "type", "all");
+  chip("#college-budget", "budget", "all");
+  chip("#college-category", "category", "all");
+  chip("#college-exam", "exam", "all");
+  if (render) refreshColleges();
 }
 
 /* ---------- Compare tray & modal ---------- */
@@ -881,7 +1157,7 @@ function updateCompareDock() {
   if (chips) {
     chips.innerHTML = ids
       .map((id) => {
-        const c = state.colleges.find((x) => String(x.id) === id);
+        const c = findCollege(id);
         return `<span class="compare-chip">${esc(c ? c.name : id)}<button type="button" data-compare-remove="${esc(id)}" aria-label="Remove ${esc(c ? c.name : id)}">×</button></span>`;
       })
       .join("");
@@ -914,7 +1190,7 @@ function setupCompare() {
 }
 
 function renderCompareModal() {
-  const cols = state.compare.map((id) => state.colleges.find((c) => String(c.id) === id)).filter(Boolean);
+  const cols = state.compare.map((id) => findCollege(id)).filter(Boolean);
   const rows = [
     { label: "Annual tuition", get: (c) => c.fee },
     {
@@ -1185,7 +1461,7 @@ function savedItemMeta(type, id) {
     };
   }
   if (type === "college") {
-    const c = state.colleges.find((x) => String(x.id) === String(id));
+    const c = findCollege(id);
     if (!c) return null;
     return {
       type,
@@ -1329,18 +1605,9 @@ function buildSearchIndex() {
       hay: [c.name, c.city, c.state, c.cat, c.type, c.note, c.exams.join(" "), streamNames].join(" ").toLowerCase(),
       go: () => {
         activateTab("colleges");
+        resetCollegeFilters({ render: false });
         state.collegeQuery = c.name;
-        state.collegeStream = "all";
-        state.collegeCat = "all";
-        state.collegeType = "all";
-        state.collegeState = "all";
-        state.collegeFee = "all";
         $("#college-search").value = c.name;
-        $("#college-stream").value = "all";
-        $("#college-cat").value = "all";
-        $("#college-state").value = "all";
-        $$("#college-type .chip").forEach((ch) => ch.classList.toggle("active", ch.dataset.type === "all"));
-        $$("#college-fee .chip").forEach((ch) => ch.classList.toggle("active", ch.dataset.fee === "all"));
         renderColleges();
         const el = document.getElementById(`college-${c.id}`);
         if (el) {
@@ -1649,6 +1916,9 @@ async function initSupabase() {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
     state.supabase = client;
+    // Try the Supabase `colleges` table first. If it is missing, empty, or errors,
+    // loadRemoteColleges() falls back to the built-in 138 curated colleges.
+    refreshColleges();
     const { data } = await client.auth.getSession();
     if (data?.session?.user) await handleUser(data.session.user);
     client.auth.onAuthStateChange(async (event, session) => {
@@ -2110,6 +2380,12 @@ async function init() {
   setupFeedback();
   initSupabase();
 
+  // Filter panel starts closed on phones and open on larger screens.
+  const filtersPanel = $("#college-filters");
+  if (filtersPanel && window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
+    filtersPanel.open = false;
+  }
+
   // Filters
   $("#exam-filters").addEventListener("click", (e) => {
     const btn = e.target.closest(".chip");
@@ -2123,57 +2399,81 @@ async function init() {
     renderExams(new Date());
   });
 
+  // 300ms debounced search so typing stays smooth and Supabase is not hit on every key.
+  let collegeSearchTimer = null;
   $("#college-search").addEventListener("input", (e) => {
     state.collegeQuery = e.target.value;
-    renderColleges();
+    clearTimeout(collegeSearchTimer);
+    collegeSearchTimer = setTimeout(() => refreshColleges(), 300);
   });
   $("#college-stream").addEventListener("change", (e) => {
     state.collegeStream = e.target.value;
-    renderColleges();
-  });
-  $("#college-cat").addEventListener("change", (e) => {
-    state.collegeCat = e.target.value;
+    state.collegePage = 1;
     renderColleges();
   });
   $("#college-state").addEventListener("change", (e) => {
     state.collegeState = e.target.value;
+    refreshColleges();
+  });
+  const chipGroup = (sel, attr, handler) => {
+    const el = $(sel);
+    if (!el) return;
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      $$(`${sel} .chip`).forEach((c) => c.classList.toggle("active", c === btn));
+      handler(btn.dataset[attr], btn);
+    });
+  };
+  chipGroup("#college-type", "type", (value) => {
+    state.collegeType = value;
+    state.collegePage = 1;
     renderColleges();
   });
-  $("#college-type").addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    state.collegeType = btn.dataset.type;
-    $$("#college-type .chip").forEach((c) => c.classList.toggle("active", c === btn));
+  chipGroup("#college-budget", "budget", (value) => {
+    state.collegeBudget = value;
+    refreshColleges();
+  });
+  chipGroup("#college-category", "category", (value) => {
+    state.collegeCategory = value;
+    state.collegePage = 1;
     renderColleges();
   });
-  $("#college-fee").addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    state.collegeFee = btn.dataset.fee;
-    $$("#college-fee .chip").forEach((c) => c.classList.toggle("active", c === btn));
+  chipGroup("#college-exam", "exam", (value) => {
+    state.collegeExam = value;
+    state.collegePage = 1;
     renderColleges();
+  });
+  $("#include-unverified").addEventListener("change", (e) => {
+    state.includeUnverified = e.target.checked;
+    refreshColleges();
+  });
+  $("#hostel-toggle").addEventListener("change", (e) => {
+    state.showHostel = e.target.checked;
+    renderColleges();
+  });
+  $("#tfw-toggle").addEventListener("change", (e) => {
+    state.tfwOnly = e.target.checked;
+    refreshColleges();
+  });
+  $("#scholarship-toggle").addEventListener("change", (e) => {
+    state.scholarshipOnly = e.target.checked;
+    refreshColleges();
   });
   $("#college-sort").addEventListener("change", (e) => {
     state.collegeSort = e.target.value;
+    state.collegePage = 1;
     renderColleges();
   });
-  $("#college-reset").addEventListener("click", () => {
-    state.collegeStream = "all";
-    state.collegeCat = "all";
-    state.collegeType = "all";
-    state.collegeState = "all";
-    state.collegeFee = "all";
-    state.collegeQuery = "";
-    state.collegeSort = "default";
-    $("#college-stream").value = "all";
-    $("#college-cat").value = "all";
-    $("#college-state").value = "all";
-    $("#college-sort").value = "default";
-    $("#college-search").value = "";
-    $$("#college-type .chip").forEach((c) => c.classList.toggle("active", c.dataset.type === "all"));
-    $$("#college-fee .chip").forEach((c) => c.classList.toggle("active", c.dataset.fee === "all"));
-    renderColleges();
+  $("#college-load-more").addEventListener("click", () => {
+    const rc = state.remoteColleges;
+    if (rc.active && state.supabase && !rc.disabled) loadRemoteColleges({ append: true });
+    else {
+      state.collegePage += 1;
+      renderColleges();
+    }
   });
+  $("#college-reset").addEventListener("click", () => resetCollegeFilters());
   $("#ics-all").addEventListener("click", () => downloadIcs(state.exams, "pcmc-exam-dates.ics"));
 
   // Reveal elements that are already on screen.
