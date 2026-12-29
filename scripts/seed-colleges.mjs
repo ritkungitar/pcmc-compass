@@ -119,8 +119,12 @@ function titleCase(text) {
     .filter(Boolean)
     .map((word, i) => {
       if (/^[a-z]\.([a-z]\.)+$/.test(word)) return word.toUpperCase(); // b.r. -> B.R.
-      if (i > 0 && small.has(word)) return word;
-      return word.charAt(0).toUpperCase() + word.slice(1);
+      const match = word.match(/^([^\p{L}\p{N}]*)(.*)$/u);
+      const lead = match ? match[1] : "";
+      const core = match ? match[2] : word;
+      if (!core) return word; // punctuation only (e.g. "-")
+      if (i > 0 && small.has(core)) return lead + core;
+      return lead + core.charAt(0).toUpperCase() + core.slice(1);
     })
     .join(" ");
 }
