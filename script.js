@@ -2630,6 +2630,8 @@ function setupFeedback() {
 /* ---------- Wire up ---------- */
 
 async function init() {
+  // Private preview gate redirected this visitor; do not start the app.
+  if (window.__PCMC_LOCKED__) return;
   setupLanguage();
   setupTheme();
   $("#exam-list").innerHTML = skeletons(6, 4);
