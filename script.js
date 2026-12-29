@@ -570,7 +570,7 @@ function examTimelineEvents(now) {
     const add = (dateIso, kind, label) => {
       if (!dateIso) return;
       const ms = toDay(dateIso);
-      if (!Number.isFinite(ms) || ms < today.ms) return;
+      if (ms == null || !Number.isFinite(ms) || ms < today) return;
       events.push({ date: dateIso, ms, kind, label, exam, days: diffDays(today, ms) });
     };
     add(exam.regStart, "open", "Applications open");
@@ -596,8 +596,8 @@ function renderExamTimeline(now) {
     .map((ev) => {
       const when = ev.days === 0 ? "Today" : ev.days === 1 ? "Tomorrow" : `in ${ev.days} days`;
       const d = new Date(ev.ms);
-      const dayNum = d.getDate();
-      const mon = d.toLocaleDateString("en-IN", { month: "short" });
+      const dayNum = d.getUTCDate();
+      const mon = d.toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" });
       return `
         <li class="timeline-item kind-${ev.kind}">
           <span class="timeline-date" aria-hidden="true"><strong>${dayNum}</strong><span>${esc(mon)}</span></span>
