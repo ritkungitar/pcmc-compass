@@ -51,6 +51,15 @@ NOTICE_WORDS = (
     "announce", "update", "release", "correction", "window", "deadline", "last date",
 )
 DATE_RE = re.compile(r"\b(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4})\b", re.I)
+YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
+
+
+def is_old_notice(text: str, now_year: int) -> bool:
+    """True if the title mentions a year before the current year (e.g. 2025 in 2026)."""
+    for match in YEAR_RE.finditer(text or ""):
+        if int(match.group(0)) < now_year:
+            return True
+    return False
 
 
 def find_data_file() -> Path:
@@ -89,6 +98,7 @@ def fetch_page(url: str) -> str | None:
 
 
 def extract_notices(portal: dict, html: str, page_url: str) -> list[dict]:
+    now_year = datetime.now(IST).year
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
@@ -113,6 +123,8 @@ def extract_notices(portal: dict, html: str, page_url: str) -> list[dict]:
         if not host:
             continue
         title = re.sub(r"^(pdf|new|latest|notice|notification)\s*[:\-–]\s*", "", title, flags=re.I).strip()
+        if is_old_notice(title, now_year):
+            continue
         key = title.lower()
         if key not in found:
             found[key] = {"title": title[:160], "url": href}
@@ -122,6 +134,8 @@ def extract_notices(portal: dict, html: str, page_url: str) -> list[dict]:
         for tag in soup.find_all(["h2", "h3", "h4", "li", "p"]):
             title = clean(tag.get_text(" ", strip=True))
             if 18 <= len(title) <= 170 and DATE_RE.search(title) and any(w in title.lower() for w in NOTICE_WORDS):
+                if is_old_notice(title, now_year):
+                    continue
                 key = title.lower()
                 if key not in found:
                     found[key] = {"title": title[:160], "url": page_url}
@@ -149,12 +163,31 @@ def main() -> int:
 
     data_file = find_data_file()
     data = json.loads(data_file.read_text(encoding="utf-8"))
-    now_iso = datetime.now(IST).isoformat(timespec="seconds")
-    today = datetime.now(IST).strftime("%Y-%m-%d")
+    now = datetime.now(IST)
+    now_iso = now.isoformat(timespec="seconds")
+    today = now.strftime("%Y-%m-%d")
+    now_year = now.year
 
-    portals = data.get("portals") or []
+    # De-duplicate portals and drop stale alias entries (e.g. old "vitEEE" next to "viteee").
+    canonical_by_url = {p["url"].rstrip("/").lower(): p["id"] for p in PORTALS}
+    deduped: dict[str, dict] = {}
+    for p in data.get("portals") or []:
+        url_key = (p.get("url") or "").rstrip("/").lower()
+        canonical_id = canonical_by_url.get(url_key)
+        if canonical_id and p.get("id") != canonical_id:
+            continue
+        key = url_key or p.get("id", "")
+        prev = deduped.get(key)
+        if prev is None or (p.get("lastChecked") or "") > (prev.get("lastChecked") or ""):
+            deduped[key] = p
+    portals = list(deduped.values())
     portal_map = {p["id"]: p for p in portals if "id" in p}
     existing = data.get("circulars") or []
+    # Drop unverified scraped notices from past years; verified seeds are always kept.
+    existing = [
+        c for c in existing
+        if c.get("verified") or not is_old_notice(c.get("title", ""), now_year)
+    ]
     by_id = {c.get("id"): c for c in existing if c.get("id")}
     known_urls = {(c.get("url") or "").rstrip("/") for c in existing if c.get("title")}
 
