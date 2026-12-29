@@ -3465,3 +3465,150 @@ html[data-theme="dark"] .chip.active {
   border-top: 1px dashed var(--line);
   font-size: 0.76rem;
 }
+
+/* Pass 5: guided shortlist wizard + trust badges */
+.verified,
+.listed {
+  cursor: default;
+}
+
+.verified {
+  background: var(--brand-soft, rgba(16, 122, 87, 0.12));
+  color: var(--brand);
+}
+
+.listed {
+  background: var(--line);
+  color: var(--ink-2);
+}
+
+.wizard-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  gap: 14px;
+}
+
+.wizard-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.wizard-progress span {
+  height: 4px;
+  flex: 1;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.wizard-progress span.on {
+  background: var(--brand);
+}
+
+.wizard-step h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.wizard-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wizard-opt {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 11px 14px;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.wizard-opt:hover,
+.wizard-opt:focus-visible {
+  border-color: var(--brand);
+  color: var(--brand);
+  outline: none;
+}
+
+.wizard-opt.chosen {
+  border-color: var(--brand);
+  background: var(--brand-soft, rgba(16, 122, 87, 0.12));
+  color: var(--brand);
+}
+
+.wizard-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.wizard-row .select-wrap {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.wizard-row select {
+  width: 100%;
+  min-height: 44px;
+}
+
+.wizard-result {
+  display: grid;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.wizard-result h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.wizard-pick {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2, var(--bg-soft));
+}
+
+.wizard-pick strong {
+  font-size: 0.96rem;
+}
+
+.wizard-pick .small {
+  line-height: 1.4;
+}
+
+.wizard-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.wizard-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .wizard-card {
+    padding: 16px;
+  }
+}

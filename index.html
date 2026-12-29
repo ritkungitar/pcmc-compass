@@ -106,7 +106,7 @@
         <span class="live-dot" aria-hidden="true"></span>
         <span id="live-pill-text">Auto-synced via Official Portals</span>
       </div>
-      <p class="small muted">Dates checked on <strong id="verified-date">29 Dec 2026</strong>. Always confirm on the official site.</p>
+      <p class="small muted">Dates checked on <strong id="verified-date">29 Dec 2026</strong>. Always confirm on the official site. <a class="link-btn" href="methodology/" data-i18n="trustLink">How we get our data →</a></p>
     </section>
 
     <section class="home-section" aria-labelledby="quick-title">
@@ -135,6 +135,65 @@
           <span class="small muted" data-i18n="quickSupportSub">Government colleges with fee waivers and scholarships</span>
           <span class="quick-arrow" aria-hidden="true">→</span>
         </button>
+      </div>
+    </section>
+
+    <section class="home-section wizard-section" id="wizard" aria-labelledby="wizard-title">
+      <div class="home-section-head">
+        <p class="eyebrow" data-i18n="wizardEyebrow">Guided shortlist</p>
+        <h2 id="wizard-title" data-i18n="wizardTitle">Find my shortlist in 4 quick questions</h2>
+        <p class="section-lead" data-i18n="wizardSub">No login needed. Pick your budget, state, category and goal. We show 3 colleges that fit and open them in the directory.</p>
+      </div>
+      <div class="wizard-card">
+        <div class="wizard-progress" id="wizard-progress" aria-hidden="true">
+          <span class="on"></span><span></span><span></span><span></span>
+        </div>
+        <div class="wizard-step" data-wstep="1">
+          <h3 data-i18n="wizBudgetQ">1. What can your family pay per year?</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-opt" data-wbudget="u25k" data-i18n="budgetU25k">Under ₹25k/yr (Govt)</button>
+            <button type="button" class="wizard-opt" data-wbudget="25k-1l" data-i18n="budget25k1l">₹25k–₹1L/yr</button>
+            <button type="button" class="wizard-opt" data-wbudget="1l-3l" data-i18n="budget1l3l">₹1L–₹3L/yr</button>
+            <button type="button" class="wizard-opt" data-wbudget="3l+" data-i18n="budget3lPlus">₹3L+/yr</button>
+            <button type="button" class="wizard-opt" data-wbudget="all" data-i18n="wizardAnyBudget">Any budget</button>
+          </div>
+        </div>
+        <div class="wizard-step" data-wstep="2" hidden>
+          <h3 data-i18n="wizStateQ">2. What is your home state?</h3>
+          <div class="wizard-row">
+            <label class="select-wrap">
+              <span class="sr-only" data-i18n="stateLabel">State</span>
+              <select id="wizard-state"></select>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="wizard-state-next" data-i18n="wizardNext">Next</button>
+          </div>
+        </div>
+        <div class="wizard-step" data-wstep="3" hidden>
+          <h3 data-i18n="wizCatQ">3. Your category</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-opt" data-wcategory="General" data-i18n="catGeneral">General</button>
+            <button type="button" class="wizard-opt" data-wcategory="EWS" data-i18n="catEWS">EWS</button>
+            <button type="button" class="wizard-opt" data-wcategory="OBC-NCL" data-i18n="catOBCNCL">OBC-NCL</button>
+            <button type="button" class="wizard-opt" data-wcategory="SC" data-i18n="catSC">SC</button>
+            <button type="button" class="wizard-opt" data-wcategory="ST" data-i18n="catST">ST</button>
+            <button type="button" class="wizard-opt" data-wcategory="PwD" data-i18n="catPwD">PwD</button>
+            <button type="button" class="wizard-opt" data-wcategory="all" data-i18n="catAll">All</button>
+          </div>
+        </div>
+        <div class="wizard-step" data-wstep="4" hidden>
+          <h3 data-i18n="wizGoalQ">4. What matters most to you?</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-opt" data-wgoal="lowfee" data-i18n="wizGoalLowFee">Lowest fee first</button>
+            <button type="button" class="wizard-opt" data-wgoal="govt" data-i18n="wizGoalGovt">Government colleges first</button>
+            <button type="button" class="wizard-opt" data-wgoal="placement" data-i18n="wizGoalPlacement">Best placement record</button>
+            <button type="button" class="wizard-opt" data-wgoal="support" data-i18n="wizGoalSupport">Scholarships and TFW first</button>
+          </div>
+        </div>
+        <div class="wizard-result" id="wizard-result" hidden></div>
+        <div class="wizard-foot">
+          <button class="link-btn" id="wizard-back" type="button" hidden data-i18n="wizardBack">← Back</button>
+          <span class="small muted" data-i18n="wizardNote">Indicative list only. Always check official counselling and fees.</span>
+        </div>
       </div>
     </section>
 
@@ -533,6 +592,7 @@
           <a href="finance/" data-i18n="financeLink">Finance hub ↗</a>
           <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener" data-i18n="footerPmvy">PM-Vidyalaxmi (official) ↗</a>
           <a href="pro/" data-i18n="plusLink">PCMC Compass Plus ↗</a>
+          <a href="methodology/" data-i18n="footerMethodology">How we get our data</a>
         </div>
         <p class="small muted" data-i18n="footerDisclaimer">Always verify final dates and fees on official sites.</p>
         <p class="small muted" data-i18n="footerLangNote">Available in English and हिन्दी.</p>

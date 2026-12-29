@@ -47,6 +47,7 @@ const state = {
   collegeSort: "default",
   collegePage: 1,
   quickEntry: null,
+  allStates: [],
   includeUnverified: true, // ON by default so imported colleges with null fees are never hidden
   showHostel: false,
   tfwOnly: false,
@@ -140,6 +141,7 @@ function applyLanguage() {
       `<span class="lang-sep" aria-hidden="true">|</span>` +
       `<span class="lang-opt ${state.lang === "hi" ? "on" : ""}">हिन्दी</span>`;
   }
+  if (typeof refreshWizardText === "function") refreshWizardText();
   const authLabel = $("#auth-btn-label");
   if (authLabel && !state.user) authLabel.textContent = t("studentLogin");
   // Re-render dynamic views so card labels and helper text follow the language.
@@ -242,7 +244,7 @@ async function load() {
   const live = pick(liveR, FALLBACK_DATA.liveUpdates);
 
   state.exams = exams.exams;
-  state.colleges = colleges.colleges;
+  state.colleges = colleges.colleges.map((c) => ({ ...c, isCurated: true }));
   state.streams = streams.streams;
   state.courses = courses.courses;
   state.liveUpdates = live;
@@ -1040,10 +1042,12 @@ function collegeCardHtml(c) {
     ? `<p class="college-extra small muted"><strong>${esc(t("universityLabel"))}:</strong> ${esc(uniClean)}</p>`
     : "";
   const noLinkLine = c.link ? "" : `<p class="college-extra small muted">${esc(t("noLinkNote"))}</p>`;
-  const sourceLine =
-    !c.isCurated && c.sourceNote
+  const sourceLine = c.isCurated
+    ? `<p class="college-extra college-source small muted">${esc(t("curatedSource"))}</p>`
+    : c.sourceNote
       ? `<p class="college-extra college-source small muted">${esc(t("sourceLabel"))}: ${esc(c.sourceNote)}</p>`
       : "";
+  const reportBtn = `<button class="link-btn" type="button" data-report-data="${esc(c.name)}">${esc(t("reportData"))}</button>`;
   const sendSiteBtn = c.link
     ? ""
     : `<button class="link-btn" type="button" data-send-site="${esc(c.name)}">${esc(t("sendSite"))}</button>`;
@@ -1053,6 +1057,11 @@ function collegeCardHtml(c) {
           <h3>${esc(c.name)}</h3>
           <div class="college-badges">
             ${chance ? `<span class="chance-badge ${chance.tone}" title="Indicative chance for ${esc(state.pred.exam.toUpperCase())}">${chance.label}</span>` : ""}
+            ${
+              c.isCurated
+                ? `<span class="stream-tag verified">${esc(t("verifiedChecked"))}</span>`
+                : `<span class="stream-tag listed">${esc(t("aicteListed"))}</span>`
+            }
             <span class="cat-pill ${c.type === "Private" ? "private" : ""}">${esc(c.cat === "GFTI" ? "Govt" : c.cat || "College")}</span>
           </div>
         </div>
@@ -1064,6 +1073,7 @@ function collegeCardHtml(c) {
         <div class="college-foot">
           ${siteLink}
           ${sendSiteBtn}
+          ${reportBtn}
           ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
             <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
@@ -1291,6 +1301,195 @@ function applyQuickEntry(key) {
   activateTab("colleges");
 }
 
+/* ---------- Guided shortlist wizard (homepage, idea 2) ---------- */
+
+const wizard = { step: 1, active: false, budget: "all", state: "all", category: "all", goal: "lowfee" };
+
+function populateWizardStates() {
+  const sel = $("#wizard-state");
+  if (!sel) return;
+  const local = state.colleges.map((c) => c.state).filter(Boolean);
+  const all = [...new Set([...(state.allStates || []), ...local])].sort((a, b) => a.localeCompare(b));
+  sel.innerHTML =
+    `<option value="all">${esc(t("allStates"))}</option>` +
+    all.map((st) => `<option value="${esc(st)}">${esc(st)}</option>`).join("");
+  sel.value = all.includes(wizard.state) ? wizard.state : "all";
+  if (sel.value !== wizard.state) wizard.state = sel.value;
+}
+
+function wizardStep(n) {
+  wizard.step = Math.max(1, Math.min(4, n));
+  wizard.active = true;
+  $$(".wizard-step").forEach((el) => {
+    el.hidden = Number(el.dataset.wstep) !== wizard.step;
+  });
+  $$("#wizard-progress span").forEach((el, i) => el.classList.toggle("on", i < wizard.step));
+  const back = $("#wizard-back");
+  if (back) back.hidden = wizard.step <= 1;
+  const res = $("#wizard-result");
+  if (res) res.hidden = true;
+}
+
+function wizardPool() {
+  const remote = state.remoteColleges.active ? state.remoteColleges.rows : [];
+  const names = new Set(remote.map((c) => c.name));
+  return remote.concat(state.colleges.filter((c) => !names.has(c.name)));
+}
+
+function wizardShortlist() {
+  let list = wizardPool().filter((c) => {
+    if (wizard.budget !== "all" && !matchesBudget(c, wizard.budget, false)) return false;
+    if (wizard.state !== "all" && c.state !== wizard.state) return false;
+    if (wizard.category !== "all" && !matchesCategory(c, wizard.category)) return false;
+    return true;
+  });
+  const fee = (c) => (c.feeL != null ? c.feeL : Infinity);
+  if (wizard.goal === "govt") {
+    list.sort(
+      (a, b) =>
+        (a.type === "Government" ? 0 : 1) - (b.type === "Government" ? 0 : 1) ||
+        fee(a) - fee(b) ||
+        a.name.localeCompare(b.name)
+    );
+  } else if (wizard.goal === "lowfee") {
+    list.sort((a, b) => fee(a) - fee(b) || a.name.localeCompare(b.name));
+  } else if (wizard.goal === "placement") {
+    list.sort((a, b) => (b.pkgL ?? -1) - (a.pkgL ?? -1) || fee(a) - fee(b) || a.name.localeCompare(b.name));
+  } else {
+    const score = (c) => (hasTfw(c) ? 1 : 0) + (hasScholarship(c) ? 1 : 0);
+    list = list
+      .slice()
+      .sort((a, b) => score(b) - score(a) || fee(a) - fee(b) || a.name.localeCompare(b.name));
+  }
+  return list.slice(0, 3);
+}
+
+function wizardWhy() {
+  const map = {
+    lowfee: "wizWhyLowFee",
+    govt: "wizWhyGovt",
+    placement: "wizWhyPlacement",
+    support: "wizWhySupport",
+  };
+  return t(map[wizard.goal] || "wizWhyLowFee");
+}
+
+function renderWizardResult() {
+  const res = $("#wizard-result");
+  if (!res) return;
+  const top = wizardShortlist();
+  const why = wizardWhy();
+  const picks = top
+    .map((c) => {
+      const place = [c.city, c.state].filter(Boolean).join(", ");
+      const extra = [c.type || "", feeTextFor(c), c.pkg || ""].filter((x) => x && x !== t("notHere")).join(" · ");
+      return (
+        `<div class="wizard-pick"><strong>${esc(c.name)}</strong>` +
+        `<span class="small muted">${esc(place)}${extra ? " · " + esc(extra) : ""}</span>` +
+        `<span class="small">${esc(why)}</span></div>`
+      );
+    })
+    .join("");
+  res.innerHTML =
+    `<h3>${esc(t("wizardResultTitle"))}</h3>` +
+    (top.length ? picks : `<p class="small muted">${esc(t("wizardNoMatch"))}</p>`) +
+    `<div class="wizard-result-actions">` +
+    `<button class="btn btn-primary btn-sm" id="wizard-open" type="button">${esc(t("wizardOpenDir"))}</button>` +
+    `<button class="link-btn" id="wizard-restart" type="button">${esc(t("wizardRestart"))}</button>` +
+    `</div>`;
+  res.hidden = false;
+  $("#wizard-open")?.addEventListener("click", wizardApplyToDirectory);
+  $("#wizard-restart")?.addEventListener("click", () => {
+    wizard.budget = "all";
+    wizard.state = "all";
+    wizard.category = "all";
+    wizard.goal = "lowfee";
+    $$(".wizard-opt").forEach((b) => b.classList.remove("chosen"));
+    populateWizardStates();
+    wizardStep(1);
+  });
+}
+
+function wizardApplyToDirectory() {
+  resetCollegeFilters({ render: false });
+  state.quickEntry = null;
+  state.collegeBudget = wizard.budget;
+  state.collegeState = wizard.state;
+  state.collegeCategory = wizard.category;
+  const sortMap = { lowfee: "fee", placement: "pkg" };
+  state.collegeSort = sortMap[wizard.goal] || "default";
+  if (wizard.goal === "support") {
+    state.tfwOnly = true;
+    state.scholarshipOnly = true;
+  }
+  if (wizard.budget !== "all") state.includeUnverified = false;
+  const stateSel = $("#college-state");
+  if (stateSel) {
+    if (wizard.state !== "all" && ![...stateSel.options].some((o) => o.value === wizard.state)) {
+      const o = document.createElement("option");
+      o.value = wizard.state;
+      o.textContent = wizard.state;
+      stateSel.appendChild(o);
+    }
+    stateSel.value = wizard.state;
+  }
+  const sortSel = $("#college-sort");
+  if (sortSel) sortSel.value = state.collegeSort;
+  const chip = (container, attr, value) =>
+    $$(`${container} .chip`).forEach((c) => c.classList.toggle("active", c.dataset[attr] === value));
+  chip("#college-budget", "budget", wizard.budget);
+  chip("#college-category", "category", wizard.category);
+  const inc = $("#include-unverified");
+  if (inc) inc.checked = state.includeUnverified;
+  const tfw = $("#tfw-toggle");
+  if (tfw) tfw.checked = state.tfwOnly;
+  const sch = $("#scholarship-toggle");
+  if (sch) sch.checked = state.scholarshipOnly;
+  const panel = $("#college-filters");
+  if (panel) panel.open = true;
+  refreshColleges();
+  activateTab("colleges");
+}
+
+function refreshWizardText() {
+  populateWizardStates();
+  const res = $("#wizard-result");
+  if (wizard.active && res && !res.hidden) renderWizardResult();
+}
+
+function setupWizard() {
+  if (!$("#wizard")) return;
+  populateWizardStates();
+  $$("[data-wbudget]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wizard.budget = btn.dataset.wbudget;
+      $$("[data-wbudget]").forEach((b) => b.classList.toggle("chosen", b === btn));
+      populateWizardStates();
+      wizardStep(2);
+    });
+  });
+  $("#wizard-state-next")?.addEventListener("click", () => {
+    wizard.state = $("#wizard-state")?.value || "all";
+    wizardStep(3);
+  });
+  $$("[data-wcategory]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wizard.category = btn.dataset.wcategory;
+      $$("[data-wcategory]").forEach((b) => b.classList.toggle("chosen", b === btn));
+      wizardStep(4);
+    });
+  });
+  $$("[data-wgoal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wizard.goal = btn.dataset.wgoal;
+      $$("[data-wgoal]").forEach((b) => b.classList.toggle("chosen", b === btn));
+      renderWizardResult();
+    });
+  });
+  $("#wizard-back")?.addEventListener("click", () => wizardStep(wizard.step - 1));
+  wizardStep(1);
+}
+
 // Live homepage stats: total colleges and states from Supabase (with safe local fallback).
 async function loadHomeStats() {
   const set = (sel, value) => {
@@ -1313,7 +1512,9 @@ async function loadHomeStats() {
   try {
     const cached = JSON.parse(sessionStorage.getItem("pcmc-home-states") || "null");
     if (cached && cached.n) {
+      if (Array.isArray(cached.states)) state.allStates = cached.states;
       set("#home-stat-states", cached.n);
+      populateWizardStates();
       return;
     }
     const res = await fetch(`${SUPABASE_URL}/rest/v1/colleges?select=state`, {
@@ -1321,11 +1522,15 @@ async function loadHomeStats() {
     });
     if (!res.ok) throw new Error("stats fetch failed");
     const rows = await res.json();
-    const n = new Set((Array.isArray(rows) ? rows : []).map((r) => r.state).filter(Boolean)).size;
-    if (n > 0) {
-      set("#home-stat-states", n);
+    const list = [...new Set((Array.isArray(rows) ? rows : []).map((r) => r.state).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b)
+    );
+    state.allStates = list;
+    populateWizardStates();
+    if (list.length > 0) {
+      set("#home-stat-states", list.length);
       try {
-        sessionStorage.setItem("pcmc-home-states", JSON.stringify({ n }));
+        sessionStorage.setItem("pcmc-home-states", JSON.stringify({ n: list.length, states: list }));
       } catch {
         /* ignore */
       }
@@ -2696,6 +2901,7 @@ async function init() {
   renderSummary(now);
   updateBento();
   loadHomeStats();
+  setupWizard();
   renderLiveUpdates();
   renderExams(now);
   renderColleges();
@@ -2759,12 +2965,16 @@ async function init() {
 
   // "Know the official site? Send it to us" buttons on college cards.
   document.addEventListener("click", (e) => {
-    const btn = e.target.closest && e.target.closest("[data-send-site]");
-    if (!btn) return;
+    if (!e.target.closest) return;
+    const siteBtn = e.target.closest("[data-send-site]");
+    const reportBtnEl = e.target.closest("[data-report-data]");
+    if (!siteBtn && !reportBtnEl) return;
     openFeedback();
     const msg = $("#feedback-message");
     if (msg) {
-      msg.value = t("feedbackPrefill").replace("{name}", btn.dataset.sendSite);
+      msg.value = siteBtn
+        ? t("feedbackPrefill").replace("{name}", siteBtn.dataset.sendSite)
+        : t("feedbackPrefillData").replace("{name}", reportBtnEl.dataset.reportData);
       setTimeout(() => msg.focus(), 60);
     }
   });

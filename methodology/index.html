@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../gate.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How we get our data — PCMC Compass</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .util-wrap { width: min(860px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 18px; }
+    .util-wrap h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 4px 0; line-height: 1.12; }
+    .util-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); display: grid; gap: 8px; }
+    .util-card h2 { margin: 0; font-size: 1.12rem; }
+    .util-card p, .util-card li { margin: 0; color: var(--ink-2); line-height: 1.55; font-size: 0.94rem; }
+    .util-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .util-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .verified { background: var(--brand-soft, rgba(16, 122, 87, 0.12)); color: var(--brand); cursor: default; }
+    .listed { background: var(--line); color: var(--ink-2); cursor: default; }
+    @media (max-width: 640px) { .util-wrap { width: calc(100% - 24px); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Back to PCMC Compass">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg></span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="../">← Back to Compass</a>
+    </div>
+  </header>
+
+  <main class="util-wrap">
+    <section>
+      <p class="eyebrow">Trust and sources</p>
+      <h1>How we get our data</h1>
+      <p class="lead">PCMC Compass shows two kinds of colleges. Each one is labelled, so you always know how much we checked.</p>
+    </section>
+
+    <section class="util-grid">
+      <article class="util-card">
+        <span class="stream-tag verified">Checked</span>
+        <h2>138 checked colleges (curated list)</h2>
+        <p>These are the top IITs, NITs, IIITs, GFTIs and well-known state and private colleges. We checked their fees, exams and placement figures from official sites and public reports (NIRF 2025, official counselling pages). Dates and fees shown with “≈” are estimates.</p>
+        <p>Checked on: 29 Dec 2026.</p>
+      </article>
+      <article class="util-card">
+        <span class="stream-tag listed">AICTE listed</span>
+        <h2>5,843 AICTE-listed colleges</h2>
+        <p>Name, city, state, college type, courses, approved seat intake and university come from the public AICTE approved institutes dataset (Oct 2025).</p>
+        <p>We do not have verified fees, cutoff ranks or placement figures for these yet. When a field is empty, the card says “Not published here — check the official site.”</p>
+      </article>
+    </section>
+
+    <section class="util-card">
+      <h2>What we have not checked</h2>
+      <ul>
+        <li>Fees and hostel charges of AICTE-listed colleges.</li>
+        <li>Placement packages of AICTE-listed colleges.</li>
+        <li>Last-year cutoff ranks for most colleges.</li>
+        <li>Exam dates change often. Always open the official exam portal before you pay or apply.</li>
+      </ul>
+    </section>
+
+    <section class="util-card">
+      <h2>Official links we use</h2>
+      <p>Exam dates come from official portals such as NTA (JEE Main), JoSAA, BITS, VIT, SRM, KEA (KCET), COMEDK, State CET Cell (MHT-CET), WBJEEB, TNEA, CEE Kerala and others. Education loan information links to the official <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener">PM-Vidyalaxmi</a> portal.</p>
+    </section>
+
+    <section class="util-card">
+      <h2>Found a wrong fee, date or link?</h2>
+      <p>Use the “Report wrong data” button on any college card, or the feedback box on the main site. Tell us the college name and what is wrong, with a link if you can. We fix it before the next update.</p>
+      <p><a href="../#colleges">Open the college directory →</a></p>
+    </section>
+
+    <section class="util-card">
+      <h2>Note on TFW and scholarships</h2>
+      <p>Government colleges are marked TFW and scholarship friendly as a simple guide. The real rules depend on your family income, category and the college. Confirm on the official college site.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <div>
+        <p><strong>PCMC Compass</strong> · How we get our data</p>
+        <p class="small muted"><a href="../">← Back to Compass</a></p>
+      </div>
+    </div>
+    <p class="small muted footer-sources">Always verify final dates and fees on official sites.</p>
+  </footer>
+</body>
+</html>
