@@ -906,7 +906,24 @@ function collegeFromRow(r) {
     tfw: Boolean(r.tfw_available),
     scholarshipFriendly: Boolean(r.scholarship_friendly),
     isCurated: Boolean(r.is_curated),
+    courses: Array.isArray(m.courses) ? m.courses : [],
+    levels: Array.isArray(m.levels) ? m.levels : [],
+    seats: m.seats || null,
+    university: m.university || "",
+    address: m.address || "",
+    sourceNote: m.source_note || "",
   };
+}
+
+// Short course summary for cards and compare (UG/PG branches first, diploma last).
+function courseSummary(c, max = 4) {
+  const courses = Array.isArray(c.courses) ? c.courses : [];
+  if (!courses.length) return "";
+  const degree = [...new Set(courses.filter((x) => x.level !== "Diploma").map((x) => x.name))];
+  const diploma = [...new Set(courses.filter((x) => x.level === "Diploma").map((x) => x.name))];
+  const list = degree.length ? degree : diploma;
+  const more = list.length > max ? ` +${list.length - max}` : "";
+  return list.slice(0, max).join(", ") + more + (degree.length && diploma.length ? " (+ diploma)" : "");
 }
 
 function findCollege(id) {
@@ -1005,7 +1022,23 @@ function collegeCardHtml(c) {
     : "";
   const siteLink = c.link
     ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("officialSite"))} ↗</a>`
-    : `<span class="small muted">${esc(t("noOfficial"))}</span>`;
+    : `<a class="link-btn" href="https://www.google.com/search?q=${encodeURIComponent(c.name + " official website")}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`;
+  const courseText = courseSummary(c, 4);
+  const seatBits = [];
+  if (c.seats && c.seats.ug) seatBits.push(`UG ${c.seats.ug}`);
+  if (c.seats && c.seats.pg) seatBits.push(`PG ${c.seats.pg}`);
+  if (c.seats && !c.seats.ug && !c.seats.pg && c.seats.diploma) seatBits.push(`Diploma ${c.seats.diploma}`);
+  const courseLine = courseText
+    ? `<p class="college-extra small muted"><strong>${esc(t("coursesLabel"))}:</strong> ${esc(courseText)}${
+        seatBits.length ? ` · ${esc(t("intakeLabel"))} ${esc(seatBits.join(", "))}` : ""
+      }</p>`
+    : "";
+  const uniClean = ["", "NONE", "NULL", "-", "NA", "N/A"].includes(String(c.university || "").trim().toUpperCase())
+    ? ""
+    : c.university;
+  const uniLine = uniClean
+    ? `<p class="college-extra small muted"><strong>${esc(t("universityLabel"))}:</strong> ${esc(uniClean)}</p>`
+    : "";
   return `
       <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
         <div class="college-head">
@@ -1017,6 +1050,7 @@ function collegeCardHtml(c) {
         </div>
         <p class="college-loc">${esc(c.city)}${c.city && c.state ? ", " : ""}${esc(c.state)}${c.type ? ` · ${esc(c.type === "Government" ? "Government" : c.type === "Private" ? "Private" : c.type)}` : ""}</p>
         <div class="college-facts">${facts}</div>
+        ${courseLine}${uniLine}
         <div class="college-streams">${streamTags}${extraTags}</div>
         ${c.note ? `<p class="college-note">${esc(c.note)}</p>` : ""}
         <div class="college-foot">
@@ -1380,6 +1414,7 @@ function renderCompareModal() {
     },
     { label: t("cmpExams"), get: (c) => ((c.exams || []).length ? c.exams.join(", ") : t("notPublished")) },
     { label: t("cmpStateCity"), get: (c) => [c.city, c.state].filter(Boolean).join(", ") || t("notPublished") },
+    { label: t("cmpCourses"), get: (c) => courseSummary(c, 6) || t("notPublished") },
     { label: t("cmpType"), get: (c) => `${c.cat === "GFTI" ? "Govt" : c.cat || "–"} · ${c.type || "–"}` },
     { label: t("cmpPackage"), get: (c) => c.pkg || t("notPublished") },
     {
@@ -1396,7 +1431,7 @@ function renderCompareModal() {
       get: (c) =>
         c.link
           ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("cmpOpen"))}</a>`
-          : esc(t("supportCheck")),
+          : `<a class="link-btn" href="https://www.google.com/search?q=${encodeURIComponent(c.name + " official website")}" target="_blank" rel="noopener">${esc(t("searchOfficial"))}</a>`,
     },
   ];
   $("#compare-table").innerHTML = `

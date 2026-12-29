@@ -353,3 +353,19 @@ Object.assign(STRINGS.hi, {
   quickNoteState: "त्वरित फ़िल्टर: KCET, MHT-CET, WBJEE, TNEA",
   quickNoteSupport: "त्वरित फ़िल्टर: छात्रवृत्ति और TFW (सरकारी कॉलेज)",
 });
+
+// Pass 4: AICTE course and intake info on college cards
+Object.assign(STRINGS.en, {
+  coursesLabel: "Courses",
+  intakeLabel: "Approved intake",
+  universityLabel: "University",
+  searchOfficial: "Search official site ↗",
+  cmpCourses: "Courses",
+});
+Object.assign(STRINGS.hi, {
+  coursesLabel: "कोर्स",
+  intakeLabel: "स्वीकृत सीटें",
+  universityLabel: "विश्वविद्यालय",
+  searchOfficial: "आधिकारिक साइट खोजें ↗",
+  cmpCourses: "कोर्स",
+});

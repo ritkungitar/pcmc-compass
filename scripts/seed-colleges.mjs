@@ -389,12 +389,50 @@ function recordToRow(rec, stateNameFromPayload) {
   const aicteId = first(rec, ["aicte_id", "id", "slug"]);
   const slug = [baseSlug, placeSlug, aicteId ? slugify(String(aicteId)) : ""].filter(Boolean).join("-").slice(0, 120);
 
-  // Compact meta: keep useful references, do not store huge programme course arrays.
+  // Richer meta: keep every useful AICTE field (courses, degree level, approved intake).
   const programmeNames = Array.isArray(rec.programmes)
     ? [...new Set(rec.programmes.map((p) => String(p?.programme || "").trim()).filter(Boolean))]
     : [];
+  const levelLabel = (raw) => {
+    const u = String(raw || "").trim().toUpperCase();
+    if (u === "UNDER GRADUATE" || u === "UG") return "UG";
+    if (u === "POST GRADUATE" || u === "PG") return "PG";
+    if (u === "DIPLOMA") return "Diploma";
+    if (!u) return "";
+    return titleCase(String(raw));
+  };
+  const courseMap = new Map();
+  let ugSeats = 0;
+  let pgSeats = 0;
+  let diplomaSeats = 0;
+  for (const p of Array.isArray(rec.programmes) ? rec.programmes : []) {
+    const rawCourse = String(p?.course || "").trim();
+    const prog = String(p?.programme || "").toUpperCase();
+    if (!rawCourse || rawCourse === "1st Shift" || !/ENGINEERING|TECHNOLOGY|ARCHITECTURE|PLANNING|COMPUTER|DESIGN/.test(prog)) continue;
+    const level = levelLabel(p?.level);
+    const intake = Number(String(p?.intake ?? "").replace(/[^0-9.]/g, ""));
+    const n = Number.isFinite(intake) && intake > 0 ? intake : 0;
+    if (level === "UG") ugSeats += n;
+    else if (level === "PG") pgSeats += n;
+    else if (level === "Diploma") diplomaSeats += n;
+    const courseName = /[a-z]/.test(rawCourse) ? rawCourse : titleCase(rawCourse.replace(/\s+/g, " "));
+    const key = `${courseName}|${level}`;
+    const prev = courseMap.get(key);
+    if (prev) prev.intake = (prev.intake || 0) + n;
+    else courseMap.set(key, { name: courseName, level, intake: n || null });
+  }
+  const levelOrder = { UG: 0, PG: 1, Diploma: 2, Integrated: 3 };
+  const courses = [...courseMap.values()]
+    .sort((a, b) => (levelOrder[a.level] ?? 9) - (levelOrder[b.level] ?? 9) || (b.intake || 0) - (a.intake || 0))
+    .slice(0, 30);
+  const levels = [...new Set(courses.map((c) => c.level).filter(Boolean))];
+  const seats = {};
+  if (ugSeats > 0) seats.ug = ugSeats;
+  if (pgSeats > 0) seats.pg = pgSeats;
+  if (diplomaSeats > 0) seats.diploma = diplomaSeats;
   const meta = {
     source: Array.isArray(rec.programmes) || rec.aicte_id ? "aicte" : "extra",
+    source_note: "AICTE approved institutes dataset (Oct 2025)",
     aicte_id: rec.aicte_id ?? null,
     address: rec.address ?? null,
     institution_type: rec.institution_type ?? rec.type ?? null,
@@ -402,6 +440,9 @@ function recordToRow(rec, stateNameFromPayload) {
     minority: rec.minority ?? null,
     university: rec.university ?? null,
     programmes: programmeNames,
+    courses,
+    levels,
+    seats,
   };
 
   const collegeType = guessType(rec, String(name));

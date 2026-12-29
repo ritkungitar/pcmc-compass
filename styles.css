@@ -3448,3 +3448,13 @@ html[data-theme="dark"] .chip.active {
     padding: 18px;
   }
 }
+
+.college-extra {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+.college-extra strong {
+  color: var(--ink-2);
+  font-weight: 600;
+}
