@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PCMC Compass — Entrance exams, engineering colleges and courses after Class 12</title>
-  <meta name="description" content="For Class 12 PCM students in India: entrance exam dates for 2027, 138 engineering colleges across streams, AI/ML paths and courses after Class 12." />
+  <meta name="description" content="For Class 12 PCM students in India: live entrance exam status for 2027, 138 engineering colleges across 13 streams, courses, alerts and a student portal." />
   <script>
     (function () {
       try {
@@ -14,57 +14,137 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#exams" data-goto="exams">
-      <span class="brand-mark" aria-hidden="true">◆</span>
-      <span>PCMC Compass</span>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow glow-a"></div>
+    <div class="ambient-glow glow-b"></div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#exams" data-goto="exams" aria-label="PCMC Compass home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
     </a>
+
     <nav class="tabs" role="tablist" aria-label="Main sections">
       <button class="tab active" role="tab" id="tab-exams" data-tab="exams" aria-controls="exams" aria-selected="true" type="button">Exams</button>
       <button class="tab" role="tab" id="tab-colleges" data-tab="colleges" aria-controls="colleges" aria-selected="false" type="button">Colleges</button>
       <button class="tab" role="tab" id="tab-courses" data-tab="courses" aria-controls="courses" aria-selected="false" type="button">Courses</button>
+      <button class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="saved" aria-selected="false" type="button">
+        Saved <span class="tab-badge" id="saved-count" hidden>0</span>
+      </button>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch dark mode">
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <span class="theme-label">Dark</span>
-    </button>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="search-focus-btn" type="button" aria-label="Search exams, colleges and courses">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="theme-toggle icon-btn" id="theme-toggle" type="button" aria-label="Switch dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="sr-only theme-label">Dark</span>
+      </button>
+      <button class="btn btn-primary btn-sm auth-btn" id="auth-open-btn" type="button">
+        <span class="auth-avatar" id="auth-avatar" hidden></span>
+        <span id="auth-btn-label">Student login</span>
+      </button>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Class 12 · PCM · 2027 admissions (+ 2028 backup)</p>
-        <h1>Every exam, <span class="grad">engineering college</span> and course path in one place.</h1>
+    <section class="hero" id="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Class 12 · PCM · 2027 admissions (+ 2028 backup)</p>
+        <h1>Every exam, <span class="grad">engineering college</span> and course path — in one compass.</h1>
         <p class="lead">
-          Live status for every major engineering entrance exam in India, 138 colleges across all streams,
+          Live status for every major engineering entrance exam in India, 138 colleges across 13 streams,
           and a clear guide to what you can take up after Class 12.
         </p>
+
+        <div class="hero-search" role="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="global-search">Search everything</label>
+          <input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search JEE, IIT Madras, CSE, BITSAT…" />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="quick-chips" id="quick-chips" aria-label="Quick searches">
+          <button class="quick-chip" type="button" data-q="JEE Main">JEE Main</button>
+          <button class="quick-chip" type="button" data-q="IIT">IITs</button>
+          <button class="quick-chip" type="button" data-q="CSE">CSE</button>
+          <button class="quick-chip" type="button" data-q="BITSAT">BITSAT</button>
+          <button class="quick-chip" type="button" data-q="MHT CET">MHT CET</button>
+        </div>
+
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" data-goto="colleges">Find colleges</button>
           <button class="btn btn-ghost" type="button" data-goto="exams">See exam status</button>
-          <a class="btn btn-ghost" href="#alerts">Get email alerts</a>
+          <a class="btn btn-ghost" href="#alerts">Get alerts</a>
         </div>
         <p class="small muted">Dates checked on <strong id="verified-date">29 Dec 2026</strong>. Always confirm on the official site.</p>
       </div>
-      <div class="hero-panel" aria-live="polite">
-        <p class="panel-title">Right now</p>
+
+      <div class="hero-panel reveal" aria-live="polite">
+        <div class="hero-panel-top">
+          <p class="panel-title"><span class="live-dot" aria-hidden="true"></span> Right now</p>
+          <span class="panel-date" id="panel-today">—</span>
+        </div>
         <div class="stat-grid" id="stat-grid">
           <div class="stat"><strong id="stat-open">–</strong><span>open now</span></div>
           <div class="stat"><strong id="stat-soon">–</strong><span>closing in 7 days</span></div>
           <div class="stat"><strong id="stat-check">–</strong><span>expected this month</span></div>
           <div class="stat"><strong id="stat-total">–</strong><span>exams tracked</span></div>
         </div>
-        <p class="next-action" id="next-action">Loading…</p>
+        <div class="next-action-wrap">
+          <p class="next-action-label">Next up</p>
+          <p class="next-action" id="next-action">Loading…</p>
+        </div>
+        <div class="hero-panel-foot" id="greeting" hidden></div>
       </div>
     </section>
 
+    <section class="bento reveal" id="highlights" aria-label="Platform highlights">
+      <article class="bento-card bento-wide">
+        <span class="bento-kicker">Live exam tracker</span>
+        <strong class="bento-num" data-counter="27">0</strong>
+        <span class="bento-label">entrance exams watched every day</span>
+        <p class="bento-note">Status is worked out from today's date — open, opening soon, expected this month or closed.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-kicker">Colleges</span>
+        <strong class="bento-num" data-counter="138">0</strong>
+        <span class="bento-label">IITs, NITs, IIITs, state and private</span>
+      </article>
+      <article class="bento-card">
+        <span class="bento-kicker">Streams</span>
+        <strong class="bento-num" data-counter="13">0</strong>
+        <span class="bento-label">core and new-age engineering paths</span>
+      </article>
+      <article class="bento-card">
+        <span class="bento-kicker">Coverage</span>
+        <strong class="bento-num" data-counter="29">0</strong>
+        <span class="bento-label">states and union territories</span>
+      </article>
+      <article class="bento-card bento-accent">
+        <span class="bento-kicker">Always free</span>
+        <strong class="bento-num bento-word">1 place</strong>
+        <span class="bento-label">for exams, colleges, courses and saves</span>
+        <p class="bento-note">No sign-up needed to explore. Sign in only to sync your saved list.</p>
+      </article>
+    </section>
+
     <div class="tabs-wrap">
+      <!-- EXAMS -->
       <section class="tabpane" id="exams" data-pane="exams" role="tabpanel" aria-labelledby="tab-exams">
-        <div class="pane-head">
+        <div class="pane-head reveal">
           <p class="eyebrow">01 · Entrance exams</p>
           <h2>Engineering entrance exams for 2027</h2>
           <p class="section-lead">
@@ -72,7 +152,7 @@
           </p>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar reveal">
           <div class="chips" id="exam-filters" role="group" aria-label="Filter exams by status">
             <button class="chip active" data-filter="all" type="button">All</button>
             <button class="chip" data-filter="open" type="button">Open now</button>
@@ -93,7 +173,7 @@
 
         <div class="exam-grid" id="exam-list"></div>
 
-        <div class="note-box">
+        <div class="note-box reveal">
           <h3>About 2028 (backup year)</h3>
           <p>
             Most exams repeat in the same months each year. Till the official 2028 dates come out
@@ -103,8 +183,9 @@
         </div>
       </section>
 
+      <!-- COLLEGES -->
       <section class="tabpane" id="colleges" data-pane="colleges" role="tabpanel" aria-labelledby="tab-colleges" hidden>
-        <div class="pane-head">
+        <div class="pane-head reveal">
           <p class="eyebrow">02 · Engineering colleges</p>
           <h2>138 engineering colleges across India</h2>
           <p class="section-lead">
@@ -115,9 +196,10 @@
 
         <div class="stream-info" id="stream-info" hidden></div>
 
-        <div class="toolbar college-toolbar">
+        <div class="toolbar college-toolbar reveal">
           <label class="search-wrap">
             <span class="sr-only">Search colleges</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <input id="college-search" type="search" placeholder="Search by college, city or exam…" />
           </label>
           <label class="select-wrap">
@@ -138,11 +220,12 @@
               <option value="Private">Private</option>
             </select>
           </label>
-          <div class="chips" id="college-type" role="group" aria-label="Filter by ownership">
-            <button class="chip active" data-type="all" type="button">All</button>
-            <button class="chip" data-type="Government" type="button">Government</button>
-            <button class="chip" data-type="Private" type="button">Private</button>
-          </div>
+          <label class="select-wrap">
+            <span>State</span>
+            <select id="college-state">
+              <option value="all">All states</option>
+            </select>
+          </label>
           <label class="select-wrap">
             <span>Sort</span>
             <select id="college-sort">
@@ -154,6 +237,20 @@
           </label>
         </div>
 
+        <div class="filter-row reveal">
+          <div class="chips" id="college-type" role="group" aria-label="Filter by ownership">
+            <button class="chip active" data-type="all" type="button">All</button>
+            <button class="chip" data-type="Government" type="button">Government</button>
+            <button class="chip" data-type="Private" type="button">Private</button>
+          </div>
+          <div class="chips" id="college-fee" role="group" aria-label="Filter by yearly fee">
+            <button class="chip active" data-fee="all" type="button">Any fee</button>
+            <button class="chip" data-fee="low" type="button">Under ₹1L / yr</button>
+            <button class="chip" data-fee="mid" type="button">₹1L–3L / yr</button>
+            <button class="chip" data-fee="high" type="button">Above ₹3L / yr</button>
+          </div>
+        </div>
+
         <div class="list-meta">
           <p class="small muted" id="college-count">Loading…</p>
           <button class="link-btn" id="college-reset" type="button" hidden>Clear filters</button>
@@ -161,15 +258,16 @@
 
         <div class="college-grid" id="college-list"></div>
         <p class="empty" id="college-empty" hidden>No college matches these filters. Try another stream or clear the filters.</p>
-        <p class="small muted">
+        <p class="small muted reveal">
           Fees are approximate yearly amounts in INR (general category, hostel and mess usually extra).
           Packages are the latest reported figure and may be an average or a median. Many colleges do not
           publish one overall average. Always check the official site before you apply.
         </p>
       </section>
 
+      <!-- COURSES -->
       <section class="tabpane" id="courses" data-pane="courses" role="tabpanel" aria-labelledby="tab-courses" hidden>
-        <div class="pane-head">
+        <div class="pane-head reveal">
           <p class="eyebrow">03 · Courses and streams</p>
           <h2>Engineering streams and other paths after 12th</h2>
           <p class="section-lead">
@@ -177,45 +275,65 @@
           </p>
         </div>
 
-        <h3 class="subhead">Engineering streams explained</h3>
+        <h3 class="subhead reveal">Engineering streams explained</h3>
         <div class="stream-grid" id="stream-list"></div>
 
-        <h3 class="subhead">Other courses after Class 12</h3>
+        <h3 class="subhead reveal">Other courses after Class 12</h3>
         <div class="course-grid" id="course-list"></div>
+      </section>
+
+      <!-- SAVED -->
+      <section class="tabpane" id="saved" data-pane="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+        <div class="pane-head reveal">
+          <p class="eyebrow">04 · My saved items</p>
+          <h2>Your shortlist</h2>
+          <p class="section-lead" id="saved-lead">
+            Tap the bookmark on any exam, college, stream or course. Saved items stay in this browser.
+            Sign in to sync them to your student profile.
+          </p>
+        </div>
+        <div class="saved-note" id="saved-sync-note" hidden></div>
+        <div class="saved-grid" id="saved-list"></div>
+        <div class="empty-state" id="saved-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Nothing saved yet</h3>
+          <p class="muted">Browse exams, colleges or courses and tap the bookmark icon to build your shortlist.</p>
+          <button class="btn btn-primary btn-sm" type="button" data-goto="colleges">Explore colleges</button>
+        </div>
       </section>
     </div>
 
+    <!-- ALERTS -->
     <section id="alerts" class="section alerts-section">
-      <div class="pane-head">
+      <div class="pane-head reveal">
         <p class="eyebrow">Alerts</p>
-        <h2>Get told when an exam opens</h2>
+        <h2>Never miss a registration window</h2>
         <p class="section-lead">
-          Two ways: automatic daily email to your inbox, and alerts in this browser while the page is open.
+          Three ways to stay ahead: a student portal login, browser alerts and calendar reminders.
         </p>
       </div>
 
       <div class="alert-grid">
-        <article class="panel">
-          <h3>Daily email alert</h3>
+        <article class="panel reveal">
+          <h3>Student portal</h3>
           <p>
-            A small script on this computer checks the exam data every morning at 8:00.
-            It sends you an email when:
+            Create a free profile to save colleges and exams, keep your preferences and get a verification email.
+            Your shortlist follows you across devices.
           </p>
           <ul class="tick-list">
-            <li>a registration window opens or is about to open,</li>
-            <li>a last date is within 7 days,</li>
-            <li>an exam is within 7 days,</li>
-            <li>an official exam page changes (so a new date notice is caught).</li>
+            <li>Bookmark exams, colleges, streams and courses,</li>
+            <li>Update your grade and interest any time,</li>
+            <li>Sync saved items to your account.</li>
           </ul>
-          <p>
-            To turn it on (once): open the <code>alerts</code> folder in this project and double-click
-            <code>install-alerts.command</code>. It asks for your Gmail app password once and installs the daily job.
-            If you skip the password, it sends a Mac notification and saves a digest file instead.
-          </p>
-          <p class="small muted">It runs while this Mac is on. It never sends your password anywhere except Gmail's SMTP server.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="alerts-auth-btn" type="button">Create free profile</button>
+            <button class="btn btn-ghost" id="alerts-feedback-btn" type="button">Suggest an idea</button>
+          </div>
         </article>
 
-        <article class="panel">
+        <article class="panel reveal">
           <h3>Browser alerts and calendar</h3>
           <p>
             Turn on browser alerts to get a pop-up when an exam opens or a last date is close, each time you open this page.
@@ -234,9 +352,173 @@
   </main>
 
   <footer class="footer">
-    <p>PCMC Compass · made for Ritvik and friends · data checked 29 Dec 2026</p>
-    <p>Sources: official exam and college websites (NTA, JoSAA, BITS, VIT, SRM, MAHE, Amrita, Symbiosis, KEA, COMEDK, CET Cell, GSEB, WBJEEB, TGCHE, APSCHE, TNEA, CEE Kerala, Plaksha, IIIT-H, NIRF 2025) and news reports. Verify before you pay any fee.</p>
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <p><strong>PCMC Compass</strong> · made for Ritvik and friends</p>
+        <p class="small muted">Data checked 29 Dec 2026 · <button class="link-btn" id="footer-feedback-btn" type="button">Share feedback</button></p>
+      </div>
+    </div>
+    <p class="small muted footer-sources">
+      Sources: official exam and college websites (NTA, JoSAA, BITS, VIT, SRM, MAHE, Amrita, Symbiosis, KEA, COMEDK, CET Cell, GSEB, WBJEEB, TGCHE, APSCHE, TNEA, CEE Kerala, Plaksha, IIIT-H, NIRF 2025) and news reports. Verify before you pay any fee.
+    </p>
   </footer>
+
+  <!-- FLOATING FEEDBACK BUTTON -->
+  <button class="fab" id="feedback-fab" type="button" aria-label="Open feedback box">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4V6a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>Feedback</span>
+  </button>
+
+  <!-- AUTH MODAL -->
+  <div class="overlay" id="auth-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" id="auth-close" type="button" aria-label="Close">×</button>
+      <div id="auth-body">
+        <p class="eyebrow">Student portal</p>
+        <h2 id="auth-title">Welcome to PCMC Compass</h2>
+        <p class="small muted" id="auth-sub">Log in or create a free profile to sync your saved items.</p>
+
+        <div class="auth-tabs" id="auth-tabs" role="tablist">
+          <button class="auth-tab active" type="button" data-auth-view="login" role="tab">Log in</button>
+          <button class="auth-tab" type="button" data-auth-view="signup" role="tab">Sign up</button>
+          <button class="auth-tab" type="button" data-auth-view="reset" role="tab">Reset password</button>
+        </div>
+
+        <div class="auth-notice" id="auth-notice" hidden></div>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="field signup-only" hidden>
+            <label for="auth-name">Full name</label>
+            <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field" id="auth-password-field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
+          </div>
+          <div class="field signup-only" hidden>
+            <label for="auth-grade">Grade / college</label>
+            <select id="auth-grade" name="grade">
+              <option value="Class 12 (2027 admission)">Class 12 (2027 admission)</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12 pass (2028 backup)">Class 12 pass (2028 backup)</option>
+              <option value="College student">College student</option>
+              <option value="Parent / mentor">Parent / mentor</option>
+            </select>
+          </div>
+          <div class="field signup-only" hidden>
+            <label for="auth-interest">Main interest</label>
+            <select id="auth-interest" name="interest">
+              <option value="Computer Science / AI">Computer Science / AI</option>
+              <option value="Electronics / Electrical">Electronics / Electrical</option>
+              <option value="Mechanical / Civil / Chemical">Mechanical / Civil / Chemical</option>
+              <option value="New-age streams">New-age streams (Robotics, Energy, Cyber)</option>
+              <option value="Still exploring">Still exploring</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" id="auth-submit" type="submit">Log in</button>
+        </form>
+
+        <button class="link-btn auth-forgot" id="auth-forgot" type="button">Forgot password?</button>
+        <p class="small muted auth-foot">Your password is handled by Supabase Auth. We never store it.</p>
+      </div>
+
+      <div id="profile-body" hidden>
+        <p class="eyebrow">Your profile</p>
+        <h2>Hello, <span id="profile-greet">Student</span></h2>
+        <p class="small muted">Update your details. Changes save without reloading the page.</p>
+        <div class="profile-badge-row">
+          <span class="badge open" id="profile-badge">Explorer</span>
+          <span class="small muted" id="profile-saved-count">0 saved items</span>
+        </div>
+        <form class="auth-form" id="profile-form" novalidate>
+          <div class="field">
+            <label for="profile-name">Full name</label>
+            <input id="profile-name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="profile-email">Email</label>
+            <input id="profile-email" type="email" disabled />
+          </div>
+          <div class="field">
+            <label for="profile-grade">Grade / college</label>
+            <select id="profile-grade">
+              <option value="Class 12 (2027 admission)">Class 12 (2027 admission)</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12 pass (2028 backup)">Class 12 pass (2028 backup)</option>
+              <option value="College student">College student</option>
+              <option value="Parent / mentor">Parent / mentor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="profile-interest">Main interest</label>
+            <select id="profile-interest">
+              <option value="Computer Science / AI">Computer Science / AI</option>
+              <option value="Electronics / Electrical">Electronics / Electrical</option>
+              <option value="Mechanical / Civil / Chemical">Mechanical / Civil / Chemical</option>
+              <option value="New-age streams">New-age streams (Robotics, Energy, Cyber)</option>
+              <option value="Still exploring">Still exploring</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" id="profile-save" type="submit">Save changes</button>
+          <button class="btn btn-ghost btn-block" id="auth-logout" type="button">Log out</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK DRAWER -->
+  <div class="overlay drawer-overlay" id="feedback-modal" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <button class="modal-close" id="feedback-close" type="button" aria-label="Close">×</button>
+      <div id="feedback-form-wrap">
+        <p class="eyebrow">Suggestion box</p>
+        <h2 id="feedback-title">Help shape PCMC Compass</h2>
+        <p class="small muted">Your note goes straight to the founder's inbox. Bug, idea, content fix or investor enquiry — all welcome.</p>
+
+        <div class="feedback-cats" id="feedback-cats" role="group" aria-label="Feedback category">
+          <button class="chip active" type="button" data-cat="Bug">Bug</button>
+          <button class="chip" type="button" data-cat="Feature Request">Feature Request</button>
+          <button class="chip" type="button" data-cat="Content">Content</button>
+          <button class="chip" type="button" data-cat="Investor / Partnership">Investor / Partnership</button>
+        </div>
+
+        <form class="auth-form" id="feedback-form" novalidate>
+          <div class="field">
+            <label for="feedback-name">Your name</label>
+            <input id="feedback-name" type="text" autocomplete="name" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="feedback-email">Email</label>
+            <input id="feedback-email" type="email" autocomplete="email" placeholder="Optional, so we can reply" />
+          </div>
+          <div class="field">
+            <label for="feedback-message">Message</label>
+            <textarea id="feedback-message" rows="4" maxlength="2000" placeholder="Tell us what to fix or add…" required></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" id="feedback-submit" type="submit">Send feedback</button>
+        </form>
+        <p class="small muted">Sent through Web3Forms to ritvikkunjur@gmail.com.</p>
+      </div>
+
+      <div class="feedback-success" id="feedback-success" hidden>
+        <div class="success-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2>Thank you!</h2>
+        <p class="muted">Your message is on its way. We read every note.</p>
+        <button class="btn btn-ghost" id="feedback-again" type="button">Send another</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
   <script type="module" src="script.js"></script>
 </body>
