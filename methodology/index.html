@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <script src="../gate.js"></script>
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How we get our data — PCMC Compass</title>
+  <meta name="description" content="How PCMC Compass checks college fees, exam dates and sources, and what we have not checked yet." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:title" content="How we get our data — PCMC Compass" />
+  <meta property="og:description" content="How PCMC Compass checks college fees, exam dates and sources, and what we have not checked yet." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PCMC Compass" />
+  <meta name="twitter:card" content="summary" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="../styles.css?v=10" />
   <style>
     .util-wrap { width: min(860px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 18px; }
@@ -13,81 +29,177 @@
     .util-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); display: grid; gap: 8px; }
     .util-card h2 { margin: 0; font-size: 1.12rem; }
     .util-card p, .util-card li { margin: 0; color: var(--ink-2); line-height: 1.55; font-size: 0.94rem; }
-    .util-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-    .util-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-    .verified { background: var(--brand-soft, rgba(16, 122, 87, 0.12)); color: var(--brand); cursor: default; }
-    .listed { background: var(--line); color: var(--ink-2); cursor: default; }
+    .util-card ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+    .util-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .util-card a { color: var(--brand); font-weight: 600; }
+    .util-topbar { flex-wrap: wrap; gap: 10px; }
     @media (max-width: 640px) { .util-wrap { width: calc(100% - 24px); } }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar util-topbar">
     <a class="brand" href="../" aria-label="Back to PCMC Compass">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>
+      </span>
       <span class="brand-text">PCMC <em>Compass</em></span>
     </a>
     <div class="topbar-actions">
-      <a class="btn btn-ghost btn-sm" href="../">← Back to Compass</a>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-t="back">← Back to Compass</a>
     </div>
   </header>
 
   <main class="util-wrap">
     <section>
-      <p class="eyebrow">Trust and sources</p>
-      <h1>How we get our data</h1>
-      <p class="lead">PCMC Compass shows two kinds of colleges. Each one is labelled, so you always know how much we checked.</p>
+      <p class="eyebrow" data-t="eyebrow">Trust and sources</p>
+      <h1 data-t="title">How we get our data</h1>
+      <p class="lead" data-t="lead">PCMC Compass shows two kinds of colleges. Each one is labelled, so you always know how much we checked.</p>
     </section>
 
     <section class="util-grid">
       <article class="util-card">
-        <span class="stream-tag verified">Checked</span>
-        <h2>138 checked colleges (curated list)</h2>
-        <p>These are the top IITs, NITs, IIITs, GFTIs and well-known state and private colleges. We checked their fees, exams and placement figures from official sites and public reports (NIRF 2025, official counselling pages). Dates and fees shown with “≈” are estimates.</p>
-        <p>Checked on: 29 Dec 2026.</p>
+        <span class="stream-tag verified" data-t="checkedBadge">Checked</span>
+        <h2 data-t="checkedTitle">138 checked colleges (curated list)</h2>
+        <p data-t="checkedText">These are the top IITs, NITs, IIITs, GFTIs and well-known state and private colleges. We checked their fees, exams and placement figures from official sites and public reports (NIRF 2025, official counselling pages). Dates and fees shown with “≈” are estimates.</p>
+        <p data-t="checkedOn">Checked on: 29 Dec 2026.</p>
       </article>
       <article class="util-card">
-        <span class="stream-tag listed">AICTE listed</span>
-        <h2>5,843 AICTE-listed colleges</h2>
-        <p>Name, city, state, college type, courses, approved seat intake and university come from the public AICTE approved institutes dataset (Oct 2025). Stream tags (like CSE, Civil or AI) are worked out from the course names, so use them as a guide and check the course list on the card.</p>
-        <p>We do not have verified fees, cutoff ranks or placement figures for these yet. When a field is empty, the card says “Not published here — check the official site.”</p>
+        <span class="stream-tag listed" data-t="listedBadge">AICTE listed</span>
+        <h2 data-t="listedTitle">5,843 AICTE-listed colleges</h2>
+        <p data-t="listedText">Name, city, state, college type, courses, approved seat intake and university come from the public AICTE approved institutes dataset (Oct 2025). Stream tags (like CSE, Civil or AI) are worked out from the course names, so use them as a guide and check the course list on the card.</p>
+        <p data-t="listedText2">We do not have verified fees, cutoff ranks or placement figures for these yet. When a field is empty, the card says “Not published here — check the official site.”</p>
       </article>
     </section>
 
     <section class="util-card">
-      <h2>What we have not checked</h2>
+      <h2 data-t="notCheckedTitle">What we have not checked</h2>
       <ul>
-        <li>Fees and hostel charges of AICTE-listed colleges.</li>
-        <li>Placement packages of AICTE-listed colleges.</li>
-        <li>Last-year cutoff ranks for most colleges.</li>
-        <li>Exam dates change often. Always open the official exam portal before you pay or apply.</li>
+        <li data-t="notChecked1">Fees and hostel charges of AICTE-listed colleges.</li>
+        <li data-t="notChecked2">Placement packages of AICTE-listed colleges.</li>
+        <li data-t="notChecked3">Last-year cutoff ranks for most colleges.</li>
+        <li data-t="notChecked4">Exam dates change often. Always open the official exam portal before you pay or apply.</li>
       </ul>
     </section>
 
     <section class="util-card">
-      <h2>Official links we use</h2>
-      <p>Exam dates come from official portals such as NTA (JEE Main), JoSAA, BITS, VIT, SRM, KEA (KCET), COMEDK, State CET Cell (MHT-CET), WBJEEB, TNEA, CEE Kerala and others. Education loan information links to the official <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener">PM-Vidyalaxmi</a> portal.</p>
+      <h2 data-t="sourcesTitle">Official links we use</h2>
+      <p data-t="sourcesText">Exam dates come from official portals such as NTA (JEE Main), JoSAA, BITS, VIT, SRM, KEA (KCET), COMEDK, State CET Cell (MHT-CET), WBJEEB, TNEA, CEE Kerala and others. Education loan information links to the official PM-Vidyalaxmi portal. Scholarship information links to the National Scholarship Portal.</p>
+      <p><a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener">PM-Vidyalaxmi ↗</a> · <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a> · <a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE ↗</a></p>
     </section>
 
     <section class="util-card">
-      <h2>Found a wrong fee, date or link?</h2>
-      <p>Use the “Report wrong data” button on any college card, or the feedback box on the main site. Tell us the college name and what is wrong, with a link if you can. We fix it before the next update.</p>
-      <p><a href="../#colleges">Open the college directory →</a></p>
+      <h2 data-t="wrongTitle">Found a wrong fee, date or link?</h2>
+      <p data-t="wrongText">Use the “Report wrong data” button on any college card, or the feedback box on the main site. Tell us the college name and what is wrong, with a link if you can. We fix it before the next update.</p>
+      <p><a href="../#colleges" data-t="wrongLink">Open the college directory →</a></p>
     </section>
 
     <section class="util-card">
-      <h2>Note on TFW and scholarships</h2>
-      <p>Government colleges are marked TFW and scholarship friendly as a simple guide. The real rules depend on your family income, category and the college. Confirm on the official college site.</p>
+      <h2 data-t="tfwTitle">Note on TFW and scholarships</h2>
+      <p data-t="tfwText">Government colleges are marked TFW and scholarship friendly as a simple guide. The real rules depend on your family income, category and the college. Confirm on the official college site.</p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-brand">
       <div>
-        <p><strong>PCMC Compass</strong> · How we get our data</p>
-        <p class="small muted"><a href="../">← Back to Compass</a></p>
+        <p><strong>PCMC Compass</strong> · <span data-t="footerTitle">How we get our data</span></p>
+        <p class="small muted"><a href="../" data-t="back">← Back to Compass</a> · <a href="../guides/" data-t="guidesLink">Guides &amp; branch careers</a></p>
       </div>
     </div>
-    <p class="small muted footer-sources">Always verify final dates and fees on official sites.</p>
+    <p class="small muted footer-sources" data-t="footerNote">Always verify final dates and fees on official sites.</p>
   </footer>
+
+  <script>
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Trust and sources",
+        title: "How we get our data",
+        lead: "PCMC Compass shows two kinds of colleges. Each one is labelled, so you always know how much we checked.",
+        checkedBadge: "Checked",
+        checkedTitle: "138 checked colleges (curated list)",
+        checkedText: "These are the top IITs, NITs, IIITs, GFTIs and well-known state and private colleges. We checked their fees, exams and placement figures from official sites and public reports (NIRF 2025, official counselling pages). Dates and fees shown with “≈” are estimates.",
+        checkedOn: "Checked on: 29 Dec 2026.",
+        listedBadge: "AICTE listed",
+        listedTitle: "5,843 AICTE-listed colleges",
+        listedText: "Name, city, state, college type, courses, approved seat intake and university come from the public AICTE approved institutes dataset (Oct 2025). Stream tags (like CSE, Civil or AI) are worked out from the course names, so use them as a guide and check the course list on the card.",
+        listedText2: "We do not have verified fees, cutoff ranks or placement figures for these yet. When a field is empty, the card says “Not published here — check the official site.”",
+        notCheckedTitle: "What we have not checked",
+        notChecked1: "Fees and hostel charges of AICTE-listed colleges.",
+        notChecked2: "Placement packages of AICTE-listed colleges.",
+        notChecked3: "Last-year cutoff ranks for most colleges.",
+        notChecked4: "Exam dates change often. Always open the official exam portal before you pay or apply.",
+        sourcesTitle: "Official links we use",
+        sourcesText: "Exam dates come from official portals such as NTA (JEE Main), JoSAA, BITS, VIT, SRM, KEA (KCET), COMEDK, State CET Cell (MHT-CET), WBJEEB, TNEA, CEE Kerala and others. Education loan information links to the official PM-Vidyalaxmi portal. Scholarship information links to the National Scholarship Portal.",
+        wrongTitle: "Found a wrong fee, date or link?",
+        wrongText: "Use the “Report wrong data” button on any college card, or the feedback box on the main site. Tell us the college name and what is wrong, with a link if you can. We fix it before the next update.",
+        wrongLink: "Open the college directory →",
+        tfwTitle: "Note on TFW and scholarships",
+        tfwText: "Government colleges are marked TFW and scholarship friendly as a simple guide. The real rules depend on your family income, category and the college. Confirm on the official college site.",
+        footerTitle: "How we get our data",
+        guidesLink: "Guides & branch careers",
+        footerNote: "Always verify final dates and fees on official sites.",
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "भरोसा और स्रोत",
+        title: "हमारा डेटा कहाँ से आता है",
+        lead: "PCMC Compass दो तरह के कॉलेज दिखाता है। हर एक पर लेबल है, ताकि आपको पता रहे कि हमने कितनी जाँच की है।",
+        checkedBadge: "जाँचा गया",
+        checkedTitle: "138 जाँचे गए कॉलेज (चुनी हुई सूची)",
+        checkedText: "इनमें बड़े IIT, NIT, IIIT, GFTI और जाने-माने राज्य व निजी कॉलेज हैं। हमने इनकी फ़ीस, परीक्षा और प्लेसमेंट के आँकड़े आधिकारिक साइटों और सार्वजनिक रिपोर्टों (NIRF 2025, आधिकारिक काउंसलिंग पेज) से जाँचे हैं। “≈” वाली तारीखें और फ़ीस अनुमान हैं।",
+        checkedOn: "जाँच की तारीख: 29 दिसंबर 2026।",
+        listedBadge: "AICTE सूचीबद्ध",
+        listedTitle: "5,843 AICTE-सूचीबद्ध कॉलेज",
+        listedText: "नाम, शहर, राज्य, कॉलेज का प्रकार, कोर्स, मंज़ूर सीटें और यूनिवर्सिटी सार्वजनिक AICTE मान्य संस्थान डेटासेट (अक्टूबर 2025) से हैं। स्ट्रीम टैग (जैसे CSE, Civil या AI) कोर्स के नाम से बनाए गए हैं, इसलिए इन्हें गाइड की तरह लें और कार्ड पर कोर्स सूची देखें।",
+        listedText2: "इनकी फ़ीस, कटऑफ रैंक या प्लेसमेंट के आँकड़े अभी जाँचे नहीं गए हैं। जब कोई जानकारी नहीं होती, कार्ड पर लिखा होता है “यहाँ नहीं दिया है — आधिकारिक साइट देखें।”",
+        notCheckedTitle: "जो हमने जाँचा नहीं है",
+        notChecked1: "AICTE-सूचीबद्ध कॉलेजों की फ़ीस और हॉस्टल शुल्क।",
+        notChecked2: "AICTE-सूचीबद्ध कॉलेजों के प्लेसमेंट पैकेज।",
+        notChecked3: "ज़्यादातर कॉलेजों की पिछले साल की कटऑफ रैंक।",
+        notChecked4: "परीक्षा की तारीखें अक्सर बदलती हैं। भुगतान या आवेदन से पहले आधिकारिक परीक्षा पोर्टल ज़रूर खोलें।",
+        sourcesTitle: "हमारे आधिकारिक लिंक",
+        sourcesText: "परीक्षा की तारीखें आधिकारिक पोर्टलों से आती हैं, जैसे NTA (JEE Main), JoSAA, BITS, VIT, SRM, KEA (KCET), COMEDK, State CET Cell (MHT-CET), WBJEEB, TNEA, CEE Kerala और अन्य। शिक्षा लोन की जानकारी आधिकारिक PM-Vidyalaxmi पोर्टल से जुड़ी है। छात्रवृत्ति की जानकारी नेशनल स्कॉलरशिप पोर्टल से जुड़ी है।",
+        wrongTitle: "गलत फ़ीस, तारीख या लिंक मिला?",
+        wrongText: "किसी भी कॉलेज कार्ड पर “गलत डेटा बताएँ” बटन दबाएँ, या मुख्य साइट का फ़ीडबैक बॉक्स इस्तेमाल करें। कॉलेज का नाम और गलती बताएँ, हो सके तो लिंक भी दें। हम अगले अपडेट से पहले इसे ठीक करेंगे।",
+        wrongLink: "कॉलेज डायरेक्टरी खोलें →",
+        tfwTitle: "TFW और छात्रवृत्ति पर नोट",
+        tfwText: "सरकारी कॉलेजों पर TFW और छात्रवृत्ति अनुकूल का निशान सिर्फ़ एक आसान गाइड के लिए है। असली नियम परिवार की आय, श्रेणी और कॉलेज पर निर्भर करते हैं। आधिकारिक कॉलेज साइट पर पुष्टि करें।",
+        footerTitle: "हमारा डेटा कहाँ से आता है",
+        guidesLink: "गाइड और ब्रांच करियर",
+        footerNote: "अंतिम तारीखें और फ़ीस हमेशा आधिकारिक साइटों पर जाँचें।",
+      },
+    };
+
+    const t = (k) => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        el.textContent = t(el.dataset.t);
+      });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+
+    applyLang();
+  </script>
 </body>
 </html>
