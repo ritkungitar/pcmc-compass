@@ -3213,17 +3213,25 @@ async function init() {
     state.pinnedCollege = target;
     const cs = $("#college-search");
     if (cs) cs.value = target.name;
+    const heading = $("#college-heading");
+    if (heading) heading.textContent = target.name;
     renderColleges();
+    // If the first directory request is still loading, let it finish, then reload with this college's name.
+    let waited2 = 0;
+    while (state.remoteColleges.loading && waited2 < 5000) {
+      await new Promise((r) => setTimeout(r, 150));
+      waited2 += 150;
+    }
     refreshColleges();
     let tries = 0;
     const reveal = () => {
       const el = document.getElementById(`college-${target.id}`);
-      if (el) {
+      if (el && !state.remoteColleges.loading) {
         el.classList.add("pinned-card");
         el.scrollIntoView({ block: "center" });
         return;
       }
-      if (tries++ < 12) setTimeout(reveal, 300);
+      if (tries++ < 25) setTimeout(reveal, 300);
     };
     setTimeout(reveal, 400);
   }
