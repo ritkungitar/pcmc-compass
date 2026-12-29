@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="../gate.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam news and official circulars — PCMC Compass</title>
+  <meta name="description" content="Latest official exam circulars and updates from Indian engineering entrance exam portals. Every item links to the official source." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .util-wrap { width: min(920px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
+    .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
+    .news-meta { font-size: 0.85rem; color: var(--muted); }
+    .news-list { display: grid; gap: 10px; }
+    .news-item { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .news-item h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
+    .news-item h3 a { color: var(--ink); text-decoration: none; }
+    .news-item h3 a:hover { color: var(--brand); text-decoration: underline; }
+    .news-tag { display: inline-flex; width: fit-content; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+    .news-item .small { line-height: 1.45; }
+    .portal-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .portal-card { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--ink); }
+    .portal-card:hover { border-color: var(--brand); }
+    .portal-card strong { font-size: 0.92rem; }
+    .portal-card span { font-size: 0.8rem; color: var(--muted); }
+    .empty-news { padding: 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; }
+    @media (max-width: 640px) { .util-wrap { width: calc(100% - 24px); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Back to PCMC Compass">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg></span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-t="back">← Back to Compass</a>
+    </div>
+  </header>
+
+  <main class="util-wrap">
+    <section>
+      <p class="eyebrow" data-t="eyebrow">Official updates</p>
+      <h1 data-t="title">Exam news and official circulars</h1>
+      <p class="lead" data-t="lead">Short notices collected from official exam portals. Every item opens the official source. Always read the full notice before you act or pay a fee.</p>
+      <p class="news-meta" id="news-meta"></p>
+    </section>
+
+    <section aria-labelledby="news-title">
+      <h2 id="news-title" data-t="newsTitle">Latest circulars</h2>
+      <div class="news-list" id="news-list">
+        <p class="empty-news" data-t="loading">Loading latest circulars…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="portals-title">
+      <h2 id="portals-title" data-t="portalsTitle">Official portals we track</h2>
+      <div class="portal-grid" id="portal-grid"></div>
+    </section>
+
+    <section class="plus-teaser" style="margin:0">
+      <div class="plus-teaser-copy">
+        <h2 data-t="ctaTitle">Want all exam dates in one place?</h2>
+        <p data-t="ctaText">Open the exams list with the admission timeline and add dates to your calendar for free.</p>
+      </div>
+      <div class="plus-teaser-actions">
+        <a class="btn btn-primary" href="../#exams" data-t="ctaBtn">Open exam dates</a>
+        <a class="link-btn" href="../guides/" data-t="ctaBtn2">Guides for students →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <div>
+        <p><strong>PCMC Compass</strong> · Exam news</p>
+        <p class="small muted"><a href="../" data-t="back">← Back to Compass</a> · <a href="../guides/" data-t="guidesLink">Guides and branch careers</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Official updates",
+        title: "Exam news and official circulars",
+        lead: "Short notices collected from official exam portals. Every item opens the official source. Always read the full notice before you act or pay a fee.",
+        newsTitle: "Latest circulars",
+        portalsTitle: "Official portals we track",
+        loading: "Loading latest circulars…",
+        empty: "No circulars could be loaded right now. Open the official exam portals below, or check the exam list on the home page.",
+        ctaTitle: "Want all exam dates in one place?",
+        ctaText: "Open the exams list with the admission timeline and add dates to your calendar for free.",
+        ctaBtn: "Open exam dates",
+        ctaBtn2: "Guides for students →",
+        guidesLink: "Guides and branch careers",
+        checked: "Checked",
+        source: "Source",
+        open: "Read official notice ↗",
+        statusOk: "Last checked OK",
+        statusError: "Portal check failed (open it manually)",
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "आधिकारिक अपडेट",
+        title: "परीक्षा समाचार और आधिकारिक सर्कुलर",
+        lead: "आधिकारिक परीक्षा पोर्टलों से जुटाए छोटे नोटिस। हर आइटम आधिकारिक स्रोत खोलता है। कोई कदम उठाने या फ़ीस भरने से पहले पूरा नोटिस ज़रूर पढ़ें।",
+        newsTitle: "नवीनतम सर्कुलर",
+        portalsTitle: "आधिकारिक पोर्टल जिन्हें हम देखते हैं",
+        loading: "नवीनतम सर्कुलर आ रहे हैं…",
+        empty: "अभी सर्कुलर लोड नहीं हो सके। नीचे दिए आधिकारिक पोर्टल खोलें, या होम पेज की परीक्षा सूची देखें।",
+        ctaTitle: "सभी परीक्षा तिथियाँ एक जगह चाहिए?",
+        ctaText: "प्रवेश टाइमलाइन वाली परीक्षा सूची खोलें और मुफ़्त में तिथियाँ कैलेंडर में जोड़ें।",
+        ctaBtn: "परीक्षा तिथियाँ खोलें",
+        ctaBtn2: "छात्रों के लिए गाइड →",
+        guidesLink: "गाइड और ब्रांच करियर",
+        checked: "जाँच",
+        source: "स्रोत",
+        open: "आधिकारिक नोटिस पढ़ें ↗",
+        statusOk: "जाँच ठीक",
+        statusError: "पोर्टल जाँच विफल (ख़ुद खोलें)",
+      },
+    };
+    const t = (k) => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+
+    function fmt(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let DATA = null;
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+      if (DATA) render(DATA);
+    }
+
+    function render(data) {
+      const meta = data.meta || {};
+      document.getElementById("news-meta").textContent =
+        (meta.lastChecked ? t("checked") + ": " + fmt(meta.lastChecked) + " · " : "") +
+        (meta.source || "");
+      const circulars = Array.isArray(data.circulars) ? data.circulars : [];
+      const list = document.getElementById("news-list");
+      if (!circulars.length) {
+        list.innerHTML = '<p class="empty-news">' + esc(t("empty")) + "</p>";
+      } else {
+        const sorted = circulars.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        list.innerHTML = sorted
+          .map((c) => {
+            const title = c.title || c.name || "Official update";
+            const url = c.url || c.link || "";
+            const portal = c.portal || c.source || "";
+            const date = c.date || "";
+            const summary = c.summary || c.note || "";
+            const link = url
+              ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("open")) + "</a>"
+              : "";
+            return (
+              '<article class="news-item">' +
+              '<span class="news-tag">' + esc(portal) + (date ? " · " + esc(fmt(date) || date) : "") + "</span>" +
+              "<h3>" + esc(title) + "</h3>" +
+              (summary ? '<p class="small muted">' + esc(summary) + "</p>" : "") +
+              (link ? '<p class="small">' + link + "</p>" : "") +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+      const portals = Array.isArray(data.portals) ? data.portals : [];
+      const grid = document.getElementById("portal-grid");
+      grid.innerHTML = portals.length
+        ? portals
+            .map(
+              (p) =>
+                '<a class="portal-card" href="' + esc(p.url) + '" target="_blank" rel="noopener"><strong>' + esc(p.name || p.id) + "</strong>" +
+                "<span>" + esc(p.status === "ok" ? t("statusOk") : t("statusError")) + (p.lastChecked ? " · " + esc(fmt(p.lastChecked)) : "") + "</span></a>"
+            )
+            .join("")
+        : '<p class="empty-news">' + esc(t("empty")) + "</p>";
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("../data/live_updates.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status");
+        const data = await res.json();
+        DATA = data && typeof data === "object" ? data : {};
+        render(DATA);
+      } catch (e) {
+        DATA = null;
+        document.getElementById("news-list").innerHTML = '<p class="empty-news">' + esc(t("empty")) + "</p>";
+        document.getElementById("portal-grid").innerHTML = "";
+      }
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+
+    applyLang();
+    load();
+  </script>
+</body>
+</html>

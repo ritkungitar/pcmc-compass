@@ -562,7 +562,84 @@ function bookmarkBtn(type, id, label = "Save") {
   return `<button class="bookmark-btn ${on ? "active" : ""}" type="button" data-bookmark data-type="${type}" data-id="${esc(id)}" aria-pressed="${on ? "true" : "false"}" aria-label="${on ? "Remove from saved" : "Save to shortlist"}">${on ? ICONS.bookmarkFill : ICONS.bookmark}<span>${on ? "Saved" : label}</span></button>`;
 }
 
+// Upcoming admission timeline built only from official dates already in exams.json.
+function examTimelineEvents(now) {
+  const today = dayOf(now);
+  const events = [];
+  for (const exam of state.exams) {
+    const add = (dateIso, kind, label) => {
+      if (!dateIso) return;
+      const ms = toDay(dateIso);
+      if (!Number.isFinite(ms) || ms < today.ms) return;
+      events.push({ date: dateIso, ms, kind, label, exam, days: diffDays(today, ms) });
+    };
+    add(exam.regStart, "open", "Applications open");
+    add(exam.regEnd, "close", "Last date to apply");
+    add(exam.examStart, "exam", "Exam starts");
+  }
+  events.sort((a, b) => a.ms - b.ms || a.exam.name.localeCompare(b.exam.name));
+  return events;
+}
+
+function renderExamTimeline(now) {
+  const list = $("#timeline-list");
+  const panel = $("#exam-timeline");
+  if (!list || !panel) return;
+  const events = examTimelineEvents(now).slice(0, 10);
+  panel.hidden = !events.length;
+  if (!events.length) {
+    list.innerHTML = "";
+    return;
+  }
+  const kindIcon = { open: "▶", close: "⏳", exam: "📝" };
+  list.innerHTML = events
+    .map((ev) => {
+      const when = ev.days === 0 ? "Today" : ev.days === 1 ? "Tomorrow" : `in ${ev.days} days`;
+      const d = new Date(ev.ms);
+      const dayNum = d.getDate();
+      const mon = d.toLocaleDateString("en-IN", { month: "short" });
+      return `
+        <li class="timeline-item kind-${ev.kind}">
+          <span class="timeline-date" aria-hidden="true"><strong>${dayNum}</strong><span>${esc(mon)}</span></span>
+          <span class="timeline-copy">
+            <span class="timeline-kind">${kindIcon[ev.kind] || "•"} ${esc(ev.label)} · <strong>${esc(when)}</strong></span>
+            <a class="timeline-exam" href="#exam-${esc(ev.exam.id)}" data-exam-jump="${esc(ev.exam.id)}">${esc(ev.exam.name)}</a>
+            <span class="small muted">${esc(ev.kind === "exam" ? ev.exam.examText : ev.exam.regText)}</span>
+          </span>
+          <button class="link-btn timeline-add" type="button" data-ics="${esc(ev.exam.id)}">+ Calendar</button>
+        </li>`;
+    })
+    .join("");
+  list.querySelectorAll("[data-ics]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const exam = state.exams.find((e) => e.id === btn.dataset.ics);
+      if (exam) downloadIcs([exam], `${exam.id}.ics`);
+    });
+  });
+  list.querySelectorAll("[data-exam-jump]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const el = document.getElementById(`exam-${link.dataset.examJump}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 1600);
+      }
+    });
+  });
+}
+
+function setupTimelineCalendar() {
+  $("#timeline-ics")?.addEventListener("click", () => {
+    const events = examTimelineEvents(new Date());
+    const ids = [...new Set(events.map((ev) => ev.exam.id))];
+    const exams = state.exams.filter((e) => ids.includes(e.id));
+    if (exams.length) downloadIcs(exams, "pcmc-compass-upcoming-dates.ics");
+  });
+}
+
 function renderExams(now) {
+  renderExamTimeline(now);
   const listEl = $("#exam-list");
   const sorted = sortExams(state.exams, now);
   const items = sorted.filter(
@@ -2114,6 +2191,42 @@ function setupSearch() {
     current = [];
   };
 
+  let remoteTimer = null;
+  let remoteSeq = 0;
+
+  const remoteCollegeItem = (r) => ({
+    type: "College",
+    title: r.name,
+    sub: [r.city, r.state, r.type].filter(Boolean).join(" · "),
+    go: () => {
+      close();
+      activateTab("colleges");
+      resetCollegeFilters({ render: false });
+      state.collegeQuery = r.name;
+      const cs = $("#college-search");
+      if (cs) cs.value = r.name;
+      refreshColleges();
+    },
+  });
+
+  const fetchRemoteColleges = async (rawQuery) => {
+    const clean = rawQuery.replace(/[(),%*\\]/g, " ").replace(/\s+/g, " ").trim();
+    if (clean.length < 2 || !/^https:\/\//.test(SUPABASE_URL)) return [];
+    const seq = ++remoteSeq;
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/colleges?select=slug,name,city,state,type,is_curated&or=(name.ilike.*${encodeURIComponent(clean)}*,city.ilike.*${encodeURIComponent(clean)}*)&order=is_curated.desc,name.asc&limit=4`,
+        { headers: { apikey: SUPABASE_ANON_KEY } }
+      );
+      if (!res.ok) return [];
+      const rows = await res.json();
+      if (seq !== remoteSeq || !Array.isArray(rows)) return [];
+      return rows.map(remoteCollegeItem);
+    } catch {
+      return [];
+    }
+  };
+
   const render = (q) => {
     const query = q.trim().toLowerCase();
     if (!query) {
@@ -2134,6 +2247,19 @@ function setupSearch() {
     current = scored.slice(0, 8).map((x) => x.item);
     active = current.length ? 0 : -1;
     renderResults(current, q);
+
+    // Also search the full 5,981-college Supabase directory (debounced).
+    clearTimeout(remoteTimer);
+    if (query.length < 2) return;
+    remoteTimer = setTimeout(async () => {
+      const remoteItems = await fetchRemoteColleges(q);
+      if (!remoteItems.length || input.value.trim() !== q.trim() || resultsEl.hidden) return;
+      const seen = new Set(current.map((it) => it.title.toLowerCase()));
+      const merged = current.concat(remoteItems.filter((it) => !seen.has(it.title.toLowerCase()))).slice(0, 9);
+      current = merged;
+      active = current.length ? 0 : -1;
+      renderResults(current, q);
+    }, 280);
   };
 
   const renderResults = (items, q) => {
@@ -2918,6 +3044,7 @@ async function init() {
   renderSaved();
   searchIndex = buildSearchIndex();
   setupNotifyButton();
+  setupTimelineCalendar();
   setupPredictor();
   setupCompare();
   runBrowserAlerts();

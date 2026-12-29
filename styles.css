@@ -3612,3 +3612,132 @@ html[data-theme="dark"] .chip.active {
     padding: 16px;
   }
 }
+
+/* Exam admission timeline (homepage Exams tab) */
+.timeline-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 18px;
+  margin: 0 0 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.timeline-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.timeline-head p {
+  margin: 0;
+  max-width: 620px;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2, var(--bg-soft));
+}
+
+.timeline-date {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  line-height: 1.05;
+}
+
+.timeline-date strong {
+  font-size: 1.05rem;
+}
+
+.timeline-date span {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.timeline-copy {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.timeline-kind {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.timeline-exam {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.timeline-exam:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.timeline-add {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+.timeline-item.kind-close .timeline-date {
+  border-color: #d97706;
+}
+
+.timeline-item.kind-close .timeline-kind strong {
+  color: #b45309;
+}
+
+@media (max-width: 640px) {
+  .timeline-panel {
+    padding: 14px;
+  }
+
+  .timeline-item {
+    flex-wrap: wrap;
+  }
+
+  .timeline-add {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+.circ-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

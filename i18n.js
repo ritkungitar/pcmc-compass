@@ -453,3 +453,15 @@ Object.assign(STRINGS.hi, {
   wizWhyPlacement: "आपके मैचों में सबसे ज़्यादा बताया गया पैकेज",
   wizWhySupport: "TFW या छात्रवृत्ति के लिए अनुकूल",
 });
+
+// Pass 6: guides and exam news links
+Object.assign(STRINGS.en, {
+  footerGuides: "Guides & branch careers",
+  footerNews: "Exam news & circulars",
+  allNews: "All updates →",
+});
+Object.assign(STRINGS.hi, {
+  footerGuides: "गाइड और ब्रांच करियर",
+  footerNews: "परीक्षा समाचार और सर्कुलर",
+  allNews: "सभी अपडेट →",
+});

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="../gate.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guides and branch careers — PCMC Compass</title>
+  <meta name="description" content="Simple step-by-step guides for Class 12 PCM students: JEE Main application, documents, TFW, PM-Vidyalaxmi loan, choice filling, and what each engineering branch gives you." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .util-wrap { width: min(900px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
+    .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
+    .guide-list { display: grid; gap: 10px; }
+    .guide-list details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .guide-list summary { cursor: pointer; padding: 14px 16px; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .guide-list summary::-webkit-details-marker { display: none; }
+    .guide-list summary::after { content: "+"; font-size: 1.2rem; color: var(--brand); flex: 0 0 auto; }
+    .guide-list details[open] summary::after { content: "–"; }
+    .guide-list details[open] summary { border-bottom: 1px solid var(--line); }
+    .guide-body { padding: 14px 16px 16px; display: grid; gap: 8px; }
+    .guide-body ol, .guide-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.55; color: var(--ink-2); font-size: 0.93rem; }
+    .guide-body p { margin: 0; color: var(--ink-2); line-height: 1.55; font-size: 0.93rem; }
+    .guide-body a { color: var(--brand); font-weight: 600; }
+    .guide-tip { background: var(--brand-soft, rgba(16, 122, 87, 0.1)); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; color: var(--ink-2); }
+    .branch-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .branch-card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px; display: grid; gap: 6px; align-content: start; }
+    .branch-card h3 { margin: 0; font-size: 1rem; }
+    .branch-card dl { margin: 0; display: grid; gap: 4px; }
+    .branch-card dt { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .branch-card dd { margin: 0 0 4px; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
+    .note-strip { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 640px) { .util-wrap { width: calc(100% - 24px); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Back to PCMC Compass">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg></span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-t="back">← Back to Compass</a>
+    </div>
+  </header>
+
+  <main class="util-wrap">
+    <section>
+      <p class="eyebrow" data-t="eyebrow">Step-by-step guides</p>
+      <h1 data-t="title">Guides and branch careers</h1>
+      <p class="lead" data-t="lead">Short, simple guides for Class 12 PCM students and parents. No login. Every guide links to the official source where one exists.</p>
+    </section>
+
+    <section aria-labelledby="guides-title">
+      <h2 id="guides-title" data-t="guidesTitle">Admission guides</h2>
+      <div class="guide-list" id="guide-list"></div>
+    </section>
+
+    <section aria-labelledby="branches-title">
+      <h2 id="branches-title" data-t="branchesTitle">Which branch should I pick?</h2>
+      <p class="small muted" data-t="branchesSub">Short, honest notes on what you study and where it leads. Pay ranges are broad guides only; they depend on the college, your skills and the job market.</p>
+      <div class="branch-grid" id="branch-grid"></div>
+    </section>
+
+    <section class="plus-teaser" style="margin:0">
+      <div class="plus-teaser-copy">
+        <h2 data-t="ctaTitle">Ready to see colleges that fit you?</h2>
+        <p data-t="ctaText">Use the free guided shortlist on the home page, or open the full directory with filters.</p>
+      </div>
+      <div class="plus-teaser-actions">
+        <a class="btn btn-primary" href="../#wizard" data-t="ctaBtn">Open the guided shortlist</a>
+        <a class="link-btn" href="../#colleges" data-t="ctaBtn2">Explore all colleges →</a>
+      </div>
+    </section>
+
+    <p class="note-strip" data-t="footerNote">Always verify final dates and fees on official sites. This page gives general guidance, not legal or financial advice.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <div>
+        <p><strong>PCMC Compass</strong> · Guides</p>
+        <p class="small muted"><a href="../" data-t="back">← Back to Compass</a> · <a href="../finance/" data-t="financeLink">Education loans &amp; scholarships</a> · <a href="../news/" data-t="newsLink">Exam news</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Step-by-step guides",
+        title: "Guides and branch careers",
+        lead: "Short, simple guides for Class 12 PCM students and parents. No login. Every guide links to the official source where one exists.",
+        guidesTitle: "Admission guides",
+        branchesTitle: "Which branch should I pick?",
+        branchesSub: "Short, honest notes on what you study and where it leads. Pay ranges are broad guides only; they depend on the college, your skills and the job market.",
+        ctaTitle: "Ready to see colleges that fit you?",
+        ctaText: "Use the free guided shortlist on the home page, or open the full directory with filters.",
+        ctaBtn: "Open the guided shortlist",
+        ctaBtn2: "Explore all colleges →",
+        footerNote: "Always verify final dates and fees on official sites. This page gives general guidance, not legal or financial advice.",
+        financeLink: "Education loans & scholarships",
+        newsLink: "Exam news",
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "स्टेप-बाय-स्टेप गाइड",
+        title: "गाइड और ब्रांच करियर",
+        lead: "कक्षा 12 PCM छात्रों और अभिभावकों के लिए छोटी और आसान गाइड। लॉगिन नहीं चाहिए। हर गाइड में आधिकारिक स्रोत का लिंक है।",
+        guidesTitle: "प्रवेश गाइड",
+        branchesTitle: "कौन सी ब्रांच चुनूँ?",
+        branchesSub: "आप क्या पढ़ेंगे और आगे कहाँ जा सकते हैं — छोटी और साफ़ जानकारी। वेतन की रेंज सिर्फ़ अंदाज़ा है; यह कॉलेज, आपके कौशल और बाज़ार पर निर्भर करती है।",
+        ctaTitle: "अपने लिए सही कॉलेज देखने के लिए तैयार हैं?",
+        ctaText: "होम पेज पर मुफ़्त गाइडेड शॉर्टलिस्ट इस्तेमाल करें, या फ़िल्टर के साथ पूरी डायरेक्टरी खोलें।",
+        ctaBtn: "गाइडेड शॉर्टलिस्ट खोलें",
+        ctaBtn2: "सभी कॉलेज देखें →",
+        footerNote: "तारीखें और फ़ीस हमेशा आधिकारिक साइट पर जाँचें। यह पेज सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं।",
+        financeLink: "शिक्षा लोन और छात्रवृत्ति",
+        newsLink: "परीक्षा समाचार",
+      },
+    };
+
+    const GUIDES = [
+      {
+        en: {
+          title: "How to apply for JEE Main (step by step)",
+          steps: [
+            "Open the official NTA JEE Main site (jeemain.nta.nic.in) and read the current Information Bulletin.",
+            "Register with your name, date of birth, mobile number and email. Keep the application number safe.",
+            "Fill your Class 10 and Class 12 details, exam city choices and paper (Paper 1 for B.E./B.Tech).",
+            "Upload a recent photo and signature in the size and format given in the notice.",
+            "Pay the fee online and download the confirmation page. Check it for mistakes.",
+            "Download the city intimation slip and admit card on the dates given by NTA.",
+          ],
+          tip: "Apply for both Session 1 and Session 2 if you want another try. One application number is used for both. Confirm every date on the official site.",
+          link: { text: "Official JEE Main site ↗", url: "https://jeemain.nta.nic.in/" },
+        },
+        hi: {
+          title: "JEE Main के लिए आवेदन कैसे करें (स्टेप-बाय-स्टेप)",
+          steps: [
+            "आधिकारिक NTA JEE Main साइट (jeemain.nta.nic.in) खोलें और मौजूदा Information Bulletin पढ़ें।",
+            "अपना नाम, जन्म तिथि, मोबाइल नंबर और ईमेल देकर रजिस्टर करें। आवेदन नंबर संभाल कर रखें।",
+            "कक्षा 10 और 12 की जानकारी, परीक्षा शहर और पेपर (B.E./B.Tech के लिए Paper 1) भरें।",
+            "नोटिस में दिए आकार और फ़ॉर्मेट में हाल की फ़ोटो और हस्ताक्षर अपलोड करें।",
+            "ऑनलाइन फ़ीस भरें और कन्फर्मेशन पेज डाउनलोड करें। उसमें गलतियाँ जाँचें।",
+            "NTA की बताई तारीखों पर सिटी इंटिमेशन स्लिप और एडमिट कार्ड डाउनलोड करें।",
+          ],
+          tip: "दूसरा मौका चाहिए तो Session 1 और Session 2 दोनों के लिए आवेदन करें। दोनों में एक ही आवेदन नंबर चलता है। हर तारीख आधिकारिक साइट पर जाँचें।",
+          link: { text: "आधिकारिक JEE Main साइट ↗", url: "https://jeemain.nta.nic.in/" },
+        },
+      },
+      {
+        en: {
+          title: "Documents you need for admission",
+          steps: [
+            "Class 10 and Class 12 marksheets and passing certificates.",
+            "Entrance exam scorecard and rank card (JEE Main, JEE Advanced, state CET, or others).",
+            "Category certificate (SC/ST/OBC-NCL/EWS) if you claim a reserved seat. Check the validity date and format.",
+            "Income certificate for TFW, scholarships and some fee waivers.",
+            "Aadhaar card or another photo ID, plus 6 to 8 passport photos.",
+            "Migration or transfer certificate and character certificate from your school.",
+            "State domicile or eligibility certificate if you apply in a state counselling.",
+            "Bank account details in the student's name for scholarships and loans.",
+          ],
+          tip: "Scan every document as a clear PDF or photo and keep 2 copies of each. Keep originals safe for physical reporting.",
+        },
+        hi: {
+          title: "प्रवेश के लिए ज़रूरी दस्तावेज़",
+          steps: [
+            "कक्षा 10 और कक्षा 12 की मार्कशीट और पासिंग सर्टिफिकेट।",
+            "प्रवेश परीक्षा का स्कोरकार्ड और रैंक कार्ड (JEE Main, JEE Advanced, राज्य CET या अन्य)।",
+            "श्रेणी प्रमाणपत्र (SC/ST/OBC-NCL/EWS) अगर आप आरक्षित सीट ले रहे हैं। वैधता तिथि और फ़ॉर्मेट जाँचें।",
+            "TFW, छात्रवृत्ति और कुछ फ़ीस छूट के लिए आय प्रमाणपत्र।",
+            "आधार कार्ड या अन्य फ़ोटो आईडी, और 6 से 8 पासपोर्ट फ़ोटो।",
+            "स्कूल से माइग्रेशन या ट्रांसफ़र सर्टिफिकेट और कैरेक्टर सर्टिफिकेट।",
+            "राज्य काउंसलिंग में आवेदन कर रहे हैं तो राज्य का डोमिसाइल या पात्रता प्रमाणपत्र।",
+            "छात्रवृत्ति और लोन के लिए छात्र के नाम का बैंक खाता।",
+          ],
+          tip: "हर दस्तावेज़ का साफ़ PDF या फ़ोटो बनाकर 2 कॉपी रखें। शारीरिक रिपोर्टिंग के लिए ओरिजिनल संभाल कर रखें।",
+        },
+      },
+      {
+        en: {
+          title: "TFW (Tuition Fee Waiver) explained",
+          steps: [
+            "TFW gives a full or partial tuition fee waiver in AICTE-approved colleges. It is separate from scholarships.",
+            "Usually offered to students whose family income is below the limit set by AICTE or the state (often around ₹8 lakh a year). Check the current rule for your year.",
+            "The college reserves a small share of seats (up to 5% in each course) under TFW. Admission is through the normal state or national counselling.",
+            "You must tick TFW in the counselling form and show a valid income certificate at verification.",
+            "The waiver usually covers tuition only. Other fees like hostel, mess and exam fees still apply.",
+          ],
+          tip: "Rules change by state and year. Read your state counselling brochure and the AICTE scheme page before you rely on TFW.",
+          link: { text: "AICTE official site ↗", url: "https://www.aicte-india.org/" },
+        },
+        hi: {
+          title: "TFW (ट्यूशन फ़ीस वेवर) क्या है",
+          steps: [
+            "TFW AICTE-मान्य कॉलेजों में ट्यूशन फ़ीस की पूरी या आंशिक छूट देता है। यह छात्रवृत्ति से अलग है।",
+            "यह आम तौर पर उन छात्रों को मिलता है जिनके परिवार की आय AICTE या राज्य की तय सीमा से कम हो (अक्सर साल में लगभग ₹8 लाख)। अपने साल का नियम जाँचें।",
+            "कॉलेज हर कोर्स में कुछ सीटें (5% तक) TFW के लिए रखता है। प्रवेश सामान्य राज्य या राष्ट्रीय काउंसलिंग से होता है।",
+            "काउंसलिंग फ़ॉर्म में TFW टिक करें और वेरिफ़िकेशन में वैध आय प्रमाणपत्र दिखाएँ।",
+            "छूट आम तौर पर सिर्फ़ ट्यूशन पर होती है। हॉस्टल, मेस और परीक्षा फ़ीस अलग से देनी होती है।",
+          ],
+          tip: "नियम राज्य और साल के हिसाब से बदलते हैं। TFW पर भरोसा करने से पहले अपने राज्य की काउंसलिंग किताब और AICTE पेज पढ़ें।",
+          link: { text: "AICTE आधिकारिक साइट ↗", url: "https://www.aicte-india.org/" },
+        },
+      },
+      {
+        en: {
+          title: "PM-Vidyalaxmi education loan in 5 steps",
+          steps: [
+            "Open the official PM-Vidyalaxmi portal (pmvidyalaxmi.co.in) and check which institutions and courses are covered.",
+            "Check the loan terms, interest subsidy and guarantee rules on the portal. They depend on family income and institution.",
+            "Prepare papers: admission offer letter, fee schedule, Class 10/12 marksheets, entrance score, ID proof, income proof and bank details.",
+            "Apply through the portal or directly at a bank branch. Compare interest rate, processing fee and repayment terms.",
+            "After sanction, sign the loan agreement and keep the disbursal receipts. Pay interest during the study period if you can.",
+          ],
+          tip: "Apply early. Loan processing can take days or weeks, and the college fee deadline will not wait. Never pay cash to any agent.",
+          link: { text: "PM-Vidyalaxmi official portal ↗", url: "https://pmvidyalaxmi.co.in/" },
+        },
+        hi: {
+          title: "PM-Vidyalaxmi शिक्षा लोन — 5 स्टेप",
+          steps: [
+            "आधिकारिक PM-Vidyalaxmi पोर्टल (pmvidyalaxmi.co.in) खोलें और देखें कि कौन से संस्थान और कोर्स इसमें आते हैं।",
+            "पोर्टल पर लोन की शर्तें, ब्याज सब्सिडी और गारंटी नियम जाँचें। ये परिवार की आय और संस्थान पर निर्भर करते हैं।",
+            "कागज़ तैयार रखें: प्रवेश ऑफ़र लेटर, फ़ीस शेड्यूल, कक्षा 10/12 मार्कशीट, प्रवेश परीक्षा स्कोर, पहचान पत्र, आय प्रमाण और बैंक विवरण।",
+            "पोर्टल से या सीधे बैंक शाखा में आवेदन करें। ब्याज दर, प्रोसेसिंग फ़ीस और चुकौती की शर्तें तुलना करें।",
+            "मंज़ूरी के बाद लोन समझौते पर हस्ताक्षर करें और भुगतान की रसीदें संभालें। हो सके तो पढ़ाई के दौरान ब्याज भरते रहें।",
+          ],
+          tip: "जल्दी आवेदन करें। लोन में कई दिन या हफ़्ते लग सकते हैं, और कॉलेज की फ़ीस की तारीख इंतज़ार नहीं करेगी। किसी एजेंट को नकद न दें।",
+          link: { text: "PM-Vidyalaxmi आधिकारिक पोर्टल ↗", url: "https://pmvidyalaxmi.co.in/" },
+        },
+      },
+      {
+        en: {
+          title: "Choice filling without mistakes",
+          steps: [
+            "Check your rank, category and eligibility in the counselling rules before you fill choices.",
+            "Make a shortlist: 3 safe colleges, 3 target colleges and 2 to 3 reach colleges. You can use our guided shortlist to start.",
+            "Fill your dream choice first. In most counsellings, the order of choices matters more than the number of choices.",
+            "Fill as many preferred branch and college pairs as you can. Do not stop at 2 or 3.",
+            "Verify every choice, then lock. Check whether locking is needed or auto-locking applies.",
+            "If a seat is allotted, pay the seat acceptance fee before the last date. If you reject a seat, know the rules for the next round first.",
+          ],
+          tip: "Do not let anyone fill choices for you on their phone unless you watch every step. Save a PDF or screenshot of your locked choices.",
+        },
+        hi: {
+          title: "चॉइस फिलिंग बिना गलतियों के",
+          steps: [
+            "चॉइस भरने से पहले रैंक, श्रेणी और पात्रता काउंसलिंग नियमों में जाँचें।",
+            "शॉर्टलिस्ट बनाएँ: 3 सेफ़, 3 टारगेट और 2 से 3 रीच कॉलेज। शुरुआत के लिए हमारी गाइडेड शॉर्टलिस्ट लें।",
+            "अपनी सबसे पसंदीदा चॉइस पहले भरें। ज़्यादातर काउंसलिंग में चॉइस का क्रम, संख्या से ज़्यादा मायने रखता है।",
+            "जितने ज़्यादा पसंदीदा ब्रांच-कॉलेज जोड़े भर सकते हैं, भरें। 2 या 3 पर मत रुकें।",
+            "हर चॉइस जाँचें, फिर लॉक करें। देखें कि लॉक करना ज़रूरी है या अपने आप लॉक होता है।",
+            "सीट मिलने पर आख़िरी तारीख से पहले सीट एक्सेप्टेंस फ़ीस भरें। सीट छोड़नी हो तो अगले राउंड के नियम पहले पढ़ें।",
+          ],
+          tip: "किसी और के फ़ोन पर चॉइस न भरवाएँ, जब तक हर स्टेप आप ख़ुद न देखें। लॉक की गई चॉइस का PDF या स्क्रीनशॉट रखें।",
+        },
+      },
+      {
+        en: {
+          title: "How to read a college fee card",
+          steps: [
+            "Yearly tuition is the main fee. Check if it is for one year or for the full course.",
+            "Hostel and mess cost extra. Our 4-year estimate adds about ₹0.75 lakh per year for hostel and mess, so treat it as a rough guide only.",
+            "4-year total = yearly tuition × 4 + hostel and mess for 4 years.",
+            "ROI = reported package ÷ 4-year cost. A value above 1 means the package is more than the total cost. It is only one way to compare.",
+            "A fee shown with '≈' is an estimate. A college marked 'AICTE listed' has no verified fee yet — check the official site.",
+            "TFW and scholarships can reduce the real fee a lot. Ask the college office in writing.",
+          ],
+          tip: "Fees change every year and can differ by branch. Always open the official fee notification before you pay.",
+        },
+        hi: {
+          title: "कॉलेज का फ़ीस कार्ड कैसे पढ़ें",
+          steps: [
+            "सालाना ट्यूशन मुख्य फ़ीस है। जाँचें कि यह एक साल की है या पूरे कोर्स की।",
+            "हॉस्टल और मेस का ख़र्च अलग है। हमारा 4 साल का अनुमान हर साल लगभग ₹0.75 लाख हॉस्टल-मेस जोड़ता है, इसे सिर्फ़ अंदाज़ा मानें।",
+            "4 साल का कुल ख़र्च = सालाना ट्यूशन × 4 + 4 साल का हॉस्टल और मेस।",
+            "ROI = बताया गया पैकेज ÷ 4 साल का ख़र्च। 1 से ऊपर का मान यानी पैकेज कुल ख़र्च से ज़्यादा है। यह तुलना का एक तरीका भर है।",
+            "'≈' वाली फ़ीस अनुमान है। 'AICTE सूचीबद्ध' कॉलेज की फ़ीस जाँची नहीं गई है — आधिकारिक साइट देखें।",
+            "TFW और छात्रवृत्ति असली फ़ीस को बहुत कम कर सकते हैं। कॉलेज ऑफ़िस से लिखित में पूछें।",
+          ],
+          tip: "फ़ीस हर साल बदलती है और ब्रांच के हिसाब से अलग हो सकती है। पैसे भरने से पहले आधिकारिक फ़ीस नोटिफ़िकेशन ज़रूर खोलें।",
+        },
+      },
+    ];
+
+    const BRANCHES = [
+      {
+        id: "cse",
+        en: {
+          name: "Computer Science & Engineering (CSE)",
+          study: "Programming, data structures, algorithms, databases, operating systems, computer networks and software projects.",
+          jobs: "Software developer, backend or frontend engineer, data engineer, QA engineer, cloud and DevOps roles.",
+          pay: "Wide range. About ₹3–6 LPA at many colleges; much higher at top colleges and with strong skills.",
+          fit: "Good if you enjoy logic, problem solving and building things with code. You must practise coding outside class to get a good job.",
+        },
+        hi: {
+          name: "कंप्यूटर साइंस और इंजीनियरिंग (CSE)",
+          study: "प्रोग्रामिंग, डेटा स्ट्रक्चर, एल्गोरिदम, डेटाबेस, ऑपरेटिंग सिस्टम, कंप्यूटर नेटवर्क और सॉफ़्टवेयर प्रोजेक्ट।",
+          jobs: "सॉफ़्टवेयर डेवलपर, बैकएंड या फ्रंटएंड इंजीनियर, डेटा इंजीनियर, QA इंजीनियर, क्लाउड और DevOps।",
+          pay: "बहुत बड़ी रेंज। कई कॉलेजों में लगभग ₹3–6 LPA; टॉप कॉलेज और अच्छे कौशल के साथ ज़्यादा।",
+          fit: "अगर तर्क, समस्या हल करना और कोड से चीज़ें बनाना पसंद है तो अच्छा है। अच्छी नौकरी के लिए क्लास से बाहर भी कोडिंग का अभ्यास ज़रूरी है।",
+        },
+      },
+      {
+        id: "aiml",
+        en: {
+          name: "AI & Machine Learning / Data Science",
+          study: "Maths, statistics, Python, machine learning models, deep learning, data handling and AI tools.",
+          jobs: "Data analyst, junior ML engineer, data scientist (entry roles), business analyst, AI tool developer.",
+          pay: "About ₹4–8 LPA for entry roles at many companies. Freshers need projects and strong maths to get in.",
+          fit: "Choose if you like maths and data. Many core jobs ask for a Master's or strong project work. The branch name alone does not promise an AI job.",
+        },
+        hi: {
+          name: "AI और मशीन लर्निंग / डेटा साइंस",
+          study: "गणित, सांख्यिकी, Python, मशीन लर्निंग मॉडल, डीप लर्निंग, डेटा और AI टूल।",
+          jobs: "डेटा एनालिस्ट, जूनियर ML इंजीनियर, डेटा साइंटिस्ट (एंट्री), बिज़नेस एनालिस्ट, AI टूल डेवलपर।",
+          pay: "कई कंपनियों में एंट्री रोल के लिए लगभग ₹4–8 LPA। शुरुआत के लिए प्रोजेक्ट और मज़बूत गणित चाहिए।",
+          fit: "गणित और डेटा पसंद हो तो चुनें। कई मुख्य नौकरियों में मास्टर डिग्री या मज़बूत प्रोजेक्ट माँगे जाते हैं। सिर्फ़ ब्रांच के नाम से AI नौकरी नहीं मिलती।",
+        },
+      },
+      {
+        id: "ece",
+        en: {
+          name: "Electronics & Communication (ECE)",
+          study: "Circuits, signals, communication systems, microprocessors, embedded systems, VLSI basics and networks.",
+          jobs: "Embedded systems engineer, VLSI or chip design, telecom, IoT, hardware testing, and software roles too.",
+          pay: "About ₹3–6 LPA at many colleges. Core hardware and VLSI roles pay more with a Master's or special training.",
+          fit: "Good if you like physics, circuits and how devices work. ECE keeps software jobs open too, so it is a flexible choice.",
+        },
+        hi: {
+          name: "इलेक्ट्रॉनिक्स और कम्युनिकेशन (ECE)",
+          study: "सर्किट, सिग्नल, कम्युनिकेशन सिस्टम, माइक्रोप्रोसेसर, एम्बेडेड सिस्टम, VLSI बेसिक्स और नेटवर्क।",
+          jobs: "एम्बेडेड सिस्टम इंजीनियर, VLSI या चिप डिज़ाइन, टेलीकॉम, IoT, हार्डवेयर टेस्टिंग और सॉफ़्टवेयर रोल भी।",
+          pay: "कई कॉलेजों में लगभग ₹3–6 LPA। मास्टर डिग्री या ख़ास ट्रेनिंग के साथ कोर हार्डवेयर और VLSI रोल ज़्यादा देते हैं।",
+          fit: "भौतिक विज्ञान, सर्किट और डिवाइस कैसे काम करते हैं — पसंद हो तो अच्छा। ECE में सॉफ़्टवेयर नौकरियों के रास्ते भी खुले रहते हैं।",
+        },
+      },
+      {
+        id: "eee",
+        en: {
+          name: "Electrical & Electronics (EEE)",
+          study: "Power systems, machines, control systems, power electronics and renewable energy basics.",
+          jobs: "Power sector, PSU and utility jobs (through GATE too), electrical design, automation, solar and EV companies.",
+          pay: "About ₹3–5 LPA in private roles. Government power PSU jobs through GATE often pay better and are stable.",
+          fit: "Good if you like physics and machines. Many students later target GATE and PSU jobs. Core jobs often ask for a Master's degree.",
+        },
+        hi: {
+          name: "इलेक्ट्रिकल और इलेक्ट्रॉनिक्स (EEE)",
+          study: "पावर सिस्टम, मशीन, कंट्रोल सिस्टम, पावर इलेक्ट्रॉनिक्स और नवीकरणीय ऊर्जा की बेसिक्स।",
+          jobs: "पावर सेक्टर, PSU और बिजली कंपनियों की नौकरियाँ (GATE से भी), इलेक्ट्रिकल डिज़ाइन, ऑटोमेशन, सोलर और EV कंपनियाँ।",
+          pay: "प्राइवेट रोल में लगभग ₹3–5 LPA। GATE से सरकारी पावर PSU की नौकरियाँ अक्सर बेहतर और स्थिर होती हैं।",
+          fit: "भौतिक विज्ञान और मशीनें पसंद हों तो अच्छा। कई छात्र बाद में GATE और PSU लक्ष्य रखते हैं। कोर नौकरियों में अक्सर मास्टर डिग्री माँगी जाती है।",
+        },
+      },
+      {
+        id: "mech",
+        en: {
+          name: "Mechanical Engineering",
+          study: "Thermodynamics, mechanics, machine design, manufacturing, materials, CAD and automobiles.",
+          jobs: "Manufacturing, design, automobile, aerospace, HVAC, energy, quality and production roles. PSU jobs through GATE.",
+          pay: "About ₹3–5 LPA in most private roles. Core design and PSU jobs pay more with experience or a Master's.",
+          fit: "Good if you like machines, cars and how things are made. The branch is old and broad, so add a skill like CAD, EV or automation to stand out.",
+        },
+        hi: {
+          name: "मैकेनिकल इंजीनियरिंग",
+          study: "थर्मोडायनामिक्स, मैकेनिक्स, मशीन डिज़ाइन, मैन्युफ़ैक्चरिंग, मटेरियल, CAD और ऑटोमोबाइल।",
+          jobs: "मैन्युफ़ैक्चरिंग, डिज़ाइन, ऑटोमोबाइल, एयरोस्पेस, HVAC, ऊर्जा, क्वालिटी और प्रोडक्शन। GATE से PSU नौकरियाँ।",
+          pay: "ज़्यादातर प्राइवेट रोल में लगभग ₹3–5 LPA। अनुभव या मास्टर डिग्री के साथ कोर डिज़ाइन और PSU नौकरियाँ ज़्यादा देती हैं।",
+          fit: "मशीनें, गाड़ियाँ और चीज़ें कैसे बनती हैं — पसंद हो तो अच्छा। ब्रांच पुरानी और व्यापक है, इसलिए CAD, EV या ऑटोमेशन जैसा कौशल जोड़ें।",
+        },
+      },
+      {
+        id: "civil",
+        en: {
+          name: "Civil Engineering",
+          study: "Structures, concrete, surveying, roads, water supply, construction planning and estimation.",
+          jobs: "Construction, infrastructure, real estate, government PWD and metro projects, quantity surveying, site engineering.",
+          pay: "About ₹2.5–5 LPA at the start. Government jobs through GATE or state exams are a common and stable path.",
+          fit: "Good if you like buildings, infrastructure and field work. Site jobs need travel and outdoor work. A Master's in structures is common.",
+        },
+        hi: {
+          name: "सिविल इंजीनियरिंग",
+          study: "स्ट्रक्चर, कंक्रीट, सर्वे, सड़कें, जल आपूर्ति, निर्माण योजना और अनुमान।",
+          jobs: "निर्माण, इंफ़्रास्ट्रक्चर, रियल एस्टेट, सरकारी PWD और मेट्रो प्रोजेक्ट, क्वांटिटी सर्वेइंग, साइट इंजीनियरिंग।",
+          pay: "शुरुआत में लगभग ₹2.5–5 LPA। GATE या राज्य परीक्षा से सरकारी नौकरी आम और स्थिर रास्ता है।",
+          fit: "इमारतें, इंफ़्रास्ट्रक्चर और फ़ील्ड वर्क पसंद हो तो अच्छा। साइट की नौकरियों में सफ़र और बाहर का काम होता है। स्ट्रक्चर में मास्टर डिग्री आम है।",
+        },
+      },
+      {
+        id: "chem",
+        en: {
+          name: "Chemical Engineering",
+          study: "Process design, heat and mass transfer, reactors, petrochemicals, pharma production and safety.",
+          jobs: "Pharma, petrochemical, paints, food processing, process engineer, quality and plant operations.",
+          pay: "About ₹3–6 LPA at many companies. Pharma and core process roles grow with experience.",
+          fit: "Good if you liked chemistry and maths in Class 12. Many jobs are in plants and industrial areas.",
+        },
+        hi: {
+          name: "केमिकल इंजीनियरिंग",
+          study: "प्रोसेस डिज़ाइन, हीट और मास ट्रांसफ़र, रिएक्टर, पेट्रोकेमिकल, फ़ार्मा उत्पादन और सुरक्षा।",
+          jobs: "फ़ार्मा, पेट्रोकेमिकल, पेंट, फ़ूड प्रोसेसिंग, प्रोसेस इंजीनियर, क्वालिटी और प्लांट ऑपरेशन।",
+          pay: "कई कंपनियों में लगभग ₹3–6 LPA। फ़ार्मा और कोर प्रोसेस रोल अनुभव के साथ बढ़ते हैं।",
+          fit: "कक्षा 12 में केमिस्ट्री और गणित पसंद था तो अच्छा। कई नौकरियाँ प्लांट और औद्योगिक इलाकों में होती हैं।",
+        },
+      },
+    ];
+
+    const t = (key) => (UI[lang] && UI[lang][key]) || UI.en[key] || key;
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        el.textContent = t(el.dataset.t);
+      });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+      renderGuides();
+      renderBranches();
+    }
+
+    function renderGuides() {
+      const el = document.getElementById("guide-list");
+      if (!el) return;
+      el.innerHTML = GUIDES.map((g, idx) => {
+        const d = g[lang] || g.en;
+        const steps = d.steps.map((s) => "<li>" + s.replace(/</g, "&lt;") + "</li>").join("");
+        const link = d.link
+          ? '<p><a href="' + d.link.url + '" target="_blank" rel="noopener">' + d.link.text + "</a></p>"
+          : "";
+        return (
+          "<details" + (idx === 0 ? " open" : "") + "><summary>" + d.title + "</summary>" +
+          '<div class="guide-body"><ol>' + steps + "</ol>" +
+          '<p class="guide-tip">' + d.tip + "</p>" + link + "</div></details>"
+        );
+      }).join("");
+    }
+
+    function renderBranches() {
+      const el = document.getElementById("branch-grid");
+      if (!el) return;
+      const labels = lang === "hi"
+        ? { study: "क्या पढ़ेंगे", jobs: "नौकरियाँ", pay: "शुरुआती वेतन (अंदाज़ा)", fit: "किसके लिए सही" }
+        : { study: "What you study", jobs: "Typical jobs", pay: "Starting pay (rough guide)", fit: "Who should pick it" };
+      el.innerHTML = BRANCHES.map((b) => {
+        const d = b[lang] || b.en;
+        return (
+          '<article class="branch-card"><h3>' + d.name + "</h3><dl>" +
+          "<dt>" + labels.study + "</dt><dd>" + d.study + "</dd>" +
+          "<dt>" + labels.jobs + "</dt><dd>" + d.jobs + "</dd>" +
+          "<dt>" + labels.pay + "</dt><dd>" + d.pay + "</dd>" +
+          "<dt>" + labels.fit + "</dt><dd>" + d.fit + "</dd>" +
+          "</dl></article>"
+        );
+      }).join("");
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>

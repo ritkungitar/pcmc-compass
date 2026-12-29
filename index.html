@@ -236,7 +236,10 @@
           <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Live from official portals</p>
           <h3>Latest Official Circulars</h3>
         </div>
-        <span class="small muted" id="circulars-updated">Loading…</span>
+        <span class="circ-head-right">
+          <span class="small muted" id="circulars-updated">Loading…</span>
+          <a class="link-btn" href="news/" data-i18n="allNews">All updates →</a>
+        </span>
       </div>
       <div class="circulars-track" id="circulars-list" aria-live="polite"></div>
     </section>
@@ -278,6 +281,17 @@
             </select>
           </label>
         </div>
+
+        <section class="timeline-panel reveal" id="exam-timeline" aria-labelledby="timeline-title">
+          <div class="timeline-head">
+            <div>
+              <h3 id="timeline-title">Admission timeline — next key dates</h3>
+              <p class="small muted">Registration windows and exam dates for the coming months, from official exam notifications. Always confirm on the official site.</p>
+            </div>
+            <button class="link-btn" id="timeline-ics" type="button">Add all upcoming dates to calendar</button>
+          </div>
+          <ol class="timeline-list" id="timeline-list"></ol>
+        </section>
 
         <div class="exam-grid" id="exam-list"></div>
 
@@ -593,6 +607,8 @@
           <a href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener" data-i18n="footerPmvy">PM-Vidyalaxmi (official) ↗</a>
           <a href="pro/" data-i18n="plusLink">PCMC Compass Plus ↗</a>
           <a href="methodology/" data-i18n="footerMethodology">How we get our data</a>
+          <a href="guides/" data-i18n="footerGuides">Guides &amp; branch careers</a>
+          <a href="news/" data-i18n="footerNews">Exam news &amp; circulars</a>
         </div>
         <p class="small muted" data-i18n="footerDisclaimer">Always verify final dates and fees on official sites.</p>
         <p class="small muted" data-i18n="footerLangNote">Available in English and हिन्दी.</p>
