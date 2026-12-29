@@ -5,16 +5,17 @@
 export const MONETIZATION = {
   productName: "PCMC Compass Plus",
   priceInr: 149,
-  priceLabel: "₹149 one-time (placeholder)",
+  priceLabel: "₹99 / ₹149 one-time (placeholder)",
   upiId: "YOUR_UPI_ID_HERE",
   whatsappNumber: "YOUR_WHATSAPP_NUMBER_HERE",
   checkoutEnabled: false,
   freeForever: [
-    "All exam dates and status",
-    "All college data and filters",
-    "Compare up to 3 colleges",
-    "Save and sync your shortlist",
-    "Official PM-Vidyalaxmi finance hub",
+    "All-India college directory",
+    "Budget, category and TFW filters",
+    "Side-by-side compare (up to 3 colleges)",
+    "Hindi UI",
+    "Exam dates and status",
+    "PM-Vidyalaxmi and scholarship links",
   ],
   features: [
     {
@@ -26,6 +27,11 @@ export const MONETIZATION = {
       id: "pdf-roadmap",
       title: "Personalized PDF Admission Roadmap",
       text: "A PDF with your shortlist, exam calendar and a step-by-step Choice-Filling Checklist.",
+    },
+    {
+      id: "priority-updates",
+      title: "Priority Exam-Date Update Notifications",
+      text: "Be first to know when an official exam date or last date changes.",
     },
   ],
 };

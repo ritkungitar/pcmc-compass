@@ -16,14 +16,45 @@
   </script>
   <link rel="stylesheet" href="../styles.css" />
   <style>
-    .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 22px; }
-    .util-wrap h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 4px 0 6px; }
+    .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 24px; }
+    .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.6rem); margin: 4px 0 6px; line-height: 1.1; }
     .util-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); display: grid; gap: 8px; }
     .util-card.plus { border-color: var(--brand); box-shadow: var(--shadow-sm, 0 6px 20px rgba(0,0,0,0.06)); }
     .util-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
     .util-wrap .badge { width: fit-content; }
-    .price-line { font-size: 1.5rem; font-weight: 800; }
+    .price-line { font-size: 1.35rem; font-weight: 800; margin: 2px 0; }
     .util-topbar { flex-wrap: wrap; gap: 10px; }
+    .pro-hero { display: grid; gap: 8px; }
+    .pro-status { margin: 0; font-weight: 600; }
+    .pro-status.active { color: var(--brand); }
+    .compare-grid { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .compare-grid th, .compare-grid td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 0.92rem; vertical-align: top; }
+    .compare-grid thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .compare-grid th[scope="row"] { font-weight: 600; color: var(--ink); }
+    .compare-grid .yes { color: var(--brand); font-weight: 800; }
+    .compare-grid .no { color: var(--muted); }
+    .compare-scroll { overflow-x: auto; }
+    .mock-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .mock-card { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--surface-2, var(--surface)); display: grid; gap: 10px; }
+    .mock-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .wa-bubble { background: #dcf8c6; color: #10240c; border-radius: 12px 12px 12px 4px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.45; }
+    html[data-theme="dark"] .wa-bubble { background: #1f3d2b; color: #e6f5e9; }
+    .wa-head { font-weight: 800; font-size: 0.8rem; margin-bottom: 2px; }
+    .pdf-mock { background: #fff; color: #1a1a1a; border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 0.85rem; line-height: 1.5; }
+    html[data-theme="dark"] .pdf-mock { background: #f7f7f5; color: #1a1a1a; }
+    .pdf-mock h4 { margin: 0 0 6px; font-size: 0.95rem; }
+    .pdf-mock ol { margin: 0; padding-left: 18px; }
+    .faq { display: grid; gap: 10px; }
+    .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0; }
+    .faq summary { cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 0.95rem; }
+    .faq details[open] summary { border-bottom: 1px solid var(--line); }
+    .faq p { margin: 0; padding: 12px 16px 14px; color: var(--ink-2); line-height: 1.55; font-size: 0.9rem; }
+    .check-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.5; }
+    .small-print { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 640px) {
+      .util-wrap { width: calc(100% - 24px); }
+      .price-line { font-size: 1.2rem; }
+    }
   </style>
 </head>
 <body>
@@ -35,52 +66,116 @@
       <span class="brand-text">PCMC <em>Compass</em></span>
     </a>
     <div class="topbar-actions">
-      <a class="btn btn-ghost btn-sm" href="../">← Back to Compass</a>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-i18n="back">← Back to Compass</a>
     </div>
   </header>
 
   <main class="util-wrap">
-    <div>
-      <p class="eyebrow">Optional add-on</p>
-      <h1>PCMC Compass Plus</h1>
-      <p class="lead">
+    <section class="pro-hero">
+      <p class="eyebrow" data-i18n="eyebrow">Optional add-on</p>
+      <h1 data-i18n="title">PCMC Compass Plus</h1>
+      <p class="lead" data-i18n="lead">
         Core college data, exam dates, filters and comparisons stay <strong>free forever</strong>.
-        Plus is a small one-time add-on for students who want deadline reminders and a personal plan.
+        Plus is a small one-time pass for students who want deadline reminders and a personal plan.
+        Clear price, no subscription.
       </p>
-      <p class="small muted" id="plus-status">Checking your Plus status…</p>
-    </div>
-
-    <section class="util-card" aria-labelledby="free-title">
-      <span class="badge open">Free forever</span>
-      <h2 id="free-title">What stays free</h2>
-      <ul class="tick-list" id="free-list"></ul>
+      <p class="pro-status" id="plus-status">Checking your Plus status…</p>
     </section>
 
-    <section class="util-card plus" aria-labelledby="plus-title">
-      <span class="badge open">One-time add-on</span>
-      <h2 id="plus-title">What Plus adds</h2>
+    <section class="util-card" aria-labelledby="compare-title">
+      <h2 id="compare-title" data-i18n="compareTitle">Free vs Compass Plus</h2>
+      <div class="compare-scroll">
+        <table class="compare-grid">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colFeature">Feature</th>
+              <th scope="col" data-i18n="colFree">Free Forever (₹0)</th>
+              <th scope="col" data-i18n="colPlus">Compass Plus (one-time)</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <p class="small-print" data-i18n="priceNote">Compass Plus price is a placeholder (₹99 / ₹149 one-time) until payment gateway keys are connected.</p>
+    </section>
+
+    <section aria-labelledby="preview-title">
+      <h2 id="preview-title" data-i18n="previewTitle">What Compass Plus looks like</h2>
+      <p class="small muted" data-i18n="previewSub">Sample previews only. Real alerts and PDFs are generated after purchase.</p>
+      <div class="mock-grid">
+        <article class="mock-card">
+          <span class="mock-label" data-i18n="mockWaLabel">Preview · WhatsApp alert</span>
+          <div class="wa-bubble">
+            <div class="wa-head">PCMC Compass Plus</div>
+            <div data-i18n="mockWaText">⏰ JEE Main 2027 Session 2 closes in 2 days (3 Feb 2027). Apply on the official NTA site today. Reply STOP to opt out.</div>
+          </div>
+          <p class="small muted" data-i18n="mockWaNote">Sent 7 days and 2 days before the last date of exams you saved.</p>
+        </article>
+        <article class="mock-card">
+          <span class="mock-label" data-i18n="mockPdfLabel">Preview · PDF Choice-Filling Checklist</span>
+          <div class="pdf-mock">
+            <h4 data-i18n="mockPdfTitle">Your Admission Roadmap (sample)</h4>
+            <ol>
+              <li data-i18n="mockPdf1">Apply: JEE Main Session 2 by 3 Feb 2027</li>
+              <li data-i18n="mockPdf2">Shortlist: 3 Safe, 3 Target, 2 Reach colleges from your bookmarks</li>
+              <li data-i18n="mockPdf3">Documents: Class 10/12 marksheets, category certificate, income certificate, ID proof</li>
+              <li data-i18n="mockPdf4">Choice filling: lock preferred branch + college order, verify seat, pay fee on time</li>
+            </ol>
+          </div>
+          <p class="small muted" data-i18n="mockPdfNote">Built from your saved colleges and exam dates.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="util-card plus" aria-labelledby="get-title">
+      <span class="badge open" id="plus-badge" hidden data-i18n="activeBadge">You have Compass Plus</span>
+      <h2 id="get-title" data-i18n="getTitle">Get Compass Plus</h2>
       <div class="util-grid" id="feature-list"></div>
       <p class="price-line" id="price-line"></p>
+      <ul class="check-list" id="free-list"></ul>
       <div class="hero-actions">
-        <button class="btn btn-primary" id="buy-btn" type="button">Get Plus</button>
-        <a class="btn btn-ghost" href="../">Keep using the free site</a>
+        <button class="btn btn-primary" id="buy-btn" type="button" data-i18n="buyBtn">Get Compass Plus</button>
+        <a class="btn btn-ghost" href="../" data-i18n="freeCta">Keep using the free site</a>
       </div>
       <p class="small muted" id="checkout-note"></p>
     </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">Questions students ask</h2>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq1q">Is core data really free?</summary>
+          <p data-i18n="faq1a">Yes. The all-India college directory, budget/category/TFW filters, side-by-side compare, Hindi UI, exam dates and government scholarship links stay free. No login needed to explore.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2q">Is Compass Plus a subscription?</summary>
+          <p data-i18n="faq2a">No. It is a one-time payment for your admission season. There is no auto-renew and no hidden charge.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3q">How do WhatsApp alerts work?</summary>
+          <p data-i18n="faq3a">After you get Plus, you add the WhatsApp number you want alerts on. We message you 7 days and 2 days before the last date of each exam you saved. No spam, and you can opt out any time. This feature is a preview and is not live yet.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4q">Refunds and verification</summary>
+          <p data-i18n="faq4a">Payments are not live yet. Nothing is charged now. Once payments open, your account shows Plus based on the profiles.is_pro flag. For any payment problem, contact the founder through the feedback box on the main site and we will fix it.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <!-- Placeholder checkout modal -->
+  <!-- Placeholder checkout modal (preview/demo until payment keys are connected) -->
   <div class="overlay" id="checkout-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
       <button class="modal-close" id="checkout-close" type="button" aria-label="Close">×</button>
-      <p class="eyebrow">Checkout (placeholder)</p>
+      <p class="eyebrow" data-i18n="checkoutEyebrow">Preview checkout</p>
       <h2 id="checkout-title">PCMC Compass Plus</h2>
       <p class="small muted" id="checkout-body"></p>
       <div class="field">
-        <label for="upi-value">UPI ID</label>
+        <label for="upi-value" data-i18n="upiLabel">UPI ID</label>
         <input id="upi-value" type="text" readonly />
       </div>
-      <button class="btn btn-primary btn-block" id="copy-upi" type="button">Copy UPI ID</button>
+      <button class="btn btn-primary btn-block" id="copy-upi" type="button" data-i18n="copyUpi">Copy UPI ID</button>
       <p class="small muted" id="copy-note"></p>
     </div>
   </div>
@@ -89,16 +184,17 @@
     <div class="footer-brand">
       <div>
         <p><strong>PCMC Compass</strong> · Plus</p>
-        <p class="small muted"><a href="../">Back to the main site</a></p>
+        <p class="small muted"><a href="../" data-i18n="back">← Back to Compass</a></p>
       </div>
     </div>
-    <p class="small muted footer-sources">
-      Payments are not live yet. The checkout here is a placeholder. Plus features are marked active by the profiles.is_pro flag.
+    <p class="small muted footer-sources" data-i18n="footerNote">
+      Payments are not live yet. The checkout here is a preview. Plus status is stored in the profiles.is_pro flag. Always verify final dates and fees on official sites.
     </p>
   </footer>
 
   <script type="module">
     import { MONETIZATION } from "../config/monetization.js";
+
     const $ = (s) => document.querySelector(s);
     const esc = (s) =>
       String(s ?? "")
@@ -107,16 +203,169 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 
+    /* ---------- language ---------- */
+    const DICT = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Optional add-on",
+        title: "PCMC Compass Plus",
+        lead: "Core college data, exam dates, filters and comparisons stay free forever. Plus is a small one-time pass for students who want deadline reminders and a personal plan. Clear price, no subscription.",
+        compareTitle: "Free vs Compass Plus",
+        colFeature: "Feature",
+        colFree: "Free Forever (₹0)",
+        colPlus: "Compass Plus (one-time)",
+        priceNote: "Compass Plus price is a placeholder (₹99 / ₹149 one-time) until payment gateway keys are connected.",
+        previewTitle: "What Compass Plus looks like",
+        previewSub: "Sample previews only. Real alerts and PDFs are generated after purchase.",
+        mockWaLabel: "Preview · WhatsApp alert",
+        mockWaText: "⏰ JEE Main 2027 Session 2 closes in 2 days (3 Feb 2027). Apply on the official NTA site today. Reply STOP to opt out.",
+        mockWaNote: "Sent 7 days and 2 days before the last date of exams you saved.",
+        mockPdfLabel: "Preview · PDF Choice-Filling Checklist",
+        mockPdfTitle: "Your Admission Roadmap (sample)",
+        mockPdf1: "Apply: JEE Main Session 2 by 3 Feb 2027",
+        mockPdf2: "Shortlist: 3 Safe, 3 Target, 2 Reach colleges from your bookmarks",
+        mockPdf3: "Documents: Class 10/12 marksheets, category certificate, income certificate, ID proof",
+        mockPdf4: "Choice filling: lock preferred branch + college order, verify seat, pay fee on time",
+        mockPdfNote: "Built from your saved colleges and exam dates.",
+        getTitle: "Get Compass Plus",
+        activeBadge: "You have Compass Plus",
+        buyBtn: "Get Compass Plus",
+        freeCta: "Keep using the free site",
+        faqTitle: "Questions students ask",
+        faq1q: "Is core data really free?",
+        faq1a: "Yes. The all-India college directory, budget/category/TFW filters, side-by-side compare, Hindi UI, exam dates and government scholarship links stay free. No login needed to explore.",
+        faq2q: "Is Compass Plus a subscription?",
+        faq2a: "No. It is a one-time payment for your admission season. There is no auto-renew and no hidden charge.",
+        faq3q: "How do WhatsApp alerts work?",
+        faq3a: "After you get Plus, you add the WhatsApp number you want alerts on. We message you 7 days and 2 days before the last date of each exam you saved. No spam, and you can opt out any time. This feature is a preview and is not live yet.",
+        faq4q: "Refunds and verification",
+        faq4a: "Payments are not live yet. Nothing is charged now. Once payments open, your account shows Plus based on the profiles.is_pro flag. For any payment problem, contact the founder through the feedback box on the main site and we will fix it.",
+        checkoutEyebrow: "Preview checkout",
+        upiLabel: "UPI ID",
+        copyUpi: "Copy UPI ID",
+        footerNote: "Payments are not live yet. The checkout here is a preview. Plus status is stored in the profiles.is_pro flag. Always verify final dates and fees on official sites.",
+        rowDirectory: "All-India college directory",
+        rowFilters: "Budget, category and TFW filters",
+        rowCompare: "Side-by-side compare (up to 3 colleges)",
+        rowHindi: "Hindi UI",
+        rowDates: "Exam dates and status",
+        rowFinance: "PM-Vidyalaxmi and scholarship links",
+        rowWa: "WhatsApp deadline alerts (7 days & 2 days before close)",
+        rowPdf: "Personalized PDF Admission Roadmap & Choice-Filling Checklist",
+        rowPriority: "Priority exam-date update notifications",
+        yes: "Yes",
+        no: "—",
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "वैकल्पिक ऐड-ऑन",
+        title: "PCMC Compass Plus",
+        lead: "कॉलेज डेटा, परीक्षा तिथियाँ, फ़िल्टर और तुलना हमेशा मुफ़्त रहेंगी। Plus एक छोटा वन-टाइम पास है उन छात्रों के लिए जिन्हें डेडलाइन रिमाइंडर और निजी प्लान चाहिए। साफ़ कीमत, कोई सब्सक्रिप्शन नहीं।",
+        compareTitle: "मुफ़्त बनाम कम्पास प्लस",
+        colFeature: "सुविधा",
+        colFree: "हमेशा मुफ़्त (₹0)",
+        colPlus: "कम्पास प्लस (एक बार)",
+        priceNote: "कम्पास प्लस की कीमत अभी प्लेसहोल्डर है (₹99 / ₹149 एक बार) जब तक पेमेंट गेटवे की चाबियाँ नहीं जुड़तीं।",
+        previewTitle: "कम्पास प्लस कैसा दिखता है",
+        previewSub: "सिर्फ़ नमूना। असली अलर्ट और PDF खरीदने के बाद बनते हैं।",
+        mockWaLabel: "नमूना · WhatsApp अलर्ट",
+        mockWaText: "⏰ JEE Main 2027 Session 2 की आख़िरी तारीख 2 दिन में (3 फ़र 2027)। आज ही आधिकारिक NTA साइट पर आवेदन करें। रुकने के लिए STOP लिखें।",
+        mockWaNote: "आपकी सेव परीक्षाओं की आख़िरी तारीख से 7 दिन और 2 दिन पहले भेजा जाता है।",
+        mockPdfLabel: "नमूना · PDF चॉइस-फिलिंग चेकलिस्ट",
+        mockPdfTitle: "आपका प्रवेश रोडमैप (नमूना)",
+        mockPdf1: "आवेदन: JEE Main Session 2, 3 फ़र 2027 तक",
+        mockPdf2: "शॉर्टलिस्ट: अपने बुकमार्क से 3 Safe, 3 Target, 2 Reach कॉलेज",
+        mockPdf3: "दस्तावेज़: कक्षा 10/12 अंकपत्र, श्रेणी प्रमाणपत्र, आय प्रमाणपत्र, पहचान पत्र",
+        mockPdf4: "चॉइस फिलिंग: पसंदीदा ब्रांच + कॉलेज क्रम लॉक करें, सीट जाँचें, समय पर फ़ीस भरें",
+        mockPdfNote: "आपके सेव कॉलेजों और परीक्षा तिथियों से बनता है।",
+        getTitle: "कम्पास प्लस लें",
+        activeBadge: "आपके पास कम्पास प्लस है",
+        buyBtn: "कम्पास प्लस लें",
+        freeCta: "मुफ़्त साइट इस्तेमाल करते रहें",
+        faqTitle: "छात्रों के आम सवाल",
+        faq1q: "क्या मुख्य डेटा सच में मुफ़्त है?",
+        faq1a: "हाँ। पूरे भारत की कॉलेज डायरेक्टरी, बजट/श्रेणी/TFW फ़िल्टर, तुलना, हिन्दी UI, परीक्षा तिथियाँ और सरकारी छात्रवृत्ति लिंक मुफ़्त रहते हैं। देखने के लिए लॉगिन ज़रूरी नहीं।",
+        faq2q: "क्या कम्पास प्लस सब्सक्रिप्शन है?",
+        faq2a: "नहीं। यह आपके प्रवेश सीज़न के लिए एक बार का भुगतान है। कोई ऑटो-रिन्यू नहीं, कोई छिपा शुल्क नहीं।",
+        faq3q: "WhatsApp अलर्ट कैसे काम करते हैं?",
+        faq3a: "Plus लेने के बाद आप अपना WhatsApp नंबर जोड़ते हैं। सेव की हर परीक्षा की आख़िरी तारीख से 7 दिन और 2 दिन पहले संदेश मिलता है। कोई स्पैम नहीं, कभी भी बंद कर सकते हैं। यह सुविधा अभी नमूना है और चालू नहीं है।",
+        faq4q: "रिफ़ंड और जाँच",
+        faq4a: "पेमेंट अभी चालू नहीं हैं, अभी कोई पैसा नहीं लिया जाता। चालू होने पर profiles.is_pro से Plus दिखता है। किसी भी परेशानी पर मुख्य साइट के फ़ीडबैक बॉक्स से संपर्क करें।",
+        checkoutEyebrow: "नमूना चेकआउट",
+        upiLabel: "UPI आईडी",
+        copyUpi: "UPI आईडी कॉपी करें",
+        footerNote: "पेमेंट अभी चालू नहीं हैं। चेकआउट नमूना है। Plus की स्थिति profiles.is_pro में रहती है। तारीखें और फ़ीस हमेशा आधिकारिक साइट पर जाँचें।",
+        rowDirectory: "पूरे भारत की कॉलेज डायरेक्टरी",
+        rowFilters: "बजट, श्रेणी और TFW फ़िल्टर",
+        rowCompare: "साथ-साथ तुलना (3 कॉलेज तक)",
+        rowHindi: "हिन्दी UI",
+        rowDates: "परीक्षा तिथियाँ और स्थिति",
+        rowFinance: "PM-Vidyalaxmi और छात्रवृत्ति लिंक",
+        rowWa: "WhatsApp डेडलाइन अलर्ट (बंद होने से 7 और 2 दिन पहले)",
+        rowPdf: "निजी PDF प्रवेश रोडमैप और चॉइस-फिलिंग चेकलिस्ट",
+        rowPriority: "परीक्षा तिथि बदलने पर पहले सूचना",
+        yes: "हाँ",
+        no: "—",
+      },
+    };
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try {
+      if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi";
+    } catch {}
+    const t = (k) => DICT[lang][k] ?? DICT.en[k] ?? k;
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      const btn = $("#lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          `<span class="lang-opt ${lang === "en" ? "on" : ""}">English</span>` +
+          `<span class="lang-sep" aria-hidden="true">|</span>` +
+          `<span class="lang-opt ${lang === "hi" ? "on" : ""}">हिन्दी</span>`;
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+      renderCompare();
+      renderFeatureTexts();
+    }
+
+    /* ---------- comparison table ---------- */
+    function renderCompare() {
+      const rows = [
+        ["rowDirectory", true],
+        ["rowFilters", true],
+        ["rowCompare", true],
+        ["rowHindi", true],
+        ["rowDates", true],
+        ["rowFinance", true],
+        ["rowWa", false],
+        ["rowPdf", false],
+        ["rowPriority", false],
+      ];
+      $("#compare-body").innerHTML = rows
+        .map(
+          ([key, free]) =>
+            `<tr><th scope="row">${esc(t(key))}</th>` +
+            `<td class="${free ? "yes" : "no"}">${free ? esc(t("yes")) : esc(t("no"))}</td>` +
+            `<td class="yes">${esc(t("yes"))}</td></tr>`
+        )
+        .join("");
+    }
+
+    /* ---------- static content from config ---------- */
     $("#free-list").innerHTML = MONETIZATION.freeForever.map((x) => `<li>${esc(x)}</li>`).join("");
     $("#feature-list").innerHTML = MONETIZATION.features
-      .map(
-        (f) => `<article class="util-card"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`
-      )
+      .map((f) => `<article class="util-card"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`)
       .join("");
-    $("#price-line").textContent = `${MONETIZATION.productName} · ${MONETIZATION.priceLabel}`;
-    $("#checkout-note").textContent = MONETIZATION.checkoutEnabled
-      ? "You can pay by UPI. Access starts once profiles.is_pro is true."
-      : "Checkout is not live yet. This modal is a placeholder for the UPI flow.";
+    function renderFeatureTexts() {
+      $("#price-line").textContent = `${MONETIZATION.productName} · ${MONETIZATION.priceLabel}`;
+      $("#checkout-note").textContent = MONETIZATION.checkoutEnabled
+        ? "You can pay by UPI. Access starts once profiles.is_pro is true."
+        : "Checkout is a preview. Payments are not live yet, so nothing is charged.";
+    }
 
     const modal = $("#checkout-modal");
     const openModal = () => {
@@ -152,7 +401,16 @@
       }
     });
 
-    // Show Plus status for a signed-in user (profiles.is_pro), read-only and safe.
+    $("#lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try {
+        localStorage.setItem(LANG_KEY, lang);
+      } catch {}
+      applyLang();
+    });
+    applyLang();
+
+    /* ---------- Plus status (profiles.is_pro) ---------- */
     const SUPABASE_URL = "https://dwpafsdjzfbereljsgon.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_Rbfr0nBG3M7UgIs5WjyhDw_U3TZq86u";
     (async () => {
@@ -163,7 +421,10 @@
         const { data } = await client.auth.getSession();
         const user = data?.session?.user;
         if (!user) {
-          status.textContent = "Log in on the main site to check your Plus status.";
+          status.textContent =
+            lang === "hi"
+              ? "Plus की स्थिति देखने के लिए मुख्य साइट पर लॉगिन करें।"
+              : "Log in on the main site to check your Plus status.";
           return;
         }
         const { data: row, error } = await client
@@ -171,15 +432,22 @@
           .select("is_pro")
           .eq("id", user.id)
           .maybeSingle();
-        if (error) {
-          status.textContent = "Free account. Plus is not active on this account.";
-          return;
+        const isPro = !error && row?.is_pro === true;
+        if (isPro) {
+          status.textContent = lang === "hi" ? "आपके पास कम्पास प्लस है। धन्यवाद!" : "You have Compass Plus. Thank you!";
+          status.classList.add("active");
+          const badge = $("#plus-badge");
+          if (badge) badge.hidden = false;
+          const buy = $("#buy-btn");
+          if (buy) buy.hidden = true;
+        } else {
+          status.textContent = lang === "hi" ? "मुफ़्त खाता। इस खाते पर Plus चालू नहीं है।" : "Free account. Plus is not active on this account.";
         }
-        status.textContent = row?.is_pro
-          ? "Plus is active on your account. Thank you!"
-          : "Free account. Plus is not active on this account.";
       } catch {
-        status.textContent = "Free account. Sign in on the main site to check your Plus status.";
+        status.textContent =
+          lang === "hi"
+            ? "मुफ़्त खाता। स्थिति देखने के लिए मुख्य साइट पर लॉगिन करें।"
+            : "Free account. Log in on the main site to check your Plus status.";
       }
     })();
   </script>

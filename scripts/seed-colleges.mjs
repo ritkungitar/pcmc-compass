@@ -172,8 +172,10 @@ function curatedRows() {
       annual_fee_max: feeRupees,
       hostel_fee_est: null,
       category_support: [],
-      tfw_available: false,
-      scholarship_friendly: false,
+      // Heuristic: government colleges are assumed TFW/scholarship friendly.
+      // The UI tells students to verify on the official site.
+      tfw_available: c.type === "Government",
+      scholarship_friendly: c.type === "Government",
       official_url: c.link || null,
       is_curated: true,
       meta: c,
@@ -402,21 +404,24 @@ function recordToRow(rec, stateNameFromPayload) {
     programmes: programmeNames,
   };
 
+  const collegeType = guessType(rec, String(name));
+  const isGovt = collegeType === "Government";
   return {
     slug,
     name: cleanName,
     city: cleanCity,
     district: cleanDistrict,
     state: cleanState,
-    type: guessType(rec, String(name)),
+    type: collegeType,
     exam_accepted: splitList(first(rec, ["exam_accepted", "exams", "entrance_exam", "entrance_exams"])),
     status: "check_official",
     annual_fee_min: fee,
     annual_fee_max: feeMax,
     hostel_fee_est: parseFee(first(rec, ["hostel_fee", "hostel_fee_est", "hostel"])),
     category_support: [],
-    tfw_available: false,
-    scholarship_friendly: false,
+    // Heuristic: government colleges are assumed TFW/scholarship friendly.
+    tfw_available: isGovt,
+    scholarship_friendly: isGovt,
     official_url: first(rec, ["official_url", "website", "url", "link"]),
     is_curated: false,
     meta,

@@ -46,6 +46,7 @@ const state = {
   collegeQuery: "",
   collegeSort: "default",
   collegePage: 1,
+  quickEntry: null,
   includeUnverified: true, // ON by default so imported colleges with null fees are never hidden
   showHostel: false,
   tfwOnly: false,
@@ -134,6 +135,10 @@ function applyLanguage() {
   if (langBtn) {
     langBtn.setAttribute("aria-label", t("langSwitchAria"));
     langBtn.setAttribute("aria-pressed", state.lang === "hi" ? "true" : "false");
+    langBtn.innerHTML =
+      `<span class="lang-opt ${state.lang === "en" ? "on" : ""}">English</span>` +
+      `<span class="lang-sep" aria-hidden="true">|</span>` +
+      `<span class="lang-opt ${state.lang === "hi" ? "on" : ""}">हिन्दी</span>`;
   }
   const authLabel = $("#auth-btn-label");
   if (authLabel && !state.user) authLabel.textContent = t("studentLogin");
@@ -394,10 +399,14 @@ function renderSummary(now) {
     return end != null && diffDays(dayOf(now), end) <= 7;
   });
   const checkNow = statuses.filter((x) => x.st.state === "check_now");
-  $("#stat-open").textContent = open.length;
-  $("#stat-soon").textContent = closingSoon.length;
-  $("#stat-check").textContent = checkNow.length;
-  $("#stat-total").textContent = state.exams.length;
+  const setStat = (sel, value) => {
+    const el = $(sel);
+    if (el) el.textContent = value;
+  };
+  setStat("#stat-open", open.length);
+  setStat("#stat-soon", closingSoon.length);
+  setStat("#stat-check", checkNow.length);
+  setStat("#stat-total", state.exams.length);
   const todayEl = $("#panel-today");
   if (todayEl) {
     todayEl.textContent = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -405,6 +414,7 @@ function renderSummary(now) {
 
   const next = nextActionable(state.exams, now);
   const nextEl = $("#next-action");
+  if (!nextEl) return;
   if (next) {
     const d = diffDays(dayOf(now), next.ms);
     const when = d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`;
@@ -803,8 +813,25 @@ const normText = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function examMatches(exams, chip) {
   if (chip === "all") return true;
-  const want = normText(chip);
-  return (exams || []).some((e) => normText(e).includes(want));
+  // A "|" value matches any of the listed exams (used by homepage quick-entry cards).
+  const wants = String(chip).split("|").map(normText).filter(Boolean);
+  if (!wants.length) return true;
+  return (exams || []).some((e) => {
+    const n = normText(e);
+    return wants.some((w) => n.includes(w));
+  });
+}
+
+// Scholarship / TFW flags. Government colleges are assumed scholarship/TFW friendly
+// (AICTE TFW scheme and NSP/state scholarships). Always check the official site.
+function hasTfw(c) {
+  if (typeof c.tfw === "boolean" && c.tfw) return true;
+  return c.tfw == null && c.type === "Government";
+}
+
+function hasScholarship(c) {
+  if (typeof c.scholarshipFriendly === "boolean" && c.scholarshipFriendly) return true;
+  return c.scholarshipFriendly == null && c.type === "Government";
 }
 
 function matchesType(c, typeChip) {
@@ -834,8 +861,8 @@ function matchesCommonFilters(c) {
   if (!matchesBudget(c, state.collegeBudget, state.includeUnverified)) return false;
   if (!matchesCategory(c, state.collegeCategory)) return false;
   if (!examMatches(c.exams, state.collegeExam)) return false;
-  if (state.tfwOnly && !c.tfw) return false;
-  if (state.scholarshipOnly && !c.scholarshipFriendly) return false;
+  if (state.tfwOnly && !hasTfw(c)) return false;
+  if (state.scholarshipOnly && !hasScholarship(c)) return false;
   return true;
 }
 
@@ -950,8 +977,8 @@ function collegeCardHtml(c) {
     .map((id) => `<span class="stream-tag">${esc(state.streamById.get(id)?.short || id)}</span>`)
     .join("");
   const extraTags =
-    (c.tfw ? '<span class="stream-tag waiver">TFW</span>' : "") +
-    (c.scholarshipFriendly ? '<span class="stream-tag waiver">Scholarship-friendly</span>' : "");
+    (hasTfw(c) ? '<span class="stream-tag waiver">TFW</span>' : "") +
+    (hasScholarship(c) ? '<span class="stream-tag waiver">Scholarship-friendly</span>' : "");
   const chance = chanceFor(c);
   const total = fourYearTotal(c.feeL);
   const roi = roiRatio(c.feeL, c.pkgL);
@@ -1043,6 +1070,22 @@ function renderColleges() {
   if (heading && !hasCollegeFilter()) {
     heading.textContent = `${total.toLocaleString("en-IN")} engineering colleges across India`;
   }
+  const quickNote = $("#quick-filter-note");
+  if (quickNote) {
+    const quickKeys = {
+      lowfee: "quickNoteLowFee",
+      jee: "quickNoteJee",
+      state: "quickNoteState",
+      support: "quickNoteSupport",
+    };
+    if (state.quickEntry && quickKeys[state.quickEntry]) {
+      quickNote.hidden = false;
+      quickNote.textContent = t(quickKeys[state.quickEntry]);
+    } else {
+      quickNote.hidden = true;
+      quickNote.textContent = "";
+    }
+  }
 
   renderStreamInfo();
   listEl.innerHTML = rows.map(collegeCardHtml).join("");
@@ -1114,6 +1157,8 @@ async function loadRemoteColleges({ append = false } = {}) {
     rc.total = typeof count === "number" ? count : rc.rows.length;
     state.collegePage = page;
     rc.loading = false;
+    const homeStat = $("#home-stat-colleges");
+    if (homeStat && rc.total > 0) homeStat.textContent = rc.total.toLocaleString("en-IN");
     renderColleges();
   } catch {
     // Any error: fall back to the built-in 138 curated colleges.
@@ -1135,6 +1180,7 @@ function refreshColleges({ resetPage = true } = {}) {
 }
 
 function resetCollegeFilters({ render = true } = {}) {
+  state.quickEntry = null;
   state.collegeStream = "all";
   state.collegeType = "all";
   state.collegeState = "all";
@@ -1172,6 +1218,79 @@ function resetCollegeFilters({ render = true } = {}) {
   chip("#college-category", "category", "all");
   chip("#college-exam", "exam", "all");
   if (render) refreshColleges();
+}
+
+// Homepage quick-entry cards: apply a filter, open the filter panel and go to the directory.
+function applyQuickEntry(key) {
+  resetCollegeFilters({ render: false });
+  state.quickEntry = key;
+  if (key === "lowfee") {
+    state.collegeBudget = "u25k";
+    $$("#college-budget .chip").forEach((c) => c.classList.toggle("active", c.dataset.budget === "u25k"));
+  } else if (key === "jee") {
+    state.collegeExam = "JEE Main|JEE Advanced";
+    $$("#college-exam .chip").forEach((c) => c.classList.remove("active"));
+  } else if (key === "state") {
+    state.collegeExam = "KCET|MHT-CET|WBJEE|TNEA";
+    $$("#college-exam .chip").forEach((c) => c.classList.remove("active"));
+  } else if (key === "support") {
+    state.tfwOnly = true;
+    state.scholarshipOnly = true;
+    const tfw = $("#tfw-toggle");
+    if (tfw) tfw.checked = true;
+    const sch = $("#scholarship-toggle");
+    if (sch) sch.checked = true;
+  }
+  const panel = $("#college-filters");
+  if (panel) panel.open = true;
+  refreshColleges();
+  activateTab("colleges");
+}
+
+// Live homepage stats: total colleges and states from Supabase (with safe local fallback).
+async function loadHomeStats() {
+  const set = (sel, value) => {
+    const el = $(sel);
+    if (el && value != null) el.textContent = String(value);
+  };
+  if (state.exams?.length) set("#home-stat-exams", state.exams.length);
+  const localCount = state.colleges.length || 138;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/colleges?select=id&limit=1`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Prefer: "count=estimated" },
+    });
+    const range = res.headers.get("content-range") || "";
+    const total = Number(range.split("/").pop());
+    set("#home-stat-colleges", Number.isFinite(total) && total > 0 ? total.toLocaleString("en-IN") : localCount);
+  } catch {
+    set("#home-stat-colleges", localCount);
+  }
+  const localStates = new Set(state.colleges.map((c) => c.state).filter(Boolean)).size || 29;
+  try {
+    const cached = JSON.parse(sessionStorage.getItem("pcmc-home-states") || "null");
+    if (cached && cached.n) {
+      set("#home-stat-states", cached.n);
+      return;
+    }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/colleges?select=state`, {
+      headers: { apikey: SUPABASE_ANON_KEY },
+    });
+    if (!res.ok) throw new Error("stats fetch failed");
+    const rows = await res.json();
+    const n = new Set((Array.isArray(rows) ? rows : []).map((r) => r.state).filter(Boolean)).size;
+    if (n > 0) {
+      set("#home-stat-states", n);
+      try {
+        sessionStorage.setItem("pcmc-home-states", JSON.stringify({ n }));
+      } catch {
+        /* ignore */
+      }
+    } else {
+      set("#home-stat-states", localStates);
+    }
+  } catch {
+    set("#home-stat-states", localStates);
+  }
 }
 
 /* ---------- Compare tray & modal ---------- */
@@ -2529,6 +2648,7 @@ async function init() {
   const now = new Date();
   renderSummary(now);
   updateBento();
+  loadHomeStats();
   renderLiveUpdates();
   renderExams(now);
   renderColleges();
@@ -2589,6 +2709,18 @@ async function init() {
   }
   setupFeedback();
   initSupabase();
+
+  // Homepage CTAs: jump straight into the full colleges directory.
+  $$("[data-explore]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      activateTab("colleges");
+    });
+  });
+  // Homepage quick-entry cards: pre-apply a filter and open the directory.
+  $$("[data-quick]").forEach((btn) => {
+    btn.addEventListener("click", () => applyQuickEntry(btn.dataset.quick));
+  });
 
   // Language toggle (English | हिन्दी)
   const langBtn = $("#lang-toggle");
