@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCMC Compass Plus — optional add-on</title>
+  <meta name="description" content="PCMC Compass Plus is an optional one-time add-on: WhatsApp deadline alerts and a personal PDF admission roadmap. Core college data, exam dates, filters and comparisons stay free forever." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 22px; }
+    .util-wrap h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 4px 0 6px; }
+    .util-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); display: grid; gap: 8px; }
+    .util-card.plus { border-color: var(--brand); box-shadow: var(--shadow-sm, 0 6px 20px rgba(0,0,0,0.06)); }
+    .util-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .util-wrap .badge { width: fit-content; }
+    .price-line { font-size: 1.5rem; font-weight: 800; }
+    .util-topbar { flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar util-topbar">
+    <a class="brand" href="../" aria-label="Back to PCMC Compass">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="../">← Back to Compass</a>
+    </div>
+  </header>
+
+  <main class="util-wrap">
+    <div>
+      <p class="eyebrow">Optional add-on</p>
+      <h1>PCMC Compass Plus</h1>
+      <p class="lead">
+        Core college data, exam dates, filters and comparisons stay <strong>free forever</strong>.
+        Plus is a small one-time add-on for students who want deadline reminders and a personal plan.
+      </p>
+      <p class="small muted" id="plus-status">Checking your Plus status…</p>
+    </div>
+
+    <section class="util-card" aria-labelledby="free-title">
+      <span class="badge open">Free forever</span>
+      <h2 id="free-title">What stays free</h2>
+      <ul class="tick-list" id="free-list"></ul>
+    </section>
+
+    <section class="util-card plus" aria-labelledby="plus-title">
+      <span class="badge open">One-time add-on</span>
+      <h2 id="plus-title">What Plus adds</h2>
+      <div class="util-grid" id="feature-list"></div>
+      <p class="price-line" id="price-line"></p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="buy-btn" type="button">Get Plus</button>
+        <a class="btn btn-ghost" href="../">Keep using the free site</a>
+      </div>
+      <p class="small muted" id="checkout-note"></p>
+    </section>
+  </main>
+
+  <!-- Placeholder checkout modal -->
+  <div class="overlay" id="checkout-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="checkout-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">Checkout (placeholder)</p>
+      <h2 id="checkout-title">PCMC Compass Plus</h2>
+      <p class="small muted" id="checkout-body"></p>
+      <div class="field">
+        <label for="upi-value">UPI ID</label>
+        <input id="upi-value" type="text" readonly />
+      </div>
+      <button class="btn btn-primary btn-block" id="copy-upi" type="button">Copy UPI ID</button>
+      <p class="small muted" id="copy-note"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <div>
+        <p><strong>PCMC Compass</strong> · Plus</p>
+        <p class="small muted"><a href="../">Back to the main site</a></p>
+      </div>
+    </div>
+    <p class="small muted footer-sources">
+      Payments are not live yet. The checkout here is a placeholder. Plus features are marked active by the profiles.is_pro flag.
+    </p>
+  </footer>
+
+  <script type="module">
+    import { MONETIZATION } from "../config/monetization.js";
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    $("#free-list").innerHTML = MONETIZATION.freeForever.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#feature-list").innerHTML = MONETIZATION.features
+      .map(
+        (f) => `<article class="util-card"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`
+      )
+      .join("");
+    $("#price-line").textContent = `${MONETIZATION.productName} · ${MONETIZATION.priceLabel}`;
+    $("#checkout-note").textContent = MONETIZATION.checkoutEnabled
+      ? "You can pay by UPI. Access starts once profiles.is_pro is true."
+      : "Checkout is not live yet. This modal is a placeholder for the UPI flow.";
+
+    const modal = $("#checkout-modal");
+    const openModal = () => {
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add("open"));
+      document.body.classList.add("no-scroll");
+    };
+    const closeModal = () => {
+      modal.classList.remove("open");
+      document.body.classList.remove("no-scroll");
+      setTimeout(() => (modal.hidden = true), 220);
+    };
+    $("#buy-btn").addEventListener("click", () => {
+      $("#checkout-body").textContent =
+        `One-time ${MONETIZATION.priceLabel} for ${MONETIZATION.productName}. ` +
+        (MONETIZATION.upiId.startsWith("YOUR_")
+          ? "UPI ID is not set yet (placeholder). "
+          : `Pay to UPI: ${MONETIZATION.upiId}. `) +
+        "After payment, the founder marks your account as Plus.";
+      $("#upi-value").value = MONETIZATION.upiId;
+      openModal();
+    });
+    $("#checkout-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    $("#copy-upi").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("#upi-value").value);
+        $("#copy-note").textContent = "Copied.";
+      } catch {
+        $("#copy-note").textContent = "Copy failed. Select the text and copy it.";
+      }
+    });
+
+    // Show Plus status for a signed-in user (profiles.is_pro), read-only and safe.
+    const SUPABASE_URL = "https://dwpafsdjzfbereljsgon.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Rbfr0nBG3M7UgIs5WjyhDw_U3TZq86u";
+    (async () => {
+      const status = $("#plus-status");
+      try {
+        const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+        const client = mod.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data } = await client.auth.getSession();
+        const user = data?.session?.user;
+        if (!user) {
+          status.textContent = "Log in on the main site to check your Plus status.";
+          return;
+        }
+        const { data: row, error } = await client
+          .from("profiles")
+          .select("is_pro")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (error) {
+          status.textContent = "Free account. Plus is not active on this account.";
+          return;
+        }
+        status.textContent = row?.is_pro
+          ? "Plus is active on your account. Thank you!"
+          : "Free account. Plus is not active on this account.";
+      } catch {
+        status.textContent = "Free account. Sign in on the main site to check your Plus status.";
+      }
+    })();
+  </script>
+</body>
+</html>

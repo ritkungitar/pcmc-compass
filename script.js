@@ -8,6 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js";
+import { translate } from "./i18n.js";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -19,6 +20,7 @@ const WEB3FORMS_ACCESS_KEY = "4875bfa8-7378-401b-87f2-1369c09d7c96";
 const FEEDBACK_TO_EMAIL = "ritvikkunjur@gmail.com";
 const SAVED_KEY = "pcmc-compass-saved";
 const THEME_KEY = "pcmc-compass-theme";
+const LANG_KEY = "pcmc-compass-lang";
 
 const hasSupabase = () =>
   Boolean(SUPABASE_URL && SUPABASE_ANON_KEY) &&
@@ -52,6 +54,8 @@ const state = {
   saved: { exam: [], college: [], stream: [], course: [] },
   user: null,
   profile: null,
+  userProfile: null,
+  lang: "en",
   supabase: null,
   authView: "login",
   feedbackCat: "Bug",
@@ -99,6 +103,50 @@ const FALLBACK_DATA = {
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 const TABS = ["exams", "colleges", "courses", "saved"];
+
+/* ---------- Language (English | हिन्दी) ---------- */
+
+function t(key, vars) {
+  return translate(state.lang, key, vars);
+}
+
+function setupLanguage() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "hi" || saved === "en") state.lang = saved;
+  } catch {
+    /* ignore */
+  }
+}
+
+function applyLanguage() {
+  document.documentElement.lang = state.lang === "hi" ? "hi" : "en";
+  $$("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  $$("[data-i18n-ph]").forEach((el) => {
+    el.setAttribute("placeholder", t(el.dataset.i18nPh));
+  });
+  $$("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+  const langBtn = $("#lang-toggle");
+  if (langBtn) {
+    langBtn.setAttribute("aria-label", t("langSwitchAria"));
+    langBtn.setAttribute("aria-pressed", state.lang === "hi" ? "true" : "false");
+  }
+  const authLabel = $("#auth-btn-label");
+  if (authLabel && !state.user) authLabel.textContent = t("studentLogin");
+  // Re-render dynamic views so card labels and helper text follow the language.
+  renderColleges();
+  renderExams(new Date());
+  renderStreams();
+  renderCourses();
+  renderSaved();
+  const compareModal = $("#compare-modal");
+  if (compareModal && !compareModal.hidden) renderCompareModal();
+  populateDashboard();
+}
 
 const ICONS = {
   bookmark: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -909,28 +957,28 @@ function collegeCardHtml(c) {
   const roi = roiRatio(c.feeL, c.pkgL);
   const compared = state.compare.includes(String(c.id));
   const feeText = feeTextFor(c);
-  const pkgText = c.pkg || "Check official site";
-  const examText = (c.exams || []).length ? c.exams.join(", ") : "Check official site";
+  const pkgText = c.pkg || t("notPublished");
+  const examText = (c.exams || []).length ? c.exams.join(", ") : t("notPublished");
   const hostelText = c.hostel != null ? `≈₹${fmtRupees(c.hostel)}/yr` : "≈₹0.75L/yr (est.)";
   const facts = state.costMode
     ? `
-          <div class="fact"><span>Annual tuition</span><strong>${esc(feeText)}</strong></div>
-          <div class="fact"><span>4-yr total (est.)</span><strong>${total != null ? fmtLakh(total) : "Check official"}</strong></div>
-          <div class="fact"><span>Median package</span><strong>${esc(pkgText)}</strong></div>
-          <div class="fact"><span>Placement ROI</span><strong>${roi != null ? roi.toFixed(2) + "× package / cost" : "Not available"}</strong></div>
-          ${state.showHostel ? `<div class="fact"><span>Hostel/mess est.</span><strong>${esc(hostelText)}</strong></div>` : ""}
-          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(examText)}</strong></div>`
+          <div class="fact"><span>${esc(t("annualTuition"))}</span><strong>${esc(feeText)}</strong></div>
+          <div class="fact"><span>${esc(t("fourYrTotal"))}</span><strong>${total != null ? fmtLakh(total) : esc(t("checkOfficial"))}</strong></div>
+          <div class="fact"><span>${esc(t("medianPackage"))}</span><strong>${esc(pkgText)}</strong></div>
+          <div class="fact"><span>${esc(t("placementRoi"))}</span><strong>${roi != null ? roi.toFixed(2) + "× package / cost" : esc(t("notAvailable"))}</strong></div>
+          ${state.showHostel ? `<div class="fact"><span>${esc(t("hostelEst"))}</span><strong>${esc(hostelText)}</strong></div>` : ""}
+          <div class="fact fact-wide"><span>${esc(t("entranceExam"))}</span><strong>${esc(examText)}</strong></div>`
     : `
-          <div class="fact"><span>Fee / year</span><strong>${esc(feeText)}</strong></div>
-          <div class="fact"><span>Package (reported)</span><strong>${esc(pkgText)}</strong></div>
-          ${state.showHostel ? `<div class="fact"><span>Hostel/mess est.</span><strong>${esc(hostelText)}</strong></div>` : ""}
-          <div class="fact fact-wide"><span>Entrance exam</span><strong>${esc(examText)}</strong></div>`;
+          <div class="fact"><span>${esc(t("feePerYear"))}</span><strong>${esc(feeText)}</strong></div>
+          <div class="fact"><span>${esc(t("packageReported"))}</span><strong>${esc(pkgText)}</strong></div>
+          ${state.showHostel ? `<div class="fact"><span>${esc(t("hostelEst"))}</span><strong>${esc(hostelText)}</strong></div>` : ""}
+          <div class="fact fact-wide"><span>${esc(t("entranceExam"))}</span><strong>${esc(examText)}</strong></div>`;
   const moreBtn = streams.length
-    ? `<button class="link-btn" type="button" data-stream-jump="${esc(streams[0])}">More in ${esc(state.streamById.get(streams[0])?.short || streams[0])}</button>`
+    ? `<button class="link-btn" type="button" data-stream-jump="${esc(streams[0])}">${esc(t("moreIn"))} ${esc(state.streamById.get(streams[0])?.short || streams[0])}</button>`
     : "";
   const siteLink = c.link
-    ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official site ↗</a>`
-    : `<span class="small muted">Official site: check official</span>`;
+    ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("officialSite"))} ↗</a>`
+    : `<span class="small muted">${esc(t("noOfficial"))}</span>`;
   return `
       <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
         <div class="college-head">
@@ -950,7 +998,7 @@ function collegeCardHtml(c) {
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
             <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
             <span class="compare-box" aria-hidden="true"></span>
-            <span>Compare</span>
+            <span>${esc(t("compare"))}</span>
           </label>
           ${bookmarkBtn("college", c.id)}
         </div>
@@ -983,9 +1031,11 @@ function renderColleges() {
   }
 
   $("#college-reset").hidden = !hasCollegeFilter();
+  const shown = rows.length;
+  const totalText = total.toLocaleString("en-IN");
   const countText = remote
-    ? `Showing ${rows.length} of ${total.toLocaleString("en-IN")} colleges (estimated total)`
-    : `Showing ${rows.length} of ${total} colleges`;
+    ? t("showingOfEst", { shown, total: totalText })
+    : t("showingOf", { shown, total: totalText });
   $("#college-count").textContent = activeStream ? `${countText} · ${activeStream.name}` : countText;
   $("#college-empty").hidden = rows.length !== 0;
 
@@ -1013,11 +1063,11 @@ function renderColleges() {
     const hasMore = remote ? loaded < total : rows.length < total;
     moreBtn.hidden = !hasMore;
     moreBtn.disabled = remote && state.remoteColleges.loading;
-    moreBtn.textContent = remote && state.remoteColleges.loading ? "Loading…" : "Load more colleges";
+    moreBtn.textContent = remote && state.remoteColleges.loading ? t("loadMoreLoading") : t("loadMore");
   }
   if (moreStatus) {
     moreStatus.hidden = loaded === 0 || !moreBtn || moreBtn.hidden;
-    moreStatus.textContent = `Showing ${loaded} of ${total.toLocaleString("en-IN")}. Load more to see the rest.`;
+    moreStatus.textContent = t("showingMore", { shown: loaded, total: total.toLocaleString("en-IN") });
   }
   revealVisible();
 }
@@ -1189,31 +1239,45 @@ function setupCompare() {
   });
 }
 
+function supportText(c) {
+  const chips = [];
+  if (c.tfw) chips.push("TFW");
+  if (c.scholarshipFriendly) chips.push(t("scholarshipFriendly"));
+  const support = (c.categorySupport || []).filter((s) => s && s !== "All");
+  if (support.length) chips.push(support.join(", "));
+  return chips.length ? chips.join(" · ") : t("supportCheck");
+}
+
 function renderCompareModal() {
   const cols = state.compare.map((id) => findCollege(id)).filter(Boolean);
   const rows = [
-    { label: "Annual tuition", get: (c) => c.fee },
+    { label: t("cmpAnnualTuition"), get: (c) => feeTextFor(c) },
     {
-      label: "4-year total cost (est.)",
+      label: t("cmpFourYr"),
       get: (c) => {
-        const t = fourYearTotal(c.feeL);
-        return t != null ? `${fmtLakh(t)} (incl. ≈₹${HOSTEL_MESS_TOTAL.toFixed(1)}L hostel + mess)` : "Check official site";
+        const total = fourYearTotal(c.feeL);
+        return total != null ? `${fmtLakh(total)} (incl. ≈₹${HOSTEL_MESS_TOTAL.toFixed(1)}L hostel + mess)` : t("notPublished");
       },
     },
-    { label: "Median package (reported)", get: (c) => c.pkg },
+    { label: t("cmpExams"), get: (c) => ((c.exams || []).length ? c.exams.join(", ") : t("notPublished")) },
+    { label: t("cmpStateCity"), get: (c) => [c.city, c.state].filter(Boolean).join(", ") || t("notPublished") },
+    { label: t("cmpType"), get: (c) => `${c.cat === "GFTI" ? "Govt" : c.cat || "–"} · ${c.type || "–"}` },
+    { label: t("cmpPackage"), get: (c) => c.pkg || t("notPublished") },
     {
-      label: "Placement ROI ratio",
+      label: t("cmpRoi"),
       get: (c) => {
         const r = roiRatio(c.feeL, c.pkgL);
-        return r != null ? `${r.toFixed(2)}× (package ÷ 4-yr cost)` : "Not available";
+        return r != null ? `${r.toFixed(2)}× (package ÷ 4-yr cost)` : t("notAvailable");
       },
     },
-    { label: "Accepted exams", get: (c) => c.exams.join(", ") },
-    { label: "College type", get: (c) => `${c.cat === "GFTI" ? "Govt" : c.cat} · ${c.type}` },
-    { label: "Location", get: (c) => `${c.city}, ${c.state}` },
+    { label: t("cmpSupport"), get: (c) => supportText(c) },
     {
-      label: "Official site",
-      get: (c) => `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">Open ↗</a>`,
+      label: t("cmpOfficial"),
+      html: true,
+      get: (c) =>
+        c.link
+          ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t("cmpOpen"))}</a>`
+          : esc(t("supportCheck")),
     },
   ];
   $("#compare-table").innerHTML = `
@@ -1222,7 +1286,10 @@ function renderCompareModal() {
       <tbody>
         ${rows
           .map(
-            (r) => `<tr><th>${esc(r.label)}</th>${cols.map((c) => `<td>${r.label === "Official site" ? r.get(c) : esc(r.get(c) || "–")}</td>`).join("")}</tr>`
+            (r) =>
+              `<tr><th>${esc(r.label)}</th>${cols
+                .map((c) => `<td>${r.html ? r.get(c) : esc(r.get(c) || "–")}</td>`)
+                .join("")}</tr>`
           )
           .join("")}
       </tbody>
@@ -1925,7 +1992,9 @@ async function initSupabase() {
       if (event === "SIGNED_OUT") {
         state.user = null;
         state.profile = null;
+        state.userProfile = null;
         updateAuthUI();
+        populateDashboard();
         renderSaved();
       } else if (session?.user && event !== "INITIAL_SESSION" && event !== "TOKEN_REFRESHED") {
         await handleUser(session.user);
@@ -1966,10 +2035,147 @@ async function ensureProfile(user) {
 async function handleUser(user) {
   state.user = user;
   state.profile = await ensureProfile(user);
+  state.userProfile = await ensureUserProfile(user);
   await mergeSavedWithRemote();
   updateAuthUI();
   renderAllBookmarkStates();
   renderSaved();
+  populateDashboard();
+  // Apply saved dashboard preferences once on login.
+  const prof = state.userProfile || {};
+  if (prof.home_state || prof.category || prof.budget_range) applyDashboardPrefs(false);
+}
+
+/* ---------- Student dashboard (profiles table) ---------- */
+
+function fillDashStateOptions() {
+  const sel = $("#dash-state");
+  if (!sel || sel.dataset.filled === "1") return;
+  const states = [...new Set(state.colleges.map((c) => c.state).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  for (const st of states) {
+    const o = document.createElement("option");
+    o.value = st;
+    o.textContent = st;
+    sel.appendChild(o);
+  }
+  sel.dataset.filled = "1";
+}
+
+async function ensureUserProfile(user) {
+  if (!state.supabase || !user) return null;
+  const meta = user.user_metadata || {};
+  const base = {
+    id: user.id,
+    email: user.email || null,
+    full_name: state.profile?.full_name || meta.full_name || (user.email ? user.email.split("@")[0] : "Student"),
+  };
+  try {
+    const { data, error } = await state.supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    if (error) return null;
+    if (data) return data;
+    const { data: inserted, error: insErr } = await state.supabase
+      .from("profiles")
+      .upsert({ ...base, updated_at: new Date().toISOString() }, { onConflict: "id" })
+      .select("*")
+      .maybeSingle();
+    if (insErr) return base;
+    return inserted || base;
+  } catch {
+    return null;
+  }
+}
+
+function populateDashboard() {
+  fillDashStateOptions();
+  const prof = state.userProfile || {};
+  const setVal = (sel, value) => {
+    const el = $(sel);
+    if (el) el.value = value;
+  };
+  setVal("#dash-state", prof.home_state || "");
+  setVal("#dash-category", prof.category || "");
+  setVal("#dash-budget", prof.budget_range || "");
+  const plus = $("#plus-badge");
+  if (plus) plus.hidden = !prof.is_pro;
+  renderDashDeadlines();
+}
+
+function renderDashDeadlines() {
+  const list = $("#dash-deadlines");
+  if (!list) return;
+  const now = new Date();
+  const items = (state.saved.exam || [])
+    .map((id) => state.exams.find((e) => String(e.id) === String(id)))
+    .filter(Boolean)
+    .map((e) => ({ e, st: examStatus(e, now) }))
+    .sort((a, b) => (toDay(a.e.regEnd) ?? 9e15) - (toDay(b.e.regEnd) ?? 9e15));
+  if (!items.length) {
+    list.innerHTML = `<li class="muted small">${esc(t("dashNoDeadlines"))}</li>`;
+    return;
+  }
+  list.innerHTML = items
+    .map(
+      ({ e, st }) =>
+        `<li><strong>${esc(e.name)}</strong><span class="small muted">${esc(st.label)}${e.regEnd ? ` · ${esc(fmtDate(e.regEnd))}` : ""}</span></li>`
+    )
+    .join("");
+}
+
+function applyDashboardPrefs(notify = true) {
+  const prof = state.userProfile || {};
+  if (!(prof.home_state || prof.category || prof.budget_range)) {
+    if (notify) toast(t("noPrefs"), "info");
+    return false;
+  }
+  state.collegeStream = "all";
+  state.collegeState = prof.home_state || "all";
+  state.collegeCategory = prof.category || "all";
+  state.collegeBudget = prof.budget_range || "all";
+  state.collegePage = 1;
+  const stateSel = $("#college-state");
+  if (stateSel) stateSel.value = state.collegeState;
+  const chip = (container, attr, value) =>
+    $$(`${container} .chip`).forEach((c) => c.classList.toggle("active", c.dataset[attr] === value));
+  chip("#college-category", "category", state.collegeCategory);
+  chip("#college-budget", "budget", state.collegeBudget);
+  refreshColleges();
+  if (notify) {
+    activateTab("colleges");
+    closeOverlay($("#auth-modal"));
+    toast(t("prefsApplied"), "success");
+  }
+  return true;
+}
+
+async function submitDashboardForm(e) {
+  e.preventDefault();
+  if (!state.user || !state.supabase) return;
+  const btn = $("#dash-save");
+  const patch = {
+    id: state.user.id,
+    email: state.user.email || null,
+    home_state: $("#dash-state").value || null,
+    category: $("#dash-category").value || null,
+    budget_range: $("#dash-budget").value || null,
+    updated_at: new Date().toISOString(),
+  };
+  btn.disabled = true;
+  btn.textContent = "…";
+  try {
+    const { error } = await state.supabase.from("profiles").upsert(patch, { onConflict: "id" });
+    if (error) {
+      toast("Could not save preferences: " + error.message, "error");
+    } else {
+      state.userProfile = { ...(state.userProfile || {}), ...patch };
+      populateDashboard();
+      toast(t("prefsSaved"), "success");
+    }
+  } catch {
+    toast("Network problem. Try again.", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t("dashSave");
+  }
 }
 
 function updateAuthUI() {
@@ -1988,7 +2194,7 @@ function updateAuthUI() {
       greeting.innerHTML = `<span class="hello-dot" aria-hidden="true"></span> Welcome back, <strong>${esc(String(name).split(" ")[0])}</strong> · your shortlist is synced.`;
     }
   } else {
-    if (label) label.textContent = "Student login";
+    if (label) label.textContent = t("studentLogin");
     if (avatar) avatar.hidden = true;
     if (greeting) {
       greeting.hidden = true;
@@ -2022,6 +2228,7 @@ function setAuthView(view) {
     $("#profile-grade").value = p.grade || "Class 12 (2027 admission)";
     $("#profile-interest").value = p.interest || "Still exploring";
     updateSavedBadge();
+    populateDashboard();
     return;
   }
 
@@ -2304,6 +2511,7 @@ function setupFeedback() {
 /* ---------- Wire up ---------- */
 
 async function init() {
+  setupLanguage();
   setupTheme();
   $("#exam-list").innerHTML = skeletons(6, 4);
   $("#college-list").innerHTML = skeletons(6, 3);
@@ -2356,7 +2564,9 @@ async function init() {
     if (state.supabase) await state.supabase.auth.signOut();
     state.user = null;
     state.profile = null;
+    state.userProfile = null;
     updateAuthUI();
+    populateDashboard();
     closeOverlay($("#auth-modal"));
     renderSaved();
     toast("Logged out.", "info");
@@ -2379,6 +2589,25 @@ async function init() {
   }
   setupFeedback();
   initSupabase();
+
+  // Language toggle (English | हिन्दी)
+  const langBtn = $("#lang-toggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      state.lang = state.lang === "hi" ? "en" : "hi";
+      try {
+        localStorage.setItem(LANG_KEY, state.lang);
+      } catch {
+        /* ignore */
+      }
+      applyLanguage();
+    });
+  }
+  // Dashboard form (profiles table)
+  const dashForm = $("#dash-form");
+  if (dashForm) dashForm.addEventListener("submit", submitDashboardForm);
+  const dashApply = $("#dash-apply");
+  if (dashApply) dashApply.addEventListener("click", () => applyDashboardPrefs(true));
 
   // Filter panel starts closed on phones and open on larger screens.
   const filtersPanel = $("#college-filters");
@@ -2476,7 +2705,8 @@ async function init() {
   $("#college-reset").addEventListener("click", () => resetCollegeFilters());
   $("#ics-all").addEventListener("click", () => downloadIcs(state.exams, "pcmc-exam-dates.ics"));
 
-  // Reveal elements that are already on screen.
+  // Apply the saved language and reveal elements that are already on screen.
+  applyLanguage();
   revealVisible();
 }
 

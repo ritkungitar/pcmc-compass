@@ -35,15 +35,16 @@
     </a>
 
     <nav class="tabs" role="tablist" aria-label="Main sections">
-      <button class="tab active" role="tab" id="tab-exams" data-tab="exams" aria-controls="exams" aria-selected="true" type="button">Exams</button>
-      <button class="tab" role="tab" id="tab-colleges" data-tab="colleges" aria-controls="colleges" aria-selected="false" type="button">Colleges</button>
-      <button class="tab" role="tab" id="tab-courses" data-tab="courses" aria-controls="courses" aria-selected="false" type="button">Courses</button>
+      <button class="tab active" role="tab" id="tab-exams" data-tab="exams" aria-controls="exams" aria-selected="true" type="button"><span data-i18n="navExams">Exams</span></button>
+      <button class="tab" role="tab" id="tab-colleges" data-tab="colleges" aria-controls="colleges" aria-selected="false" type="button"><span data-i18n="navColleges">Colleges</span></button>
+      <button class="tab" role="tab" id="tab-courses" data-tab="courses" aria-controls="courses" aria-selected="false" type="button"><span data-i18n="navCourses">Courses</span></button>
       <button class="tab" role="tab" id="tab-saved" data-tab="saved" aria-controls="saved" aria-selected="false" type="button">
-        Saved <span class="tab-badge" id="saved-count" hidden>0</span>
+        <span data-i18n="navSaved">Saved</span> <span class="tab-badge" id="saved-count" hidden>0</span>
       </button>
     </nav>
 
     <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language" data-i18n-aria="langSwitchAria"><span data-i18n="langSwitch">हिन्दी</span></button>
       <button class="icon-btn" id="search-focus-btn" type="button" aria-label="Search exams, colleges and courses">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -64,7 +65,7 @@
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Class 12 · PCM · 2027 admissions (+ 2028 backup)</p>
         <h1>Every exam, <span class="grad">engineering college</span> and course path — in one compass.</h1>
-        <p class="lead">
+        <p class="lead" data-i18n="heroLead">
           Live status for every major engineering entrance exam in India, 138 colleges across 13 streams,
           and a clear guide to what you can take up after Class 12.
         </p>
@@ -77,7 +78,7 @@
         <div class="hero-search" role="search">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <label class="sr-only" for="global-search">Search everything</label>
-          <input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search JEE, IIT Madras, CSE, BITSAT…" />
+          <input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search JEE, IIT Madras, CSE, BITSAT…" data-i18n-ph="searchPh" />
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
           <div class="search-results" id="search-results" hidden></div>
         </div>
@@ -90,9 +91,9 @@
         </div>
 
         <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-goto="colleges">Find colleges</button>
-          <button class="btn btn-ghost" type="button" data-goto="exams">See exam status</button>
-          <a class="btn btn-ghost" href="#alerts">Get alerts</a>
+          <button class="btn btn-primary" type="button" data-goto="colleges" data-i18n="findColleges">Find colleges</button>
+          <button class="btn btn-ghost" type="button" data-goto="exams" data-i18n="seeExamStatus">See exam status</button>
+          <a class="btn btn-ghost" href="#alerts" data-i18n="getAlerts">Get alerts</a>
         </div>
         <p class="small muted">Dates checked on <strong id="verified-date">29 Dec 2026</strong>. Always confirm on the official site.</p>
       </div>
@@ -258,100 +259,100 @@
           <label class="search-wrap">
             <span class="sr-only">Search colleges</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="college-search" type="search" placeholder="Search by college, city or exam…" />
+            <input id="college-search" type="search" placeholder="Search by college, city or exam…" data-i18n-ph="searchCollegePh" />
           </label>
           <label class="select-wrap">
-            <span>Stream</span>
+            <span data-i18n="streamLabel">Stream</span>
             <select id="college-stream">
-              <option value="all">All streams</option>
+              <option value="all" data-i18n="allStreams">All streams</option>
             </select>
           </label>
           <label class="select-wrap">
-            <span>State</span>
+            <span data-i18n="stateLabel">State</span>
             <select id="college-state">
-              <option value="all">All states</option>
+              <option value="all" data-i18n="allStates">All states</option>
             </select>
           </label>
           <label class="select-wrap">
-            <span>Sort</span>
+            <span data-i18n="sortLabel">Sort</span>
             <select id="college-sort">
-              <option value="default">Recommended</option>
-              <option value="pkg">Highest package first</option>
-              <option value="fee">Lowest fee first</option>
-              <option value="name">Name (A–Z)</option>
+              <option value="default" data-i18n="sortDefault">Recommended</option>
+              <option value="pkg" data-i18n="sortPkg">Highest package first</option>
+              <option value="fee" data-i18n="sortFee">Lowest fee first</option>
+              <option value="name" data-i18n="sortName">Name (A–Z)</option>
             </select>
           </label>
         </div>
 
         <details class="filter-panel reveal" id="college-filters" open>
           <summary>
-            <span>Filters for everyone</span>
-            <span class="filter-hint">Budget, category, exam, state, college type</span>
+            <span data-i18n="filtersForEveryone">Filters for everyone</span>
+            <span class="filter-hint" data-i18n="filterHint">Budget, category, exam, state, college type</span>
           </summary>
           <div class="filter-panel-body">
             <div class="filter-group">
-              <span class="filter-label">Budget / yearly fee</span>
+              <span class="filter-label" data-i18n="budgetLabel">Budget / yearly fee</span>
               <div class="chips" id="college-budget" role="group" aria-label="Filter by yearly fee">
-                <button class="chip active" data-budget="all" type="button">All</button>
-                <button class="chip" data-budget="u25k" type="button">Under ₹25k/yr (Govt)</button>
-                <button class="chip" data-budget="25k-1l" type="button">₹25k–₹1L/yr</button>
-                <button class="chip" data-budget="1l-3l" type="button">₹1L–₹3L/yr</button>
-                <button class="chip" data-budget="3l+" type="button">₹3L+/yr</button>
+                <button class="chip active" data-budget="all" type="button" data-i18n="budgetAll">All</button>
+                <button class="chip" data-budget="u25k" type="button" data-i18n="budgetU25k">Under ₹25k/yr (Govt)</button>
+                <button class="chip" data-budget="25k-1l" type="button" data-i18n="budget25k1l">₹25k–₹1L/yr</button>
+                <button class="chip" data-budget="1l-3l" type="button" data-i18n="budget1l3l">₹1L–₹3L/yr</button>
+                <button class="chip" data-budget="3l+" type="button" data-i18n="budget3lPlus">₹3L+/yr</button>
               </div>
               <div class="filter-toggles">
                 <label class="switch-wrap" title="Also show colleges whose fee is not confirmed yet">
                   <input type="checkbox" id="include-unverified" />
                   <span class="switch" aria-hidden="true"></span>
-                  <span>Include unverified fees</span>
+                  <span data-i18n="includeUnverified">Include unverified fees</span>
                 </label>
                 <label class="switch-wrap" title="Show a hostel and mess cost estimate on each card">
                   <input type="checkbox" id="hostel-toggle" />
                   <span class="switch" aria-hidden="true"></span>
-                  <span>Show Hostel/Mess Est.</span>
+                  <span data-i18n="showHostel">Show Hostel/Mess Est.</span>
                 </label>
               </div>
             </div>
 
             <div class="filter-group">
-              <span class="filter-label">Category &amp; waiver</span>
+              <span class="filter-label" data-i18n="categoryLabel">Category &amp; waiver</span>
               <div class="chips" id="college-category" role="group" aria-label="Filter by category support">
-                <button class="chip active" data-category="all" type="button">All</button>
-                <button class="chip" data-category="General" type="button">General</button>
-                <button class="chip" data-category="EWS" type="button">EWS</button>
-                <button class="chip" data-category="OBC-NCL" type="button">OBC-NCL</button>
-                <button class="chip" data-category="SC" type="button">SC</button>
-                <button class="chip" data-category="ST" type="button">ST</button>
-                <button class="chip" data-category="PwD" type="button">PwD</button>
+                <button class="chip active" data-category="all" type="button" data-i18n="catAll">All</button>
+                <button class="chip" data-category="General" type="button" data-i18n="catGeneral">General</button>
+                <button class="chip" data-category="EWS" type="button" data-i18n="catEWS">EWS</button>
+                <button class="chip" data-category="OBC-NCL" type="button" data-i18n="catOBCNCL">OBC-NCL</button>
+                <button class="chip" data-category="SC" type="button" data-i18n="catSC">SC</button>
+                <button class="chip" data-category="ST" type="button" data-i18n="catST">ST</button>
+                <button class="chip" data-category="PwD" type="button" data-i18n="catPwD">PwD</button>
               </div>
               <div class="filter-toggles">
                 <label class="switch-wrap" title="Colleges with Tuition Fee Waiver seats">
                   <input type="checkbox" id="tfw-toggle" />
                   <span class="switch" aria-hidden="true"></span>
-                  <span>TFW (Tuition Fee Waiver)</span>
+                  <span data-i18n="tfw">TFW (Tuition Fee Waiver)</span>
                 </label>
                 <label class="switch-wrap" title="Colleges friendly for NSP and state scholarships">
                   <input type="checkbox" id="scholarship-toggle" />
                   <span class="switch" aria-hidden="true"></span>
-                  <span>Scholarship-Friendly</span>
+                  <span data-i18n="scholarshipFriendly">Scholarship-Friendly</span>
                 </label>
               </div>
             </div>
 
             <div class="filter-group">
-              <span class="filter-label">College type</span>
+              <span class="filter-label" data-i18n="typeLabel">College type</span>
               <div class="chips" id="college-type" role="group" aria-label="Filter by college type">
-                <button class="chip active" data-type="all" type="button">All</button>
-                <button class="chip" data-type="govt-top" type="button">Govt / IIT / NIT / IIIT / GFTI</button>
-                <button class="chip" data-type="state" type="button">State Govt</button>
-                <button class="chip" data-type="autonomous" type="button">Autonomous</button>
-                <button class="chip" data-type="private" type="button">Private / Deemed</button>
+                <button class="chip active" data-type="all" type="button" data-i18n="typeAll">All</button>
+                <button class="chip" data-type="govt-top" type="button" data-i18n="typeGovtTop">Govt / IIT / NIT / IIIT / GFTI</button>
+                <button class="chip" data-type="state" type="button" data-i18n="typeState">State Govt</button>
+                <button class="chip" data-type="autonomous" type="button" data-i18n="typeAutonomous">Autonomous</button>
+                <button class="chip" data-type="private" type="button" data-i18n="typePrivate">Private / Deemed</button>
               </div>
             </div>
 
             <div class="filter-group">
-              <span class="filter-label">Exam accepted</span>
+              <span class="filter-label" data-i18n="examLabel">Exam accepted</span>
               <div class="chips" id="college-exam" role="group" aria-label="Filter by entrance exam">
-                <button class="chip active" data-exam="all" type="button">All exams</button>
+                <button class="chip active" data-exam="all" type="button" data-i18n="examAll">All exams</button>
                 <button class="chip" data-exam="JEE Main" type="button">JEE Main</button>
                 <button class="chip" data-exam="JEE Advanced" type="button">JEE Advanced</button>
                 <button class="chip" data-exam="BITSAT" type="button">BITSAT</button>
@@ -370,13 +371,13 @@
 
             <div class="filter-toggles filter-toggles-wide">
               <div class="chips" id="pred-filter" role="group" aria-label="Filter by predicted chance" hidden>
-                <button class="chip active" data-pred="all" type="button">All colleges</button>
-                <button class="chip" data-pred="tagged" type="button">Only my chances</button>
+                <button class="chip active" data-pred="all" type="button" data-i18n="predAll">All colleges</button>
+                <button class="chip" data-pred="tagged" type="button" data-i18n="predTagged">Only my chances</button>
               </div>
               <label class="switch-wrap" title="Switch between yearly tuition and total 4-year cost with ROI">
                 <input type="checkbox" id="cost-toggle" />
                 <span class="switch" aria-hidden="true"></span>
-                <span>Show 4-yr total cost + ROI</span>
+                <span data-i18n="costToggle">Show 4-yr total cost + ROI</span>
               </label>
             </div>
           </div>
@@ -384,15 +385,15 @@
 
         <div class="list-meta">
           <p class="small muted" id="college-count">Loading…</p>
-          <button class="link-btn" id="college-reset" type="button" hidden>Clear filters</button>
+          <button class="link-btn" id="college-reset" type="button" hidden data-i18n="clearFilters">Clear filters</button>
         </div>
 
         <div class="college-grid" id="college-list"></div>
         <div class="load-more-wrap">
-          <button class="btn btn-ghost" id="college-load-more" type="button" hidden>Load more colleges</button>
+          <button class="btn btn-ghost" id="college-load-more" type="button" hidden data-i18n="loadMore">Load more colleges</button>
           <p class="small muted" id="college-load-status" hidden></p>
         </div>
-        <p class="empty" id="college-empty" hidden>No college matches these filters. Try another stream or clear the filters.</p>
+        <p class="empty" id="college-empty" hidden data-i18n="noColleges">No college matches these filters. Try another stream or clear the filters.</p>
         <p class="small muted reveal">
           Fees are approximate yearly amounts in INR (general category, hostel and mess usually extra).
           Packages are the latest reported figure and may be an average or a median. Many colleges do not
@@ -494,6 +495,11 @@
       <div>
         <p><strong>PCMC Compass</strong> · made for Ritvik and friends</p>
         <p class="small muted">Data checked 29 Dec 2026 · <button class="link-btn" id="footer-feedback-btn" type="button">Share feedback</button></p>
+        <p class="small footer-links">
+          <a href="finance/" data-i18n="financeLink">Finance hub ↗</a>
+          <span aria-hidden="true"> · </span>
+          <a href="pro/" data-i18n="plusLink">PCMC Compass Plus ↗</a>
+        </p>
       </div>
     </div>
     <p class="small muted footer-sources">
@@ -604,6 +610,49 @@
           <button class="btn btn-primary btn-block" id="profile-save" type="submit">Save changes</button>
           <button class="btn btn-ghost btn-block" id="auth-logout" type="button">Log out</button>
         </form>
+
+        <div class="dashboard" id="dashboard">
+          <h3 data-i18n="dashTitle">Your dashboard</h3>
+          <p class="small muted" data-i18n="dashSub">Save your home state, category and budget. We will apply them to the college filters for you.</p>
+          <div class="profile-badge-row">
+            <span class="badge open" id="plus-badge" hidden>Plus active</span>
+            <a class="link-btn" href="pro/" data-i18n="plusLink">PCMC Compass Plus ↗</a>
+          </div>
+          <form class="auth-form" id="dash-form" novalidate>
+            <div class="field">
+              <label for="dash-state" data-i18n="dashHomeState">Home state</label>
+              <select id="dash-state">
+                <option value="" data-i18n="dashSelectState">Select home state</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dash-category" data-i18n="dashCategory">Category</label>
+              <select id="dash-category">
+                <option value="" data-i18n="catAll">All</option>
+                <option value="General" data-i18n="catGeneral">General</option>
+                <option value="EWS" data-i18n="catEWS">EWS</option>
+                <option value="OBC-NCL" data-i18n="catOBCNCL">OBC-NCL</option>
+                <option value="SC" data-i18n="catSC">SC</option>
+                <option value="ST" data-i18n="catST">ST</option>
+                <option value="PwD" data-i18n="catPwD">PwD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dash-budget" data-i18n="dashBudget">Yearly budget</label>
+              <select id="dash-budget">
+                <option value="" data-i18n="dashBudgetAll">All budgets</option>
+                <option value="u25k" data-i18n="budgetU25k">Under ₹25k/yr (Govt)</option>
+                <option value="25k-1l" data-i18n="budget25k1l">₹25k–₹1L/yr</option>
+                <option value="1l-3l" data-i18n="budget1l3l">₹1L–₹3L/yr</option>
+                <option value="3l+" data-i18n="budget3lPlus">₹3L+/yr</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" id="dash-save" type="submit" data-i18n="dashSave">Save preferences</button>
+            <button class="btn btn-ghost btn-block" id="dash-apply" type="button" data-i18n="dashApply">Apply to college filters</button>
+          </form>
+          <h3 data-i18n="dashDeadlines">Saved exam deadlines</h3>
+          <ul class="dash-deadlines" id="dash-deadlines"></ul>
+        </div>
       </div>
     </div>
   </div>
@@ -670,8 +719,8 @@
     <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="compare-title">
       <button class="modal-close" id="compare-close" type="button" aria-label="Close">×</button>
       <p class="eyebrow">Side-by-side</p>
-      <h2 id="compare-title">Compare colleges</h2>
-      <p class="small muted">Costs and packages are approximate. 4-year total adds an estimated ₹3.0L for hostel and mess. Check the official site before you decide.</p>
+      <h2 id="compare-title" data-i18n="compareTitle">Compare colleges</h2>
+      <p class="small muted" id="compare-note" data-i18n="compareNote">Fees and packages are approximate. 4-year total adds an estimated ₹3.0L for hostel and mess. Check the official site before you decide.</p>
       <div class="compare-scroll" id="compare-table"></div>
     </div>
   </div>
