@@ -44,13 +44,17 @@ const CURATED_FILE = resolve(ROOT, opt("--curated", "site/colleges.json"));
 const EXTRA_FILE = opt("--extra", "");
 const TABLE = "colleges";
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
 if (!DRY_RUN) {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.");
     console.error("Set both in the shell before running, or use --dry-run to test.");
+    process.exit(1);
+  }
+  if (SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_publishable_")) {
+    console.error("That is the publishable key. Use the secret key (starts with sb_secret_) or the legacy service_role key.");
     process.exit(1);
   }
 }
@@ -275,21 +279,35 @@ function extraRows(file) {
 
 /* ---------- Supabase write ---------- */
 
+function authHeaders() {
+  const headers = {
+    apikey: SUPABASE_SERVICE_ROLE_KEY,
+    "Content-Type": "application/json",
+    Prefer: "resolution=merge-duplicates,return=minimal",
+  };
+  // New sb_secret_ keys are not JWTs and must only go on the apikey header.
+  // Legacy service_role keys are JWTs and also work on Authorization: Bearer.
+  if (SUPABASE_SERVICE_ROLE_KEY.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`;
+  }
+  return headers;
+}
+
 async function upsertBatch(rows, label) {
   const url = `${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=slug`;
   const res = await fetch(url, {
     method: "POST",
-    headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-      "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=minimal",
-    },
+    headers: authHeaders(),
     body: JSON.stringify(rows),
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`${label} failed (${res.status}): ${body.slice(0, 400)}`);
+    let hint = "";
+    if (res.status === 401 || /invalid api key/i.test(body)) {
+      hint =
+        " Hint: paste the full secret key (sb_secret_... or legacy service_role JWT) from the same project as SUPABASE_URL. Do not use the publishable key.";
+    }
+    throw new Error(`${label} failed (${res.status}): ${body.slice(0, 400)}${hint}`);
   }
 }
 
