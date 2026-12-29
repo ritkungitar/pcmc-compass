@@ -2343,7 +2343,9 @@ function setupSavedTools() {
     const rows = savedExportRows();
     if (!rows.length) return;
     buildPrintSheet(rows);
+    document.body.classList.add("print-shortlist");
     window.print();
+    document.body.classList.remove("print-shortlist");
   });
   shareBtn?.addEventListener("click", async () => {
     if (!totalSaved()) return;

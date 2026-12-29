@@ -16,7 +16,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=9" />
+  <link rel="stylesheet" href="../styles.css?v=10" />
   <style>
     .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 22px; }
     .util-wrap h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 4px 0 6px; }
@@ -37,61 +37,155 @@
       <span class="brand-text">PCMC <em>Compass</em></span>
     </a>
     <div class="topbar-actions">
-      <a class="btn btn-ghost btn-sm" href="../">← Back to Compass</a>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-t="back">← Back to Compass</a>
     </div>
   </header>
 
   <main class="util-wrap">
     <div>
-      <p class="eyebrow">Finance hub</p>
-      <h1>Pay for college without fear</h1>
-      <p class="lead">Start with the free official government scheme. Then compare education loans. PCMC Compass never charges a fee for this page.</p>
+      <p class="eyebrow" data-t="eyebrow">Finance hub</p>
+      <h1 data-t="title">Pay for college without fear</h1>
+      <p class="lead" data-t="lead">Start with the free official government scheme. Then check scholarships and compare education loans. PCMC Compass never charges a fee for this page.</p>
     </div>
 
     <section class="util-card util-highlight" aria-labelledby="pmv-title">
-      <span class="badge open">Official · Free · No fee</span>
-      <h2 id="pmv-title">PM-Vidyalaxmi Scheme (Government of India)</h2>
-      <p>
-        PM-Vidyalaxmi helps students take education loans for approved colleges, with interest subsidy support for eligible families.
-        The official portal is free. PCMC Compass charges no fee and takes no cut from this scheme.
-      </p>
+      <span class="badge open" data-t="pmvBadge">Official · Free · No fee</span>
+      <h2 id="pmv-title" data-t="pmvTitle">PM-Vidyalaxmi Scheme (Government of India)</h2>
+      <p data-t="pmvText">PM-Vidyalaxmi helps students take education loans for approved colleges, with interest subsidy support for eligible families. The official portal is free. PCMC Compass charges no fee and takes no cut from this scheme.</p>
       <ul class="tick-list">
-        <li>Apply only on the official portal.</li>
-        <li>Check the approved college list and eligibility there.</li>
-        <li>Never pay a middleman to apply.</li>
+        <li data-t="pmvLi1">Apply only on the official portal.</li>
+        <li data-t="pmvLi2">Check the approved college list and eligibility there.</li>
+        <li data-t="pmvLi3">Never pay a middleman to apply.</li>
       </ul>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener">Open official PM-Vidyalaxmi portal ↗</a>
+        <a class="btn btn-primary" href="https://pmvidyalaxmi.co.in/" target="_blank" rel="noopener" data-t="pmvBtn">Open official PM-Vidyalaxmi portal ↗</a>
       </div>
-      <p class="small muted">Official link: https://pmvidyalaxmi.co.in/ · Always read the official terms before you apply.</p>
+      <p class="small muted" data-t="pmvNote">Official link: https://pmvidyalaxmi.co.in/ · Always read the official terms before you apply.</p>
+    </section>
+
+    <section aria-labelledby="sch-title">
+      <h2 id="sch-title" data-t="schTitle">Free official scholarship links</h2>
+      <p class="small muted" data-t="schSub">These portals are free. Never pay an agent to fill a scholarship form.</p>
+      <div class="util-grid">
+        <article class="util-card">
+          <span class="util-badge" data-t="freeBadge">Official · Free</span>
+          <h3 data-t="nspName">National Scholarship Portal</h3>
+          <p data-t="nspText">One place for central and many state scholarship schemes. Register, apply and track your status here.</p>
+          <a class="btn btn-ghost btn-sm" href="https://scholarships.gov.in/" target="_blank" rel="noopener" data-t="nspBtn">Open NSP portal ↗</a>
+        </article>
+        <article class="util-card">
+          <span class="util-badge" data-t="freeBadge">Official · Free</span>
+          <h3 data-t="guideName">Scholarships guide</h3>
+          <p data-t="guideText">Short steps on NSP and state portals, documents you need and common mistakes.</p>
+          <a class="btn btn-ghost btn-sm" href="../guides/#guide-7" data-t="guideBtn">Read the guide ↗</a>
+        </article>
+        <article class="util-card">
+          <span class="util-badge" data-t="freeBadge">Official · Free</span>
+          <h3 data-t="loanGuideName">Education loan guide</h3>
+          <p data-t="loanGuideText">PM-Vidyalaxmi in 5 steps: papers to keep ready and questions to ask the bank.</p>
+          <a class="btn btn-ghost btn-sm" href="../guides/#guide-3" data-t="loanGuideBtn">Read the guide ↗</a>
+        </article>
+      </div>
     </section>
 
     <section aria-labelledby="loans-title">
-      <h2 id="loans-title">Compare Education Loans</h2>
-      <p class="small muted">
-        Below are paid partner listings. Every partner is clearly marked
-        <strong>Sponsored / Affiliate Partner</strong>. PCMC Compass may earn a fee if you apply through a partner link.
-      </p>
+      <h2 id="loans-title" data-t="loansTitle">Compare Education Loans</h2>
+      <p class="small muted" data-t="loansSub">Below are paid partner listings. Every partner is clearly marked <strong data-t="partnerStrong">Sponsored / Affiliate Partner</strong>. PCMC Compass may earn a fee if you apply through a partner link.</p>
       <div id="loan-list" class="util-grid" aria-live="polite"></div>
       <p class="small muted" id="loan-disclaimer"></p>
+      <p class="small muted" data-t="placeholderNote">Partner names and links are placeholders until real partners are added.</p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-brand">
       <div>
-        <p><strong>PCMC Compass</strong> · Finance hub</p>
-        <p class="small muted"><a href="../">Back to the main site</a></p>
+        <p><strong>PCMC Compass</strong> · <span data-t="footerTitle">Finance hub</span></p>
+        <p class="small muted"><a href="../" data-t="back">Back to the main site</a></p>
       </div>
     </div>
-    <p class="small muted footer-sources">
+    <p class="small muted footer-sources" data-t="footerNote">
       PCMC Compass is not a lender or a government body. Scheme details can change. Always check official websites.
     </p>
   </footer>
 
   <script type="module">
-    import { AFFILIATES } from "../config/affiliates.js";
-    const list = document.getElementById("loan-list");
+    import { AFFILIATES } from "../config/affiliates.js?v=9";
+
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Finance hub",
+        title: "Pay for college without fear",
+        lead: "Start with the free official government scheme. Then check scholarships and compare education loans. PCMC Compass never charges a fee for this page.",
+        pmvBadge: "Official · Free · No fee",
+        pmvTitle: "PM-Vidyalaxmi Scheme (Government of India)",
+        pmvText: "PM-Vidyalaxmi helps students take education loans for approved colleges, with interest subsidy support for eligible families. The official portal is free. PCMC Compass charges no fee and takes no cut from this scheme.",
+        pmvLi1: "Apply only on the official portal.",
+        pmvLi2: "Check the approved college list and eligibility there.",
+        pmvLi3: "Never pay a middleman to apply.",
+        pmvBtn: "Open official PM-Vidyalaxmi portal ↗",
+        pmvNote: "Official link: https://pmvidyalaxmi.co.in/ · Always read the official terms before you apply.",
+        schTitle: "Free official scholarship links",
+        schSub: "These portals are free. Never pay an agent to fill a scholarship form.",
+        freeBadge: "Official · Free",
+        nspName: "National Scholarship Portal",
+        nspText: "One place for central and many state scholarship schemes. Register, apply and track your status here.",
+        nspBtn: "Open NSP portal ↗",
+        guideName: "Scholarships guide",
+        guideText: "Short steps on NSP and state portals, documents you need and common mistakes.",
+        guideBtn: "Read the guide ↗",
+        loanGuideName: "Education loan guide",
+        loanGuideText: "PM-Vidyalaxmi in 5 steps: papers to keep ready and questions to ask the bank.",
+        loanGuideBtn: "Read the guide ↗",
+        loansTitle: "Compare Education Loans",
+        loansSub: "Below are paid partner listings. Every partner is clearly marked Sponsored / Affiliate Partner. PCMC Compass may earn a fee if you apply through a partner link.",
+        placeholderNote: "Partner names and links are placeholders until real partners are added.",
+        footerTitle: "Finance hub",
+        footerNote: "PCMC Compass is not a lender or a government body. Scheme details can change. Always check official websites.",
+        visit: "Visit partner ↗",
+        disclaimer: AFFILIATES.disclaimer,
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "फ़ाइनेंस हब",
+        title: "कॉलेज का ख़र्च बिना डर के उठाएँ",
+        lead: "शुरुआत सरकार की मुफ़्त आधिकारिक योजना से करें। फिर छात्रवृत्ति देखें और शिक्षा लोन की तुलना करें। PCMC Compass इस पेज के लिए कोई फ़ीस नहीं लेता।",
+        pmvBadge: "आधिकारिक · मुफ़्त · कोई फ़ीस नहीं",
+        pmvTitle: "PM-Vidyalaxmi योजना (भारत सरकार)",
+        pmvText: "PM-Vidyalaxmi मान्य कॉलेजों में पढ़ाई के लिए शिक्षा लोन लेने में मदद करती है। योग्य परिवारों को ब्याज सब्सिडी भी मिलती है। आधिकारिक पोर्टल मुफ़्त है। PCMC Compass कोई फ़ीस नहीं लेता और इस योजना से कोई हिस्सा नहीं लेता।",
+        pmvLi1: "सिर्फ़ आधिकारिक पोर्टल पर आवेदन करें।",
+        pmvLi2: "वहीं मान्य कॉलेज सूची और पात्रता जाँचें।",
+        pmvLi3: "आवेदन के लिए किसी बिचौलिए को पैसे न दें।",
+        pmvBtn: "आधिकारिक PM-Vidyalaxmi पोर्टल खोलें ↗",
+        pmvNote: "आधिकारिक लिंक: https://pmvidyalaxmi.co.in/ · आवेदन से पहले आधिकारिक शर्तें ज़रूर पढ़ें।",
+        schTitle: "मुफ़्त आधिकारिक छात्रवृत्ति लिंक",
+        schSub: "ये पोर्टल मुफ़्त हैं। छात्रवृत्ति फ़ॉर्म भरने के लिए किसी एजेंट को पैसे न दें।",
+        freeBadge: "आधिकारिक · मुफ़्त",
+        nspName: "नेशनल स्कॉलरशिप पोर्टल",
+        nspText: "केंद्र और कई राज्यों की छात्रवृत्ति योजनाएँ एक जगह। यहाँ रजिस्टर करें, आवेदन करें और स्थिति देखें।",
+        nspBtn: "NSP पोर्टल खोलें ↗",
+        guideName: "छात्रवृत्ति गाइड",
+        guideText: "NSP और राज्य पोर्टल, ज़रूरी दस्तावेज़ और आम गलतियों पर छोटे स्टेप।",
+        guideBtn: "गाइड पढ़ें ↗",
+        loanGuideName: "शिक्षा लोन गाइड",
+        loanGuideText: "PM-Vidyalaxmi 5 स्टेप में: कौन से कागज़ तैयार रखें और बैंक से क्या पूछें।",
+        loanGuideBtn: "गाइड पढ़ें ↗",
+        loansTitle: "शिक्षा लोन की तुलना करें",
+        loansSub: "नीचे पेड पार्टनर लिस्टिंग हैं। हर पार्टनर पर Sponsored / Affiliate Partner साफ़ लिखा है। पार्टनर लिंक से आवेदन करने पर PCMC Compass को फ़ीस मिल सकती है।",
+        placeholderNote: "असली पार्टनर जुड़ने तक नाम और लिंक प्लेसहोल्डर हैं।",
+        footerTitle: "फ़ाइनेंस हब",
+        footerNote: "PCMC Compass न लोन देने वाली संस्था है न सरकारी निकाय। योजना की जानकारी बदल सकती है। हमेशा आधिकारिक वेबसाइट जाँचें।",
+        visit: "पार्टनर देखें ↗",
+        disclaimer: "यहाँ दिखाए लोन पेड पार्टनर लिस्टिंग हैं। पार्टनर लिंक से आवेदन करने पर PCMC Compass को फ़ीस मिल सकती है। इससे हमारा मुफ़्त कॉलेज डेटा नहीं बदलता। साइन करने से पहले सभी ऑफ़र और आधिकारिक शर्तें पढ़ें।",
+      },
+    };
+
     const esc = (s) =>
       String(s ?? "")
         .replace(/&/g, "&amp;")
@@ -99,19 +193,50 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? u : "#");
-    list.innerHTML = AFFILIATES.loanPartners
-      .map(
-        (p) => `
-      <article class="util-card">
-        <span class="util-badge">${esc(p.badge)}</span>
-        <h3>${esc(p.name)}</h3>
-        <p>${esc(p.tagline)}</p>
-        <p class="small muted">${esc(p.rateText)}</p>
-        <a class="btn btn-ghost btn-sm" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener sponsored">Visit partner ↗</a>
-      </article>`
-      )
-      .join("");
-    document.getElementById("loan-disclaimer").textContent = AFFILIATES.disclaimer;
+    const t = (k) => UI[lang][k] ?? UI.en[k] ?? k;
+
+    function renderLoans() {
+      const list = document.getElementById("loan-list");
+      list.innerHTML = AFFILIATES.loanPartners
+        .map(
+          (p) => `
+        <article class="util-card">
+          <span class="util-badge">${esc(p.badge)}</span>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.tagline)}</p>
+          <p class="small muted">${esc(p.rateText)}</p>
+          <a class="btn btn-ghost btn-sm" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener sponsored">${esc(t("visit"))}</a>
+        </article>`
+        )
+        .join("");
+      document.getElementById("loan-disclaimer").textContent = t("disclaimer");
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        // Keep inline HTML on the one label that contains <strong>.
+        if (el.dataset.t === "loansSub") el.textContent = t("loansSub");
+        else el.textContent = t(el.dataset.t);
+      });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+      renderLoans();
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+
+    applyLang();
   </script>
 </body>
 </html>
