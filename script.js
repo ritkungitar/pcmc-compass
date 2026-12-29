@@ -46,7 +46,7 @@ const state = {
   collegeQuery: "",
   collegeSort: "default",
   collegePage: 1,
-  includeUnverified: false,
+  includeUnverified: true, // ON by default so imported colleges with null fees are never hidden
   showHostel: false,
   tfwOnly: false,
   scholarshipOnly: false,
@@ -1144,7 +1144,7 @@ function resetCollegeFilters({ render = true } = {}) {
   state.collegeQuery = "";
   state.collegeSort = "default";
   state.collegePage = 1;
-  state.includeUnverified = false;
+  state.includeUnverified = true;
   state.showHostel = false;
   state.tfwOnly = false;
   state.scholarshipOnly = false;
@@ -1152,18 +1152,18 @@ function resetCollegeFilters({ render = true } = {}) {
     const el = $(sel);
     if (el) el.value = value;
   };
-  const uncheck = (sel) => {
+  const setChecked = (sel, value) => {
     const el = $(sel);
-    if (el) el.checked = false;
+    if (el) el.checked = value;
   };
   set("#college-stream", "all");
   set("#college-state", "all");
   set("#college-sort", "default");
   set("#college-search", "");
-  uncheck("#include-unverified");
-  uncheck("#hostel-toggle");
-  uncheck("#tfw-toggle");
-  uncheck("#scholarship-toggle");
+  setChecked("#include-unverified", true);
+  setChecked("#hostel-toggle", false);
+  setChecked("#tfw-toggle", false);
+  setChecked("#scholarship-toggle", false);
   const chip = (container, attr, value) => {
     $$(`${container} .chip`).forEach((c) => c.classList.toggle("active", c.dataset[attr] === value));
   };

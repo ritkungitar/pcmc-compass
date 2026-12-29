@@ -2,29 +2,36 @@
 /**
  * PCMC Compass — seed script for the Supabase `colleges` table.
  *
- * Step 1: Upsert all curated colleges from site/colleges.json with is_curated = true.
+ * Step 1: Upsert all 138 curated colleges from site/colleges.json with is_curated = true.
  *         The original record is stored in `meta` exactly as it is.
- * Step 2 (optional): Read a local JSON or CSV file of extra colleges
- *         (e.g. an AICTE-sourced snapshot), keep engineering/technical rows only,
- *         and insert them in batches of 500 with is_curated = false and null fees
- *         when the source has no fee data.
+ * Step 2 (optional): Add engineering/technical colleges from:
+ *         --source api     AICTE-sourced Indian Colleges dataset
+ *                          (https://indian-colleges-list.vercel.app/api/institutions), fetched
+ *                          state by state so every row gets the correct state.
+ *         --extra <file>   a local JSON/CSV snapshot of the same kind of data.
+ *         Rows are deduplicated against the curated 138 and each other, written in
+ *         batches of 500 with retries, and saved with is_curated = false.
+ *
+ * Secrets: reads SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from the shell or from a
+ * local `.env` file in the project root. The service role key is a secret. Never put
+ * it in website files.
  *
  * Usage:
- *   SUPABASE_URL="https://<project>.supabase.co" \
- *   SUPABASE_SERVICE_ROLE_KEY="<service-role-key>" \
- *   node scripts/seed-colleges.mjs
+ *   node scripts/seed-colleges.mjs --source api
+ *   node scripts/seed-colleges.mjs --extra local-snapshot.json
+ *   node scripts/seed-colleges.mjs --dry-run --source api
  *
  * Options:
- *   --curated <file>   path to curated JSON (default: site/colleges.json)
- *   --extra <file>     optional .json or .csv of extra colleges
+ *   --curated <file>   curated JSON (default: site/colleges.json)
+ *   --extra <file>     local .json or .csv of extra colleges
+ *   --source api       fetch the all-India dataset from the public API
+ *   --cache <file>     cache file for the fetched dataset (default: .cache/aicte-institutions.json)
+ *   --refresh          ignore the cache and download again
  *   --dry-run          build and print the rows, do not write to Supabase
- *   --batch <n>        batch size for extra rows (default 500)
- *
- * The service role key is a secret. Never put it in the website files.
- * It is only needed for this script, not for the browser.
+ *   --batch <n>        batch size (default 500)
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,11 +45,37 @@ const opt = (name, fallback) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : fallback;
 };
 
+/* ---------- load .env (never printed) ---------- */
+
+function loadEnvFile() {
+  const envPath = resolve(ROOT, ".env");
+  if (!existsSync(envPath)) return;
+  const text = readFileSync(envPath, "utf8");
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq < 1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    let value = trimmed.slice(eq + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    if (process.env[key] == null) process.env[key] = value;
+  }
+}
+loadEnvFile();
+
 const DRY_RUN = flag("--dry-run");
 const BATCH = Math.max(1, Number(opt("--batch", "500")) || 500);
 const CURATED_FILE = resolve(ROOT, opt("--curated", "site/colleges.json"));
 const EXTRA_FILE = opt("--extra", "");
+const USE_API = opt("--source", "") === "api";
+const CACHE_FILE = resolve(ROOT, opt("--cache", ".cache/aicte-institutions.json"));
 const TABLE = "colleges";
+const API_BASE = "https://indian-colleges-list.vercel.app";
+const PAGE_RETRIES = 3;
+const BATCH_RETRIES = 3;
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
@@ -50,7 +83,7 @@ const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").
 if (!DRY_RUN) {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.");
-    console.error("Set both in the shell before running, or use --dry-run to test.");
+    console.error("Set both in the shell or in a .env file in the project root, or use --dry-run.");
     process.exit(1);
   }
   if (SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_publishable_")) {
@@ -59,7 +92,9 @@ if (!DRY_RUN) {
   }
 }
 
-/* ---------- helpers ---------- */
+/* ---------- small helpers ---------- */
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const slugify = (text) =>
   String(text || "")
@@ -68,6 +103,27 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 90);
+
+const normName = (text) =>
+  String(text || "")
+    .toLowerCase()
+    .replace(/\b(the|of|and|for)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, "")
+    .trim();
+
+function titleCase(text) {
+  const small = new Set(["of", "and", "for", "the", "at", "in", "on", "to"]);
+  return String(text || "")
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word, i) => {
+      if (/^[a-z]\.([a-z]\.)+$/.test(word)) return word.toUpperCase(); // b.r. -> B.R.
+      if (i > 0 && small.has(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" ");
+}
 
 const toRupees = (lakhValue) => {
   const n = Number(lakhValue);
@@ -84,7 +140,7 @@ const splitList = (value) => {
     .filter(Boolean);
 };
 
-/* ---------- curated rows ---------- */
+/* ---------- curated rows (the 138 entries) ---------- */
 
 function curatedRows() {
   if (!existsSync(CURATED_FILE)) {
@@ -119,6 +175,92 @@ function curatedRows() {
       meta: c,
     };
   });
+}
+
+/* ---------- public AICTE-sourced dataset ---------- */
+
+async function fetchJsonWithRetry(url, label) {
+  let lastErr;
+  for (let attempt = 0; attempt < PAGE_RETRIES; attempt++) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45000);
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        headers: { Accept: "application/json", "User-Agent": "PCMCCompassSeed/1.0" },
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      await sleep(1000 * (attempt + 1));
+    }
+  }
+  throw new Error(`${label} failed: ${lastErr?.message || lastErr}`);
+}
+
+async function fetchApiDataset() {
+  if (!flag("--refresh") && existsSync(CACHE_FILE)) {
+    try {
+      const cached = JSON.parse(readFileSync(CACHE_FILE, "utf8"));
+      if (Array.isArray(cached) && cached.length > 0) {
+        console.log(`Using cached dataset: ${cached.length} institutions (${CACHE_FILE}).`);
+        return cached;
+      }
+    } catch {
+      /* ignore broken cache and fetch again */
+    }
+  }
+
+  console.log("Fetching state list from indian-colleges-list.vercel.app …");
+  let states = [];
+  try {
+    const payload = await fetchJsonWithRetry(`${API_BASE}/api/institutions/states`, "state list");
+    states = payload.states || [];
+  } catch (err) {
+    console.warn(err.message);
+  }
+
+  const records = [];
+  if (states.length > 0) {
+    for (let i = 0; i < states.length; i++) {
+      const st = states[i];
+      process.stdout.write(`  [${i + 1}/${states.length}] ${st.name} … `);
+      try {
+        const payload = await fetchJsonWithRetry(
+          `${API_BASE}/api/institutions/states/${encodeURIComponent(st.slug)}`,
+          `state ${st.name}`
+        );
+        const list = Array.isArray(payload.data) ? payload.data : [];
+        for (const rec of list) records.push({ ...rec, state: rec.state || payload.state || st.name });
+        console.log(`${list.length} rows`);
+      } catch (err) {
+        console.log(`skipped (${err.message})`);
+      }
+      await sleep(120);
+    }
+  }
+
+  if (records.length === 0) {
+    console.log("State-by-state fetch returned nothing. Trying the single all-India endpoint …");
+    const payload = await fetchJsonWithRetry(`${API_BASE}/api/institutions`, "all-India dataset");
+    for (const rec of Array.isArray(payload.data) ? payload.data : []) records.push(rec);
+    console.log(`Fetched ${records.length} rows from the single endpoint.`);
+  } else {
+    console.log(`Fetched ${records.length} rows across ${states.length} states/UTs.`);
+  }
+
+  if (records.length > 0) {
+    try {
+      mkdirSync(dirname(CACHE_FILE), { recursive: true });
+      writeFileSync(CACHE_FILE, JSON.stringify(records));
+      console.log(`Saved dataset cache: ${CACHE_FILE}`);
+    } catch {
+      /* cache is optional */
+    }
+  }
+  return records;
 }
 
 /* ---------- extra (AICTE / Kaggle style) rows ---------- */
@@ -183,29 +325,101 @@ function parseFee(value) {
   if (!Number.isFinite(n)) return null;
   if (/lakh|lac/i.test(text)) n *= 100000;
   else if (/\bk\b/i.test(text)) n *= 1000;
-  // Treat very small numbers as lakh (some datasets store fee in lakhs).
   if (n > 0 && n < 100) n *= 100000;
   return Math.round(n);
 }
 
 function guessType(row, name) {
-  const combined = [
-    row.type,
-    row.ownership,
-    row.management,
-    row.category,
-    row.college_type,
-    name,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  if (/private|self[- ]?financ|deemed|trust|society/.test(combined)) return "Private";
-  if (/government|govt|public|state|central|municipal/.test(combined)) return "Government";
+  const raw = String(row.institution_type || row.type || row.ownership || row.management || row.college_type || "").toLowerCase();
+  const combined = [raw, row.category, name].filter(Boolean).join(" ").toLowerCase();
+  if (/private|self[- ]?financ|deemed.*pvt|state private/.test(combined)) return "Private";
+  if (raw) {
+    if (/government|govt|university|public|central/.test(raw)) return "Government";
+  }
+  if (/^government|^govt/.test(String(name || "").toLowerCase())) return "Government";
   return row.type || null;
 }
 
-function extraRows(file) {
+function isEngineeringRecord(rec) {
+  const programmes = Array.isArray(rec.programmes) ? rec.programmes : [];
+  if (programmes.length) {
+    return programmes.some((p) => ENGINEERING_RE.test(String(p?.programme || "")));
+  }
+  const blob = [
+    rec.institute_name || rec.name,
+    rec.type,
+    rec.ownership,
+    rec.college_type,
+    rec.category,
+    rec.courses,
+    rec.stream,
+    rec.degree,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return ENGINEERING_RE.test(String(blob));
+}
+
+function recordToRow(rec, stateNameFromPayload) {
+  const name = first(rec, ["name", "college_name", "college", "institute_name", "institution_name"]);
+  if (!name) return null;
+  if (!isEngineeringRecord(rec)) return null;
+
+  const rawState = first(rec, ["state", "state_name"]) || stateNameFromPayload;
+  const city = first(rec, ["city", "district", "location"]);
+  const district = first(rec, ["district", "city"]);
+  const fee =
+    parseFee(first(rec, ["annual_fee", "fee", "fees", "tuition_fee", "annual_fee_min", "course_fee"])) ??
+    parseFee(first(rec, ["fee_min", "min_fee"]));
+  const feeMax = parseFee(first(rec, ["annual_fee_max", "fee_max", "max_fee"])) ?? fee;
+
+  const cleanName = /[a-z]/.test(String(name)) ? String(name) : titleCase(name);
+  const cleanCity = city ? titleCase(String(city)) : null;
+  const cleanDistrict = district ? titleCase(String(district)) : null;
+  const cleanState = rawState ? titleCase(String(rawState)) : null;
+
+  const baseSlug = slugify(cleanName) || "college";
+  const placeSlug = slugify([cleanCity, cleanState].filter(Boolean).join("-"));
+  const aicteId = first(rec, ["aicte_id", "id", "slug"]);
+  const slug = [baseSlug, placeSlug, aicteId ? slugify(String(aicteId)) : ""].filter(Boolean).join("-").slice(0, 120);
+
+  // Compact meta: keep useful references, do not store huge programme course arrays.
+  const programmeNames = Array.isArray(rec.programmes)
+    ? [...new Set(rec.programmes.map((p) => String(p?.programme || "").trim()).filter(Boolean))]
+    : [];
+  const meta = {
+    source: Array.isArray(rec.programmes) || rec.aicte_id ? "aicte" : "extra",
+    aicte_id: rec.aicte_id ?? null,
+    address: rec.address ?? null,
+    institution_type: rec.institution_type ?? rec.type ?? null,
+    women: rec.women ?? null,
+    minority: rec.minority ?? null,
+    university: rec.university ?? null,
+    programmes: programmeNames,
+  };
+
+  return {
+    slug,
+    name: cleanName,
+    city: cleanCity,
+    district: cleanDistrict,
+    state: cleanState,
+    type: guessType(rec, String(name)),
+    exam_accepted: splitList(first(rec, ["exam_accepted", "exams", "entrance_exam", "entrance_exams"])),
+    status: "check_official",
+    annual_fee_min: fee,
+    annual_fee_max: feeMax,
+    hostel_fee_est: parseFee(first(rec, ["hostel_fee", "hostel_fee_est", "hostel"])),
+    category_support: [],
+    tfw_available: false,
+    scholarship_friendly: false,
+    official_url: first(rec, ["official_url", "website", "url", "link"]),
+    is_curated: false,
+    meta,
+  };
+}
+
+function extraRowsFromFile(file) {
   const abs = resolve(ROOT, file);
   if (!existsSync(abs)) {
     console.error(`Extra file not found: ${abs}`);
@@ -217,63 +431,56 @@ function extraRows(file) {
     records = parseCsv(text);
   } else {
     const parsed = JSON.parse(text);
-    records = Array.isArray(parsed) ? parsed : parsed.colleges || parsed.data || [];
+    records = Array.isArray(parsed) ? parsed : parsed.data || parsed.colleges || [];
   }
   const rows = [];
-  let skipped = 0;
-  const seen = new Set();
   for (const rec of records) {
     if (!rec || typeof rec !== "object") continue;
-    const name = first(rec, ["name", "college_name", "college", "institute_name", "institution_name"]);
-    if (!name) {
-      skipped++;
-      continue;
-    }
-    const searchBlob = [
-      name,
-      first(rec, ["type", "ownership", "college_type", "category", "courses", "stream", "degree"]),
-    ]
-      .filter(Boolean)
-      .join(" ");
-    if (!ENGINEERING_RE.test(String(searchBlob))) {
-      skipped++;
-      continue;
-    }
-    const city = first(rec, ["city", "district", "location"]);
-    const state = first(rec, ["state", "state_name"]);
-    const district = first(rec, ["district", "city"]);
-    const fee =
-      parseFee(first(rec, ["annual_fee", "fee", "fees", "tuition_fee", "annual_fee_min", "course_fee"])) ??
-      parseFee(first(rec, ["fee_min", "min_fee"]));
-    const feeMax =
-      parseFee(first(rec, ["annual_fee_max", "fee_max", "max_fee"])) ?? fee;
-    const slug = slugify(first(rec, ["slug", "id"]) || `${name}-${city || ""}-${state || ""}`);
-    if (!slug || seen.has(slug)) {
-      skipped++;
-      continue;
-    }
-    seen.add(slug);
-    rows.push({
-      slug,
-      name: String(name),
-      city: city ? String(city) : null,
-      district: district ? String(district) : null,
-      state: state ? String(state) : null,
-      type: guessType(rec, String(name)),
-      exam_accepted: splitList(first(rec, ["exam_accepted", "exams", "entrance_exam", "entrance_exams"])),
-      status: "check_official",
-      annual_fee_min: fee,
-      annual_fee_max: feeMax,
-      hostel_fee_est: parseFee(first(rec, ["hostel_fee", "hostel_fee_est", "hostel"])),
-      category_support: [],
-      tfw_available: false,
-      scholarship_friendly: false,
-      official_url: first(rec, ["official_url", "website", "url", "link"]),
-      is_curated: false,
-      meta: rec,
-    });
+    const row = recordToRow(rec);
+    if (row) rows.push(row);
   }
-  console.log(`Extra file: ${rows.length} engineering rows kept, ${skipped} rows skipped.`);
+  return rows;
+}
+
+/* ---------- dedupe + clean extra rows ---------- */
+
+function buildExtraRows(records, sourceLabel) {
+  const curated = curatedRows();
+  const curatedSlugs = new Set(curated.map((r) => r.slug));
+  const curatedNames = new Set(curated.map((r) => `${normName(r.name)}|${normName(r.state || "")}`));
+
+  const seenSlugs = new Set(curatedSlugs);
+  const rows = [];
+  let skipped = 0;
+  let duplicate = 0;
+
+  for (const rec of records) {
+    if (!rec || typeof rec !== "object") {
+      skipped++;
+      continue;
+    }
+    const row = recordToRow(rec, rec.state);
+    if (!row) {
+      skipped++;
+      continue;
+    }
+    // Deduplicate against the curated 138 by normalized name + state, or by slug.
+    const key = `${normName(row.name)}|${normName(row.state || "")}`;
+    if (curatedNames.has(key) || curatedSlugs.has(row.slug)) {
+      duplicate++;
+      continue;
+    }
+    if (seenSlugs.has(row.slug)) {
+      // Same college listed again (same name/place). Skip the repeat.
+      duplicate++;
+      continue;
+    }
+    seenSlugs.add(row.slug);
+    rows.push(row);
+  }
+  console.log(
+    `${sourceLabel}: ${rows.length} engineering/technical rows kept, ${duplicate} duplicates skipped, ${skipped} non-engineering/invalid skipped.`
+  );
   return rows;
 }
 
@@ -295,28 +502,54 @@ function authHeaders() {
 
 async function upsertBatch(rows, label) {
   const url = `${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=slug`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify(rows),
-  });
-  if (!res.ok) {
-    const body = await res.text();
-    let hint = "";
-    if (res.status === 401 || /invalid api key/i.test(body)) {
-      hint =
-        " Hint: paste the full secret key (sb_secret_... or legacy service_role JWT) from the same project as SUPABASE_URL. Do not use the publishable key.";
+  let lastErr;
+  for (let attempt = 0; attempt < BATCH_RETRIES; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify(rows),
+      });
+      if (res.ok) return;
+      const body = await res.text();
+      if (res.status === 401) {
+        throw new Error(
+          `${label} failed (401): ${body.slice(0, 300)}. Hint: use the secret key (sb_secret_... or legacy service_role) from the same project as SUPABASE_URL.`
+        );
+      }
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = new Error(`${label} failed (${res.status}): ${body.slice(0, 200)}`);
+        await sleep(1500 * (attempt + 1));
+        continue;
+      }
+      throw new Error(`${label} failed (${res.status}): ${body.slice(0, 300)}`);
+    } catch (err) {
+      if (String(err.message).includes("(401)")) throw err;
+      lastErr = err;
+      await sleep(1500 * (attempt + 1));
     }
-    throw new Error(`${label} failed (${res.status}): ${body.slice(0, 400)}${hint}`);
   }
+  throw lastErr;
 }
 
 async function writeAll(rows, label) {
   for (let i = 0; i < rows.length; i += BATCH) {
     const batch = rows.slice(i, i + BATCH);
-    await upsertBatch(batch, `${label} batch ${i / BATCH + 1}`);
+    await upsertBatch(batch, `${label} batch ${Math.floor(i / BATCH) + 1}`);
     console.log(`${label}: wrote ${Math.min(i + BATCH, rows.length)} / ${rows.length}`);
+    if (i + BATCH < rows.length) await sleep(200);
   }
+}
+
+async function countTable(filter = "") {
+  const url = `${SUPABASE_URL}/rest/v1/${TABLE}?select=id${filter ? "&" + filter : ""}`;
+  const res = await fetch(url, {
+    method: "HEAD",
+    headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Prefer: "count=exact" },
+  });
+  const range = res.headers.get("content-range") || "";
+  const total = Number(range.split("/").pop());
+  return Number.isFinite(total) ? total : null;
 }
 
 /* ---------- main ---------- */
@@ -324,23 +557,33 @@ async function writeAll(rows, label) {
 async function main() {
   const curated = curatedRows();
   console.log(`Curated rows: ${curated.length}`);
-  const extras = EXTRA_FILE ? extraRows(EXTRA_FILE) : [];
-  console.log(`Extra rows: ${extras.length}`);
+
+  let extras = [];
+  if (USE_API) {
+    const records = await fetchApiDataset();
+    extras = buildExtraRows(records, "AICTE dataset");
+  }
+  if (EXTRA_FILE) {
+    const fileRows = extraRowsFromFile(EXTRA_FILE);
+    console.log(`Extra file: ${fileRows.length} engineering rows kept.`);
+    extras = extras.concat(fileRows);
+  }
 
   if (DRY_RUN) {
-    console.log("Dry run. Sample curated row:");
-    console.log(JSON.stringify(curated[0], null, 2).slice(0, 900));
-    if (extras.length) {
-      console.log("Sample extra row:");
-      console.log(JSON.stringify(extras[0], null, 2).slice(0, 900));
-    }
-    console.log(`Would upsert ${curated.length + extras.length} rows to ${SUPABASE_URL || "<SUPABASE_URL>"}/${TABLE}.`);
+    console.log(`Dry run: ${curated.length} curated + ${extras.length} extra = ${curated.length + extras.length} rows would be written.`);
+    if (curated[0]) console.log("Sample curated row:\n" + JSON.stringify(curated[0], null, 2).slice(0, 700));
+    if (extras[0]) console.log("Sample extra row:\n" + JSON.stringify(extras[0], null, 2).slice(0, 700));
     return;
   }
 
   await writeAll(curated, "Curated");
   if (extras.length) await writeAll(extras, "Extra");
+
+  const total = await countTable();
+  const curatedCount = await countTable("is_curated=eq.true");
+  const importedCount = await countTable("is_curated=eq.false");
   console.log(`Done. Upserted ${curated.length} curated and ${extras.length} extra rows.`);
+  console.log(`Colleges table now has: total=${total ?? "?"} (curated=${curatedCount ?? "?"}, imported=${importedCount ?? "?"}).`);
 }
 
 main().catch((err) => {
