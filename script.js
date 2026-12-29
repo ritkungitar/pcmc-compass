@@ -14,7 +14,7 @@ import {
    ============================================================ */
 const SUPABASE_URL = "https://dwpafsdjzfbereljsgon.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Rbfr0nBG3M7UgIs5WjyhDw_U3TZq86u";
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+const WEB3FORMS_ACCESS_KEY = "4875bfa8-7378-401b-87f2-1369c09d7c96";
 
 const FEEDBACK_TO_EMAIL = "ritvikkunjur@gmail.com";
 const SAVED_KEY = "pcmc-compass-saved";
