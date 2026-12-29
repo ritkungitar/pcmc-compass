@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -229,6 +229,7 @@
         <a class="home-link" href="guides/#guide-2" data-i18n="guideLink3">TFW explained</a>
         <a class="home-link" href="guides/#branches" data-i18n="guideLink4">Which branch to pick?</a>
         <a class="home-link" href="news/" data-i18n="guideLink5">Exam news &amp; circulars</a>
+        <a class="home-link" href="states/" data-i18n="guideLinkStates">Colleges by state</a>
         <a class="home-link home-link-all" href="guides/" data-i18n="guideLinkAll">All guides &amp; branch careers →</a>
       </div>
     </section>
@@ -550,6 +551,11 @@
           </p>
         </div>
         <div class="saved-note" id="saved-sync-note" hidden></div>
+        <div class="saved-tools" id="saved-tools" hidden>
+          <button class="btn btn-ghost btn-sm" id="saved-copy" type="button" data-i18n="savedCopy">Copy shortlist</button>
+          <button class="btn btn-ghost btn-sm" id="saved-csv" type="button" data-i18n="savedCsv">Download CSV</button>
+          <button class="btn btn-ghost btn-sm" id="saved-print" type="button" data-i18n="savedPrint">Print / save PDF</button>
+        </div>
         <div class="saved-grid" id="saved-list"></div>
         <div class="empty-state" id="saved-empty" hidden>
           <div class="empty-icon" aria-hidden="true">
@@ -624,6 +630,7 @@
           <a href="methodology/" data-i18n="footerMethodology">How we get our data</a>
           <a href="guides/" data-i18n="footerGuides">Guides &amp; branch careers</a>
           <a href="news/" data-i18n="footerNews">Exam news &amp; circulars</a>
+          <a href="states/" data-i18n="footerStates">Colleges by state</a>
         </div>
         <p class="small muted" data-i18n="footerDisclaimer">Always verify final dates and fees on official sites.</p>
         <p class="small muted" data-i18n="footerLangNote">Available in English and हिन्दी.</p>
@@ -852,8 +859,9 @@
     </div>
   </div>
 
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
   <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
-  <script type="module" src="script.js?v=8"></script>
+  <script type="module" src="script.js?v=9"></script>
 </body>
 </html>

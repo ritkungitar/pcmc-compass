@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "generated": "2026-12-29",
+    "total": 5981,
+    "states": 36,
+    "source": "AICTE approved institutes dataset (Oct 2025) and curated list"
+  },
+  "states": [
+    {
+      "state": "Andaman and Nicobar Islands",
+      "total": 2,
+      "government": 2,
+      "checked": 0
+    },
+    {
+      "state": "Andhra Pradesh",
+      "total": 411,
+      "government": 123,
+      "checked": 6
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "total": 11,
+      "government": 11,
+      "checked": 1
+    },
+    {
+      "state": "Assam",
+      "total": 55,
+      "government": 49,
+      "checked": 6
+    },
+    {
+      "state": "Bihar",
+      "total": 189,
+      "government": 96,
+      "checked": 4
+    },
+    {
+      "state": "Chandigarh",
+      "total": 12,
+      "government": 10,
+      "checked": 1
+    },
+    {
+      "state": "Chhattisgarh",
+      "total": 89,
+      "government": 56,
+      "checked": 3
+    },
+    {
+      "state": "Dadra and Nagar Haveli",
+      "total": 1,
+      "government": 1,
+      "checked": 0
+    },
+    {
+      "state": "Daman and Diu",
+      "total": 3,
+      "government": 3,
+      "checked": 0
+    },
+    {
+      "state": "Delhi",
+      "total": 32,
+      "government": 16,
+      "checked": 5
+    },
+    {
+      "state": "Goa",
+      "total": 13,
+      "government": 7,
+      "checked": 2
+    },
+    {
+      "state": "Gujarat",
+      "total": 210,
+      "government": 62,
+      "checked": 5
+    },
+    {
+      "state": "Haryana",
+      "total": 201,
+      "government": 75,
+      "checked": 4
+    },
+    {
+      "state": "Himachal Pradesh",
+      "total": 44,
+      "government": 30,
+      "checked": 4
+    },
+    {
+      "state": "Jammu & Kashmir",
+      "total": 2,
+      "government": 2,
+      "checked": 2
+    },
+    {
+      "state": "Jammu and Kashmir",
+      "total": 44,
+      "government": 35,
+      "checked": 0
+    },
+    {
+      "state": "Jharkhand",
+      "total": 86,
+      "government": 38,
+      "checked": 3
+    },
+    {
+      "state": "Karnataka",
+      "total": 535,
+      "government": 228,
+      "checked": 16
+    },
+    {
+      "state": "Kerala",
+      "total": 248,
+      "government": 125,
+      "checked": 5
+    },
+    {
+      "state": "Madhya Pradesh",
+      "total": 277,
+      "government": 110,
+      "checked": 5
+    },
+    {
+      "state": "Maharashtra",
+      "total": 703,
+      "government": 101,
+      "checked": 9
+    },
+    {
+      "state": "Manipur",
+      "total": 5,
+      "government": 5,
+      "checked": 1
+    },
+    {
+      "state": "Meghalaya",
+      "total": 7,
+      "government": 6,
+      "checked": 1
+    },
+    {
+      "state": "Mizoram",
+      "total": 5,
+      "government": 5,
+      "checked": 1
+    },
+    {
+      "state": "Nagaland",
+      "total": 11,
+      "government": 10,
+      "checked": 0
+    },
+    {
+      "state": "Odisha",
+      "total": 233,
+      "government": 55,
+      "checked": 6
+    },
+    {
+      "state": "Puducherry",
+      "total": 20,
+      "government": 9,
+      "checked": 0
+    },
+    {
+      "state": "Punjab",
+      "total": 158,
+      "government": 49,
+      "checked": 7
+    },
+    {
+      "state": "Rajasthan",
+      "total": 225,
+      "government": 90,
+      "checked": 6
+    },
+    {
+      "state": "Sikkim",
+      "total": 4,
+      "government": 3,
+      "checked": 0
+    },
+    {
+      "state": "Tamil Nadu",
+      "total": 900,
+      "government": 145,
+      "checked": 11
+    },
+    {
+      "state": "Telangana",
+      "total": 275,
+      "government": 80,
+      "checked": 6
+    },
+    {
+      "state": "Tripura",
+      "total": 13,
+      "government": 11,
+      "checked": 1
+    },
+    {
+      "state": "Uttar Pradesh",
+      "total": 608,
+      "government": 256,
+      "checked": 9
+    },
+    {
+      "state": "Uttarakhand",
+      "total": 118,
+      "government": 88,
+      "checked": 2
+    },
+    {
+      "state": "West Bengal",
+      "total": 231,
+      "government": 112,
+      "checked": 6
+    }
+  ]
+}

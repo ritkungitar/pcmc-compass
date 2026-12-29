@@ -7,8 +7,8 @@ import {
   toDay,
   dayOf,
   diffDays,
-} from "./status.js?v=5";
-import { translate } from "./i18n.js?v=5";
+} from "./status.js?v=9";
+import { translate } from "./i18n.js?v=9";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -55,6 +55,8 @@ const state = {
   scholarshipOnly: false,
   remoteColleges: { active: false, rows: [], total: 0, loading: false, disabled: false },
   saved: { exam: [], college: [], stream: [], course: [] },
+  savedHydrated: [],
+  savedHydrateTried: new Set(),
   user: null,
   profile: null,
   userProfile: null,
@@ -1988,7 +1990,7 @@ function savedItemMeta(type, id) {
     };
   }
   if (type === "college") {
-    const c = findCollege(id);
+    const c = findCollege(id) || state.savedHydrated.find((x) => String(x.id) === String(id));
     if (!c) return null;
     return {
       type,
@@ -2041,6 +2043,8 @@ function renderSaved() {
       if (meta) items.push(meta);
     }
   }
+  const toolsEl = $("#saved-tools");
+  if (toolsEl) toolsEl.hidden = items.length === 0;
   const noteEl = $("#saved-sync-note");
   if (noteEl) {
     if (state.user) {
@@ -2092,6 +2096,162 @@ function renderSaved() {
   });
   updateSavedBadge();
   revealVisible();
+  hydrateSavedColleges().then((changed) => {
+    if (changed) renderSaved();
+  });
+}
+
+// Saved AICTE colleges can be on any directory page. Fetch the ones that are not loaded yet.
+async function hydrateSavedColleges() {
+  const savedIds = state.saved.college || [];
+  if (!savedIds.length) return false;
+  const missing = savedIds.filter(
+    (id) =>
+      !findCollege(id) &&
+      !state.savedHydrated.some((c) => String(c.id) === String(id)) &&
+      !state.savedHydrateTried.has(String(id))
+  );
+  if (!missing.length) return false;
+  let waited = 0;
+  while (!state.supabase && !state.remoteColleges.disabled && waited < 6000) {
+    await new Promise((r) => setTimeout(r, 250));
+    waited += 250;
+  }
+  missing.forEach((id) => state.savedHydrateTried.add(String(id)));
+  if (!state.supabase || state.remoteColleges.disabled) return false;
+  try {
+    const { data } = await state.supabase.from("colleges").select(COLLEGE_COLUMNS).in("slug", missing);
+    const rows = data || [];
+    if (!rows.length) return false;
+    const known = new Set(state.savedHydrated.map((c) => String(c.id)));
+    for (const row of rows) {
+      const c = collegeFromRow(row);
+      if (c && !known.has(String(c.id))) state.savedHydrated.push(c);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* ---------- Shortlist export (copy, CSV, print) ---------- */
+
+function savedExportRows() {
+  const rows = [];
+  for (const type of Object.keys(state.saved)) {
+    for (const id of state.saved[type]) {
+      const meta = savedItemMeta(type, id);
+      if (meta) rows.push(meta);
+    }
+  }
+  return rows;
+}
+
+function sharedCollegeUrl(id) {
+  return `${location.origin}${location.pathname}${location.search}#college-${encodeURIComponent(id)}`;
+}
+
+function shortlistText(rows) {
+  const lines = [`${t("savedPrintTitle")} (${rows.length})`, ""];
+  for (const m of rows) {
+    lines.push(`- [${m.badge}] ${m.title}`);
+    lines.push(`  ${m.sub}`);
+    if (m.link) lines.push(`  Official: ${m.link}`);
+    if (m.type === "college") lines.push(`  ${sharedCollegeUrl(m.id)}`);
+  }
+  lines.push("", t("savedPrintNote"));
+  return lines.join("\n");
+}
+
+function csvCell(value) {
+  return `"${String(value ?? "").replace(/"/g, '""')}"`;
+}
+
+function shortlistCsv(rows) {
+  const head = ["Type", "Title", "Details", "Badge", "Official link", "Compass link"];
+  const lines = [head.map(csvCell).join(",")];
+  for (const m of rows) {
+    lines.push(
+      [m.type, m.title, m.sub, m.badge, m.link || "", m.type === "college" ? sharedCollegeUrl(m.id) : ""]
+        .map(csvCell)
+        .join(",")
+    );
+  }
+  return "\uFEFF" + lines.join("\r\n");
+}
+
+function copyTextFallback(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function buildPrintSheet(rows) {
+  const el = $("#print-sheet");
+  if (!el) return;
+  const items = rows
+    .map((m) => {
+      const link = m.link ? `<p>Official site: ${esc(m.link)}</p>` : "";
+      const share = m.type === "college" ? `<p>Compass link: ${esc(sharedCollegeUrl(m.id))}</p>` : "";
+      return `<div class="print-item"><h2>${esc(m.title)}</h2><p>${esc(m.sub)}</p>${link}${share}</div>`;
+    })
+    .join("");
+  el.innerHTML = `<h1>${esc(t("savedPrintTitle"))}</h1><p>${rows.length} · ${esc(t("savedPrintNote"))}</p>${items}`;
+}
+
+function setupSavedTools() {
+  const copyBtn = $("#saved-copy");
+  const csvBtn = $("#saved-csv");
+  const printBtn = $("#saved-print");
+  copyBtn?.addEventListener("click", async () => {
+    const text = shortlistText(savedExportRows());
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      /* try the old way below */
+    }
+    if (!copied) copied = copyTextFallback(text);
+    toast(copied ? t("savedCopied") : `${t("savedCopyFail")}\n${text}`, copied ? "success" : "info");
+  });
+  csvBtn?.addEventListener("click", () => {
+    const rows = savedExportRows();
+    if (!rows.length) return;
+    try {
+      const blob = new Blob([shortlistCsv(rows)], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pcmc-compass-shortlist.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast(t("savedCsvDone"), "success");
+    } catch {
+      toast(t("savedCopyFail"), "error");
+    }
+  });
+  printBtn?.addEventListener("click", () => {
+    const rows = savedExportRows();
+    if (!rows.length) return;
+    buildPrintSheet(rows);
+    window.print();
+  });
 }
 
 function wireBookmarks(root) {
@@ -3235,10 +3395,44 @@ async function init() {
     };
     setTimeout(reveal, 400);
   }
+  // Deep link from /states/: /#state-<State name> opens the directory with that state filter.
+  async function openStateFromHash() {
+    const m = /^#state-(.+)$/.exec(location.hash || "");
+    if (!m) return;
+    let name = m[1];
+    try {
+      name = decodeURIComponent(name);
+    } catch {
+      /* keep raw */
+    }
+    name = name.trim();
+    if (!name) return;
+    activateTab("colleges", { updateHash: false, scroll: false });
+    resetCollegeFilters({ render: false });
+    const stateSel = $("#college-state");
+    if (stateSel) {
+      const has = [...stateSel.options].some((o) => o.value === name);
+      if (!has) {
+        const o = document.createElement("option");
+        o.value = name;
+        o.textContent = name;
+        stateSel.appendChild(o);
+      }
+      stateSel.value = name;
+    }
+    state.collegeState = name;
+    const heading = $("#college-heading");
+    if (heading) heading.textContent = `Colleges in ${name}`;
+    refreshColleges();
+    const wrap = $(".tabs-wrap");
+    if (wrap) setTimeout(() => wrap.scrollIntoView({ block: "start" }), 350);
+  }
   window.addEventListener("hashchange", () => {
     if (/^#college-/.test(location.hash || "")) openCollegeFromHash();
+    else if (/^#state-/.test(location.hash || "")) openStateFromHash();
   });
   openCollegeFromHash();
+  openStateFromHash();
 
   // Homepage CTAs: jump straight into the full colleges directory.
   $$("[data-explore]").forEach((el) => {
@@ -3367,6 +3561,7 @@ async function init() {
   });
   $("#college-reset").addEventListener("click", () => resetCollegeFilters());
   $("#ics-all").addEventListener("click", () => downloadIcs(state.exams, "pcmc-exam-dates.ics"));
+  setupSavedTools();
 
   // Apply the saved language and reveal elements that are already on screen.
   applyLanguage();

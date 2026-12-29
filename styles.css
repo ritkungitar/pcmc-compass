@@ -1528,6 +1528,47 @@ html[data-theme="dark"] .chip.active {
 
 /* ---------- Saved tab ---------- */
 
+.saved-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body > *:not(.print-sheet) {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block !important;
+    padding: 0;
+    color: #111;
+    background: #fff;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+  .print-sheet h1 {
+    font-size: 18pt;
+    margin: 0 0 4pt;
+  }
+  .print-sheet .print-item {
+    border-top: 1px solid #bbb;
+    padding: 8pt 0;
+    break-inside: avoid;
+  }
+  .print-sheet .print-item h2 {
+    font-size: 13pt;
+    margin: 0 0 2pt;
+  }
+  .print-sheet p {
+    margin: 0 0 2pt;
+  }
+}
+
 .saved-note {
   display: inline-flex;
   align-items: center;

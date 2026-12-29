@@ -16,7 +16,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=8" />
+  <link rel="stylesheet" href="../styles.css?v=9" />
   <style>
     .util-wrap { width: min(900px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
     .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
@@ -39,6 +39,9 @@
     .branch-card dt { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .branch-card dd { margin: 0 0 4px; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
     .note-strip { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .guide-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .guide-nav a { font-size: 0.82rem; line-height: 1.2; padding: 7px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-2); text-decoration: none; background: var(--surface); }
+    .guide-nav a:hover, .guide-nav a:focus-visible { border-color: var(--brand); color: var(--brand); }
     @media (max-width: 640px) { .util-wrap { width: calc(100% - 24px); } }
   </style>
 </head>
@@ -63,6 +66,7 @@
 
     <section aria-labelledby="guides-title">
       <h2 id="guides-title" data-t="guidesTitle">Admission guides</h2>
+      <nav class="guide-nav" id="guide-nav" aria-label="Guide list"></nav>
       <div class="guide-list" id="guide-list"></div>
     </section>
 
@@ -298,6 +302,123 @@
           tip: "फ़ीस हर साल बदलती है और ब्रांच के हिसाब से अलग हो सकती है। पैसे भरने से पहले आधिकारिक फ़ीस नोटिफ़िकेशन ज़रूर खोलें।",
         },
       },
+      {
+        en: {
+          title: "State counselling: how to register",
+          steps: [
+            "Find the one counselling body for your home state (for example KEA for KCET, State CET Cell for MHT-CET, TNEA, WBJEEB, ACPC for GUJCET, CEE Kerala for KEAM).",
+            "Check who can apply in the state quota. Most state seats need a domicile or a Class 12 school certificate from that state.",
+            "Register on the official portal, pay the fee and keep your application number and password safe.",
+            "Upload documents: marksheets, entrance score, category and income certificates, domicile, Aadhaar and photo.",
+            "Fill choices in the order you really want. Add many branch and college pairs, then lock if the portal asks.",
+            "After seat allotment, pay the seat acceptance fee before the last date and report to the college with originals.",
+          ],
+          tip: "Every state has different rules, dates and fees. Always read the current brochure on the official state portal. Do not pay any agent to register for you.",
+        },
+        hi: {
+          title: "राज्य काउंसलिंग: रजिस्ट्रेशन कैसे करें",
+          steps: [
+            "अपने राज्य का काउंसलिंग निकाय पहचानें (जैसे KCET के लिए KEA, MHT-CET के लिए State CET Cell, TNEA, WBJEEB, GUJCET के लिए ACPC, KEAM के लिए CEE Kerala)।",
+            "जाँचें कि राज्य कोटे में कौन आवेदन कर सकता है। ज़्यादातर राज्य सीटों के लिए उसी राज्य का डोमिसाइल या कक्षा 12 का स्कूल प्रमाणपत्र चाहिए।",
+            "आधिकारिक पोर्टल पर रजिस्टर करें, फ़ीस भरें और आवेदन नंबर व पासवर्ड संभाल कर रखें।",
+            "दस्तावेज़ अपलोड करें: मार्कशीट, प्रवेश परीक्षा स्कोर, श्रेणी और आय प्रमाणपत्र, डोमिसाइल, आधार और फ़ोटो।",
+            "चॉइस उसी क्रम में भरें जिस क्रम में आपको सच में चाहिए। कई ब्रांच-कॉलेज जोड़े भरें, फिर पोर्टल कहे तो लॉक करें।",
+            "सीट मिलने पर आख़िरी तारीख से पहले सीट एक्सेप्टेंस फ़ीस भरें और ओरिजिनल दस्तावेज़ों के साथ कॉलेज रिपोर्ट करें।",
+          ],
+          tip: "हर राज्य के नियम, तारीखें और फ़ीस अलग हैं। आधिकारिक राज्य पोर्टल पर मौजूदा ब्रोशर ज़रूर पढ़ें। रजिस्ट्रेशन के लिए किसी एजेंट को पैसे न दें।",
+        },
+      },
+      {
+        en: {
+          title: "Scholarships: NSP and state portals",
+          steps: [
+            "Start with the National Scholarship Portal (scholarships.gov.in). It lists central schemes and many state schemes in one place.",
+            "Check your state scholarship portal too (for example ePASS in Andhra Pradesh and Telangana, MahaDBT in Maharashtra, UP Scholarship, Bihar Post-Matric).",
+            "Keep an income certificate, caste certificate (if any), Aadhaar, bank passbook in the student's name and marksheets ready.",
+            "Apply before the last date and get the form verified by your school, college or district office as the scheme asks.",
+            "Track the status on the portal and report to the college if the money does not arrive.",
+          ],
+          tip: "Scholarship forms are free. Never pay an agent. Dates are usually between August and December, but they change every year — check the official portal.",
+          link: { text: "National Scholarship Portal ↗", url: "https://scholarships.gov.in/" },
+        },
+        hi: {
+          title: "छात्रवृत्ति: NSP और राज्य पोर्टल",
+          steps: [
+            "नेशनल स्कॉलरशिप पोर्टल (scholarships.gov.in) से शुरू करें। यहाँ केंद्र और कई राज्यों की योजनाएँ एक जगह मिलती हैं।",
+            "अपने राज्य का छात्रवृत्ति पोर्टल भी देखें (जैसे आंध्र प्रदेश और तेलंगाना में ePASS, महाराष्ट्र में MahaDBT, UP Scholarship, Bihar Post-Matric)।",
+            "आय प्रमाणपत्र, जाति प्रमाणपत्र (अगर हो), आधार, छात्र के नाम का बैंक पासबुक और मार्कशीट तैयार रखें।",
+            "आख़िरी तारीख से पहले आवेदन करें और योजना के अनुसार स्कूल, कॉलेज या ज़िला ऑफ़िस से फ़ॉर्म वेरिफ़ाई कराएँ।",
+            "पोर्टल पर स्थिति देखते रहें और पैसे न आने पर कॉलेज में बताएँ।",
+          ],
+          tip: "छात्रवृत्ति के फ़ॉर्म मुफ़्त हैं। किसी एजेंट को पैसे न दें। तारीखें आम तौर पर अगस्त से दिसंबर के बीच होती हैं, पर हर साल बदलती हैं — आधिकारिक पोर्टल देखें।",
+          link: { text: "नेशनल स्कॉलरशिप पोर्टल ↗", url: "https://scholarships.gov.in/" },
+        },
+      },
+      {
+        en: {
+          title: "Hostel, mess and total cost",
+          steps: [
+            "Tuition is only one part. Add hostel rent, mess, one-time admission fee, exam fee, books, lab and travel.",
+            "Ask the college for a written fee structure for all 4 years before you pay the first instalment.",
+            "A rough guide: hostel and mess can add about ₹0.75 lakh per year at many colleges. Big cities and private hostels cost more.",
+            "Our 4-year total on each card uses this rough guide. Treat it as an estimate, not the final bill. Turn on “Show 4-yr total cost + ROI” to see it.",
+            "Add up the full 4-year cost and compare it with the reported package. Do not look at the first-year fee alone.",
+            "Ask about TFW, scholarships and instalment options in writing if money is tight.",
+          ],
+          tip: "Hostel seats are often limited. Ask about the hostel deposit and refund rules before you pay.",
+        },
+        hi: {
+          title: "हॉस्टल, मेस और कुल ख़र्च",
+          steps: [
+            "ट्यूशन सिर्फ़ एक हिस्सा है। हॉस्टल किराया, मेस, एक बार की प्रवेश फ़ीस, परीक्षा फ़ीस, किताबें, लैब और आने-जाने का ख़र्च भी जोड़ें।",
+            "पहली किस्त भरने से पहले कॉलेज से पूरे 4 साल की लिखित फ़ीस संरचना माँगें।",
+            "मोटा अंदाज़ा: कई कॉलेजों में हॉस्टल और मेस साल में लगभग ₹0.75 लाख जोड़ते हैं। बड़े शहरों और प्राइवेट हॉस्टल में ज़्यादा लगता है।",
+            "हर कार्ड पर हमारा 4 साल का कुल ख़र्च इसी अंदाज़े से बनता है। इसे अनुमान मानें, अंतिम बिल नहीं। “4 साल का कुल ख़र्च + ROI दिखाएँ” चालू करें।",
+            "पूरे 4 साल का ख़र्च जोड़ें और बताए गए पैकेज से तुलना करें। सिर्फ़ पहले साल की फ़ीस मत देखें।",
+            "पैसे की तंगी हो तो TFW, छात्रवृत्ति और किश्तों के विकल्प लिखित में पूछें।",
+          ],
+          tip: "हॉस्टल सीटें अक्सर सीमित होती हैं। पैसे भरने से पहले हॉस्टल डिपॉज़िट और रिफ़ंड नियम पूछें।",
+        },
+      },
+      {
+        en: {
+          title: "Common admission mistakes to avoid",
+          steps: [
+            "Missing the last date to apply or pay. Put every date in your calendar on day one. The exam timeline on the home page has a calendar button.",
+            "Wrong or missing documents. Check the category, income and domicile certificate format and validity before counselling starts.",
+            "Filling only 2 or 3 choices. Fill many college and branch combinations so you do not lose a seat in later rounds.",
+            "Sharing your application number, password or OTP with anyone. No official body asks for your password.",
+            "Paying an agent for registration, choice filling or a “guaranteed seat”. Official processes are simple, and fees are free or clearly listed.",
+            "Trusting old cutoff lists or social media numbers. Cutoffs change every year. Use them only as a rough guide.",
+          ],
+          tip: "Keep a folder with scanned documents, application numbers, passwords and payment receipts. It saves hours on counselling day.",
+        },
+        hi: {
+          title: "प्रवेश की आम गलतियाँ जो न करें",
+          steps: [
+            "आवेदन या भुगतान की आख़िरी तारीख चूक जाना। पहले ही दिन हर तारीख कैलेंडर में डालें। होम पेज की परीक्षा टाइमलाइन में कैलेंडर बटन है।",
+            "दस्तावेज़ गलत या कम होना। काउंसलिंग शुरू होने से पहले श्रेणी, आय और डोमिसाइल प्रमाणपत्र का फ़ॉर्मेट और वैधता जाँचें।",
+            "सिर्फ़ 2 या 3 चॉइस भरना। कई कॉलेज-ब्रांच जोड़े भरें ताकि आगे के राउंड में सीट न छूटे।",
+            "अपना आवेदन नंबर, पासवर्ड या OTP किसी को बताना। कोई आधिकारिक संस्था पासवर्ड नहीं माँगती।",
+            "रजिस्ट्रेशन, चॉइस फिलिंग या “पक्की सीट” के लिए एजेंट को पैसे देना। आधिकारिक प्रक्रिया आसान है और फ़ीस मुफ़्त या साफ़ लिखी होती है।",
+            "पुरानी कटऑफ लिस्ट या सोशल मीडिया के नंबरों पर भरोसा करना। कटऑफ हर साल बदलती है। इन्हें सिर्फ़ मोटा अंदाज़ा मानें।",
+          ],
+          tip: "स्कैन किए दस्तावेज़, आवेदन नंबर, पासवर्ड और भुगतान की रसीदें एक फ़ोल्डर में रखें। काउंसलिंग के दिन कई घंटे बचेंगे।",
+        },
+      },
+    ];
+
+    const GUIDE_SHORTS = [
+      { en: "JEE Main form", hi: "JEE Main फ़ॉर्म" },
+      { en: "Documents checklist", hi: "दस्तावेज़ सूची" },
+      { en: "TFW explained", hi: "TFW की जानकारी" },
+      { en: "PM-Vidyalaxmi loan", hi: "PM-Vidyalaxmi लोन" },
+      { en: "Choice filling", hi: "चॉइस फिलिंग" },
+      { en: "Fee card", hi: "फ़ीस कार्ड" },
+      { en: "State counselling", hi: "राज्य काउंसलिंग" },
+      { en: "Scholarships", hi: "छात्रवृत्ति" },
+      { en: "Hostel & total cost", hi: "हॉस्टल और कुल ख़र्च" },
+      { en: "Mistakes to avoid", hi: "आम गलतियाँ" },
     ];
 
     const BRANCHES = [
@@ -444,6 +565,13 @@
     function renderGuides() {
       const el = document.getElementById("guide-list");
       if (!el) return;
+      const nav = document.getElementById("guide-nav");
+      if (nav) {
+        nav.innerHTML = GUIDE_SHORTS.map((s, idx) => {
+          const label = (GUIDES[idx] && (s[lang] || s.en)) || "";
+          return '<a href="#guide-' + idx + '">' + label + "</a>";
+        }).join("") + '<a href="#branches">' + (lang === "hi" ? "ब्रांच गाइड" : "Branch guide") + "</a>";
+      }
       el.innerHTML = GUIDES.map((g, idx) => {
         const d = g[lang] || g.en;
         const steps = d.steps.map((s) => "<li>" + s.replace(/</g, "&lt;") + "</li>").join("");

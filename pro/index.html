@@ -16,7 +16,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=8" />
+  <link rel="stylesheet" href="../styles.css?v=9" />
   <style>
     .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 24px; }
     .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.6rem); margin: 4px 0 6px; line-height: 1.1; }
@@ -143,6 +143,25 @@
       <p class="small muted" id="checkout-note"></p>
     </section>
 
+    <section class="util-card" id="waitlist" aria-labelledby="waitlist-title">
+      <span class="badge open" data-i18n="waitlistBadge">Coming soon</span>
+      <h2 id="waitlist-title" data-i18n="waitlistTitle">Get a free email when Plus opens</h2>
+      <p data-i18n="waitlistText">Payments are not live yet. Join the waitlist and we will email you when Compass Plus opens. You can add a WhatsApp number if you want deadline alerts. No spam. No payment now.</p>
+      <form class="auth-form" id="waitlist-form" novalidate>
+        <div class="field">
+          <label for="waitlist-email" data-i18n="waitlistEmail">Email</label>
+          <input id="waitlist-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="waitlist-phone" data-i18n="waitlistPhone">WhatsApp number (optional)</label>
+          <input id="waitlist-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91…" />
+        </div>
+        <button class="btn btn-primary" id="waitlist-submit" type="submit" data-i18n="waitlistBtn">Join the waitlist</button>
+        <p class="small muted" id="waitlist-note" role="status" aria-live="polite"></p>
+        <p class="small-print" data-i18n="waitlistPrivacy">We use your email only for this update. The form is handled by Web3Forms and sent to the founder's inbox.</p>
+      </form>
+    </section>
+
     <section aria-labelledby="faq-title">
       <h2 id="faq-title" data-i18n="faqTitle">Questions students ask</h2>
       <div class="faq">
@@ -195,7 +214,7 @@
   </footer>
 
   <script type="module">
-    import { MONETIZATION } from "../config/monetization.js?v=8";
+    import { MONETIZATION } from "../config/monetization.js?v=9";
 
     const $ = (s) => document.querySelector(s);
     const esc = (s) =>
@@ -234,6 +253,17 @@
         buyBtn: "Get Compass Plus",
         freeCta: "Keep using the free site",
         faqTitle: "Questions students ask",
+        waitlistBadge: "Coming soon",
+        waitlistTitle: "Get a free email when Plus opens",
+        waitlistText: "Payments are not live yet. Join the waitlist and we will email you when Compass Plus opens. You can add a WhatsApp number if you want deadline alerts. No spam. No payment now.",
+        waitlistEmail: "Email",
+        waitlistPhone: "WhatsApp number (optional)",
+        waitlistBtn: "Join the waitlist",
+        waitlistSending: "Sending…",
+        waitlistJoined: "You are on the list. We will email {email} when Plus opens.",
+        waitlistBadEmail: "That email looks wrong. Check it.",
+        waitlistError: "Could not save your email. Check your connection and try again.",
+        waitlistPrivacy: "We use your email only for this update. The form is handled by Web3Forms and sent to the founder's inbox.",
         faq1q: "Is core data really free?",
         faq1a: "Yes. The all-India college directory, budget/category/TFW filters, side-by-side compare, Hindi UI, exam dates and government scholarship links stay free. No login needed to explore.",
         faq2q: "Is Compass Plus a subscription?",
@@ -285,6 +315,17 @@
         buyBtn: "कम्पास प्लस लें",
         freeCta: "मुफ़्त साइट इस्तेमाल करते रहें",
         faqTitle: "छात्रों के आम सवाल",
+        waitlistBadge: "जल्द आ रहा है",
+        waitlistTitle: "Plus खुलने पर मुफ़्त ईमेल पाएँ",
+        waitlistText: "पेमेंट अभी चालू नहीं हैं। वेटलिस्ट में जुड़ें और Compass Plus खुलने पर हम आपको ईमेल करेंगे। डेडलाइन अलर्ट चाहिए तो WhatsApp नंबर भी जोड़ सकते हैं। कोई स्पैम नहीं। अभी कोई भुगतान नहीं।",
+        waitlistEmail: "ईमेल",
+        waitlistPhone: "WhatsApp नंबर (वैकल्पिक)",
+        waitlistBtn: "वेटलिस्ट में जुड़ें",
+        waitlistSending: "भेजा जा रहा है…",
+        waitlistJoined: "आप लिस्ट में हैं। Plus खुलने पर {email} पर ईमेल करेंगे।",
+        waitlistBadEmail: "ईमेल ठीक नहीं लग रहा। जाँचें।",
+        waitlistError: "आपका ईमेल सेव नहीं हो सका। कनेक्शन जाँचें और फिर कोशिश करें।",
+        waitlistPrivacy: "आपका ईमेल सिर्फ़ इसी सूचना के लिए इस्तेमाल होगा। फ़ॉर्म Web3Forms से भरने पर संस्थापक के इनबॉक्स पर जाता है।",
         faq1q: "क्या मुख्य डेटा सच में मुफ़्त है?",
         faq1a: "हाँ। पूरे भारत की कॉलेज डायरेक्टरी, बजट/श्रेणी/TFW फ़िल्टर, तुलना, हिन्दी UI, परीक्षा तिथियाँ और सरकारी छात्रवृत्ति लिंक मुफ़्त रहते हैं। देखने के लिए लॉगिन ज़रूरी नहीं।",
         faq2q: "क्या कम्पास प्लस सब्सक्रिप्शन है?",
@@ -332,6 +373,7 @@
       }
       renderCompare();
       renderFeatureTexts();
+      renderWaitlistMsg();
     }
 
     /* ---------- comparison table ---------- */
@@ -400,6 +442,84 @@
         $("#copy-note").textContent = "Copied.";
       } catch {
         $("#copy-note").textContent = "Copy failed. Select the text and copy it.";
+      }
+    });
+
+    /* ---------- Plus waitlist ---------- */
+    const WAITLIST_KEY = "pcmc-plus-waitlist";
+    const WAITLIST_WEB3FORMS_KEY = "4875bfa8-7378-401b-87f2-1369c09d7c96";
+    let waitlistMsg = null;
+
+    function renderWaitlistMsg() {
+      const note = $("#waitlist-note");
+      if (!note) return;
+      note.textContent = waitlistMsg ? t(waitlistMsg.key).replace("{email}", waitlistMsg.email || "") : "";
+    }
+
+    function setWaitlistJoined(email) {
+      waitlistMsg = { key: "waitlistJoined", email };
+      const form = $("#waitlist-form");
+      if (form) {
+        form.querySelectorAll(".field, button[type=submit]").forEach((el) => (el.hidden = true));
+      }
+      renderWaitlistMsg();
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(WAITLIST_KEY) || "null");
+      if (saved && saved.email) setWaitlistJoined(saved.email);
+    } catch {}
+
+    $("#waitlist-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailEl = $("#waitlist-email");
+      const phoneEl = $("#waitlist-phone");
+      const btn = $("#waitlist-submit");
+      const email = (emailEl?.value || "").trim();
+      const phone = (phoneEl?.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        waitlistMsg = { key: "waitlistBadEmail", email: "" };
+        renderWaitlistMsg();
+        emailEl?.focus();
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = t("waitlistSending");
+      }
+      waitlistMsg = null;
+      renderWaitlistMsg();
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WAITLIST_WEB3FORMS_KEY,
+            subject: "[PCMC Compass · Plus waitlist] New signup",
+            from_name: "PCMC Compass Plus waitlist",
+            email,
+            message: `Please add me to the Compass Plus waitlist.\nEmail: ${email}\nWhatsApp (optional): ${phone || "not given"}\nPage: ${location.href}`,
+            category: "Plus waitlist",
+            botcheck: false,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error("send failed");
+        try {
+          localStorage.setItem(WAITLIST_KEY, JSON.stringify({ email, at: new Date().toISOString() }));
+        } catch {}
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t("waitlistBtn");
+        }
+        setWaitlistJoined(email);
+      } catch {
+        waitlistMsg = { key: "waitlistError", email: "" };
+        renderWaitlistMsg();
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t("waitlistBtn");
+        }
       }
     });
 

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="../gate.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering colleges by state — PCMC Compass</title>
+  <meta name="description" content="Browse engineering colleges in India state by state. See how many colleges each state has, then open the directory with that state filter ready." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=9" />
+  <style>
+    .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
+    .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
+    .state-search { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .state-search input { flex: 1 1 220px; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+    .state-search input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .state-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .state-card { display: grid; gap: 4px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; color: inherit; }
+    .state-card:hover, .state-card:focus-visible { border-color: var(--brand); }
+    .state-card strong { font-size: 1rem; line-height: 1.25; }
+    .state-card .state-count { font-size: 0.88rem; color: var(--ink-2); }
+    .state-card .state-sub { font-size: 0.78rem; color: var(--muted); }
+    .state-card-all { border-color: var(--brand); }
+    .state-meta { font-size: 0.82rem; color: var(--muted); }
+    .state-empty { color: var(--muted); font-size: 0.92rem; }
+    @media (max-width: 640px) {
+      .util-wrap { width: calc(100% - 24px); }
+      .state-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Back to PCMC Compass">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg></span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-ghost btn-sm" href="../" data-t="back">← Back to Compass</a>
+    </div>
+  </header>
+
+  <main class="util-wrap">
+    <section>
+      <p class="eyebrow" data-t="eyebrow">Browse by state</p>
+      <h1 data-t="title">Engineering colleges by state</h1>
+      <p class="lead" data-t="lead">Pick your home state to open the college directory with that state filter ready. You can then add budget, category, TFW and exam filters on top.</p>
+    </section>
+
+    <div class="state-search">
+      <label class="sr-only" for="state-filter" data-t="searchLabel">Search a state or UT</label>
+      <input id="state-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Search a state or UT…" data-t-ph="searchPh" />
+    </div>
+
+    <p class="state-meta" id="state-meta" aria-live="polite"></p>
+    <div class="state-grid" id="state-grid"></div>
+    <p class="state-empty" id="state-empty" hidden data-t="empty">No state matches that name. Try another spelling.</p>
+
+    <section class="plus-teaser" style="margin:0">
+      <div class="plus-teaser-copy">
+        <h2 data-t="ctaTitle">Not sure which college fits you?</h2>
+        <p data-t="ctaText">Use the free guided shortlist on the home page, or open the full directory with all filters.</p>
+      </div>
+      <div class="plus-teaser-actions">
+        <a class="btn btn-primary" href="../#wizard" data-t="ctaBtn">Open the guided shortlist</a>
+        <a class="link-btn" href="../#colleges" data-t="ctaBtn2">Explore all colleges →</a>
+      </div>
+    </section>
+
+    <p class="state-meta" data-t="footerNote">Counts come from the AICTE approved institutes dataset (Oct 2025) and our checked list. Government count includes central, state and government-aided colleges. Always confirm details on the official college site.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <div>
+        <p><strong>PCMC Compass</strong> · States</p>
+        <p class="small muted"><a href="../" data-t="back">← Back to Compass</a> · <a href="../guides/" data-t="guidesLink">Guides &amp; branch careers</a> · <a href="../news/" data-t="newsLink">Exam news</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        back: "← Back to Compass",
+        eyebrow: "Browse by state",
+        title: "Engineering colleges by state",
+        lead: "Pick your home state to open the college directory with that state filter ready. You can then add budget, category, TFW and exam filters on top.",
+        searchLabel: "Search a state or UT",
+        searchPh: "Search a state or UT…",
+        meta: "{states} states and UTs · {total} colleges on PCMC Compass",
+        metaFiltered: "{shown} of {states} states shown",
+        cardCount: "{total} colleges",
+        cardSub: "{govt} government · {checked} checked",
+        allIndia: "All India",
+        allIndiaSub: "Open the full directory with every state",
+        empty: "No state matches that name. Try another spelling.",
+        ctaTitle: "Not sure which college fits you?",
+        ctaText: "Use the free guided shortlist on the home page, or open the full directory with all filters.",
+        ctaBtn: "Open the guided shortlist",
+        ctaBtn2: "Explore all colleges →",
+        footerNote: "Counts come from the AICTE approved institutes dataset (Oct 2025) and our checked list. Government count includes central, state and government-aided colleges. Always confirm details on the official college site.",
+        guidesLink: "Guides & branch careers",
+        newsLink: "Exam news",
+        loadError: "Could not load the state list. Open the college directory and pick a state there.",
+      },
+      hi: {
+        back: "← कम्पास पर वापस",
+        eyebrow: "राज्य के हिसाब से देखें",
+        title: "राज्य के हिसाब से इंजीनियरिंग कॉलेज",
+        lead: "अपना राज्य चुनें और उसी राज्य के फ़िल्टर के साथ कॉलेज डायरेक्टरी खोलें। फिर बजट, श्रेणी, TFW और परीक्षा फ़िल्टर भी जोड़ सकते हैं।",
+        searchLabel: "राज्य या केंद्रशासित प्रदेश खोजें",
+        searchPh: "राज्य या केंद्रशासित प्रदेश खोजें…",
+        meta: "{states} राज्य और केंद्रशासित प्रदेश · PCMC Compass पर {total} कॉलेज",
+        metaFiltered: "{states} में से {shown} राज्य दिख रहे हैं",
+        cardCount: "{total} कॉलेज",
+        cardSub: "{govt} सरकारी · {checked} जाँचे गए",
+        allIndia: "पूरा भारत",
+        allIndiaSub: "सभी राज्यों के साथ पूरी डायरेक्टरी खोलें",
+        empty: "इस नाम से कोई राज्य नहीं मिला। दूसरी स्पेलिंग आज़माएँ।",
+        ctaTitle: "समझ नहीं आ रहा कौन सा कॉलेज सही है?",
+        ctaText: "होम पेज पर मुफ़्त गाइडेड शॉर्टलिस्ट इस्तेमाल करें, या सभी फ़िल्टर के साथ पूरी डायरेक्टरी खोलें।",
+        ctaBtn: "गाइडेड शॉर्टलिस्ट खोलें",
+        ctaBtn2: "सभी कॉलेज देखें →",
+        footerNote: "गिनती AICTE मान्य संस्थान डेटासेट (अक्टूबर 2025) और हमारी जाँची सूची से है। सरकारी गिनती में केंद्र, राज्य और सरकारी-सहायता प्राप्त कॉलेज आते हैं। जानकारी आधिकारिक कॉलेज साइट पर ज़रूर जाँचें।",
+        guidesLink: "गाइड और ब्रांच करियर",
+        newsLink: "परीक्षा समाचार",
+        loadError: "राज्यों की सूची लोड नहीं हो सकी। कॉलेज डायरेक्टरी खोलें और वहाँ राज्य चुनें।",
+      },
+    };
+
+    let DATA = null;
+    const esc = (s) =>
+      String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const t = (k) => UI[lang][k] ?? UI.en[k] ?? k;
+    const fmtNum = (n) => Number(n || 0).toLocaleString("en-IN");
+    const fill = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : "{" + k + "}"));
+
+    function render() {
+      if (!DATA) return;
+      const list = Array.isArray(DATA.states) ? DATA.states : [];
+      const q = (document.getElementById("state-filter").value || "").trim().toLowerCase();
+      const filtered = list.filter((s) => !q || String(s.state || "").toLowerCase().includes(q));
+      const meta = document.getElementById("state-meta");
+      meta.textContent = q
+        ? fill(t("metaFiltered"), { shown: fmtNum(filtered.length), states: fmtNum(list.length) })
+        : fill(t("meta"), { states: fmtNum(list.length), total: fmtNum(DATA.meta && DATA.meta.total) });
+
+      const grid = document.getElementById("state-grid");
+      const allCard =
+        '<a class="state-card state-card-all" href="../#colleges"><strong>' + esc(t("allIndia")) + "</strong>" +
+        '<span class="state-sub">' + esc(t("allIndiaSub")) + "</span></a>";
+      const cards = filtered
+        .map((s) => {
+          const name = String(s.state || "");
+          const href = "../#state-" + encodeURIComponent(name);
+          return (
+            '<a class="state-card" href="' + href + '"><strong>' + esc(name) + "</strong>" +
+            '<span class="state-count">' + esc(fill(t("cardCount"), { total: fmtNum(s.total) })) + "</span>" +
+            '<span class="state-sub">' + esc(fill(t("cardSub"), { govt: fmtNum(s.government), checked: fmtNum(s.checked) })) + "</span></a>"
+          );
+        })
+        .join("");
+      grid.innerHTML = q ? cards : allCard + cards;
+      document.getElementById("state-empty").hidden = filtered.length !== 0;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+      document.querySelectorAll("[data-t-ph]").forEach((el) => { el.placeholder = t(el.dataset.tPh); });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+      render();
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("../data/state_counts.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status");
+        DATA = await res.json();
+        render();
+      } catch (e) {
+        document.getElementById("state-meta").textContent = t("loadError");
+        document.getElementById("state-grid").innerHTML = "";
+      }
+    }
+
+    document.getElementById("state-filter").addEventListener("input", render);
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+
+    applyLang();
+    load();
+  </script>
+</body>
+</html>

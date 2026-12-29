@@ -488,6 +488,32 @@ Object.assign(STRINGS.hi, {
   guideLinkAll: "सभी गाइड और ब्रांच करियर →",
 });
 
+// Pass 7: shortlist export, print and states links
+Object.assign(STRINGS.en, {
+  savedCopy: "Copy shortlist",
+  savedCsv: "Download CSV",
+  savedPrint: "Print / save PDF",
+  savedCopied: "Shortlist copied. Paste it in WhatsApp or Notes.",
+  savedCopyFail: "Copy this shortlist:",
+  savedCsvDone: "Shortlist file downloaded.",
+  savedPrintTitle: "My PCMC Compass shortlist",
+  savedPrintNote: "Always check official dates and fees before you apply or pay.",
+  guideLinkStates: "Colleges by state",
+  footerStates: "Colleges by state",
+});
+Object.assign(STRINGS.hi, {
+  savedCopy: "शॉर्टलिस्ट कॉपी करें",
+  savedCsv: "CSV डाउनलोड करें",
+  savedPrint: "प्रिंट / PDF सेव करें",
+  savedCopied: "शॉर्टलिस्ट कॉपी हो गई। WhatsApp या Notes में पेस्ट करें।",
+  savedCopyFail: "यह शॉर्टलिस्ट कॉपी करें:",
+  savedCsvDone: "शॉर्टलिस्ट फ़ाइल डाउनलोड हो गई।",
+  savedPrintTitle: "मेरी PCMC Compass शॉर्टलिस्ट",
+  savedPrintNote: "आवेदन या भुगतान से पहले आधिकारिक तारीखें और फ़ीस ज़रूर जाँचें।",
+  guideLinkStates: "राज्य के हिसाब से कॉलेज",
+  footerStates: "राज्य के हिसाब से कॉलेज",
+});
+
 // Pass 6c: share college link
 Object.assign(STRINGS.en, {
   shareCollege: "Share",
