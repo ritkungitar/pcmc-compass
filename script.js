@@ -12,8 +12,8 @@ import {
 /* ============================================================
    API KEYS — fill these before deploying to your domain
    ============================================================ */
-const SUPABASE_URL = "YOUR_SUPABASE_URL_HERE";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL = "https://dwpafsdjzfbereljsgon.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Rbfr0nBG3M7UgIs5WjyhDw_U3TZq86u";
 const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
 
 const FEEDBACK_TO_EMAIL = "ritvikkunjur@gmail.com";
@@ -1404,7 +1404,7 @@ async function submitAuthForm(e) {
     showAuthNotice("Network problem. Check your connection and try again.", "error");
   } finally {
     submit.disabled = false;
-    setAuthView(state.authView);
+    submit.textContent = view === "signup" ? "Create account" : view === "reset" ? "Send reset link" : "Log in";
   }
 }
 
