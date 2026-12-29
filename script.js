@@ -1203,7 +1203,7 @@ function renderColleges() {
   const pinned = state.pinnedCollege && !rows.some((r) => String(r.id) === String(state.pinnedCollege.id)) ? state.pinnedCollege : null;
   const displayRows = pinned ? [pinned, ...rows] : rows;
   const shown = displayRows.length;
-  const totalText = total.toLocaleString("en-IN");
+  const totalText = Math.max(total, shown).toLocaleString("en-IN");
   const countText = remote
     ? t("showingOfEst", { shown, total: totalText })
     : t("showingOf", { shown, total: totalText });
