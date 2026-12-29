@@ -7,8 +7,8 @@ import {
   toDay,
   dayOf,
   diffDays,
-} from "./status.js?v=4";
-import { translate } from "./i18n.js?v=4";
+} from "./status.js?v=5";
+import { translate } from "./i18n.js?v=5";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -47,6 +47,7 @@ const state = {
   collegeSort: "default",
   collegePage: 1,
   quickEntry: null,
+  pinnedCollege: null,
   allStates: [],
   includeUnverified: true, // ON by default so imported colleges with null fees are never hidden
   showHostel: false,
@@ -1133,6 +1134,7 @@ function collegeCardHtml(c) {
       ? `<p class="college-extra college-source small muted">${esc(t("sourceLabel"))}: ${esc(c.sourceNote)}</p>`
       : "";
   const reportBtn = `<button class="link-btn" type="button" data-report-data="${esc(c.name)}">${esc(t("reportData"))}</button>`;
+  const shareBtn = `<button class="link-btn" type="button" data-share-college="${esc(c.id)}">${esc(t("shareCollege"))}</button>`;
   const sendSiteBtn = c.link
     ? ""
     : `<button class="link-btn" type="button" data-send-site="${esc(c.name)}">${esc(t("sendSite"))}</button>`;
@@ -1158,6 +1160,7 @@ function collegeCardHtml(c) {
         <div class="college-foot">
           ${siteLink}
           ${sendSiteBtn}
+          ${shareBtn}
           ${reportBtn}
           ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
@@ -1197,7 +1200,9 @@ function renderColleges() {
   }
 
   $("#college-reset").hidden = !hasCollegeFilter();
-  const shown = rows.length;
+  const pinned = state.pinnedCollege && !rows.some((r) => String(r.id) === String(state.pinnedCollege.id)) ? state.pinnedCollege : null;
+  const displayRows = pinned ? [pinned, ...rows] : rows;
+  const shown = displayRows.length;
   const totalText = total.toLocaleString("en-IN");
   const countText = remote
     ? t("showingOfEst", { shown, total: totalText })
@@ -1227,7 +1232,7 @@ function renderColleges() {
   }
 
   renderStreamInfo();
-  listEl.innerHTML = rows.map(collegeCardHtml).join("");
+  listEl.innerHTML = displayRows.map(collegeCardHtml).join("");
 
   listEl.querySelectorAll("[data-stream-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1319,6 +1324,7 @@ function refreshColleges({ resetPage = true } = {}) {
 }
 
 function resetCollegeFilters({ render = true } = {}) {
+  state.pinnedCollege = null;
   state.quickEntry = null;
   state.collegeStream = "all";
   state.collegeType = "all";
@@ -2231,8 +2237,9 @@ function setupSearch() {
       if (seq !== remoteSeq || !Array.isArray(rows)) return [];
       const hay = (r) => `${r.name || ""} ${r.city || ""} ${r.state || ""}`.toLowerCase();
       const allMatch = rows.filter((r) => tokens.every((w) => hay(r).includes(w)));
-      const picked = (allMatch.length ? allMatch : rows).slice(0, 4);
-      return picked.map(remoteCollegeItem);
+      const exact = allMatch.length > 0;
+      const picked = (exact ? allMatch : rows).slice(0, 4);
+      return picked.map((r) => Object.assign(remoteCollegeItem(r), { exact }));
     } catch {
       return [];
     }
@@ -2266,7 +2273,9 @@ function setupSearch() {
       const remoteItems = await fetchRemoteColleges(q);
       if (!remoteItems.length || input.value.trim() !== q.trim() || resultsEl.hidden) return;
       const seen = new Set(current.map((it) => it.title.toLowerCase()));
-      const merged = current.concat(remoteItems.filter((it) => !seen.has(it.title.toLowerCase()))).slice(0, 9);
+      const fresh = remoteItems.filter((it) => !seen.has(it.title.toLowerCase()));
+      const exactRemote = fresh.filter((it) => it.exact);
+      const merged = (exactRemote.length ? exactRemote.concat(current, fresh.filter((it) => !it.exact)) : current.concat(fresh)).slice(0, 9);
       current = merged;
       active = current.length ? 0 : -1;
       renderResults(current, q);
@@ -3134,6 +3143,87 @@ async function init() {
     }
   });
 
+  // Share a college: copy a direct link (#college-<slug>) that opens the directory on that college.
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest && e.target.closest("[data-share-college]");
+    if (!btn) return;
+    const slug = btn.dataset.shareCollege;
+    const url = `${location.origin}${location.pathname}${location.search}#college-${encodeURIComponent(slug)}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch {
+      /* try the old way below */
+    }
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch {
+        copied = false;
+      }
+    }
+    toast(copied ? t("shareCopied") : `${t("shareCopyFail")} ${url}`, copied ? "success" : "info");
+  });
+
+  // Deep link: /?k=...#college-<slug> opens that college's card.
+  async function openCollegeFromHash() {
+    const m = /^#college-(.+)$/.exec(location.hash || "");
+    if (!m) return;
+    let slug = m[1];
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {
+      /* keep raw */
+    }
+    activateTab("colleges", { updateHash: false, scroll: false });
+    resetCollegeFilters({ render: false });
+    let target =
+      state.colleges.find((c) => String(c.id) === slug) ||
+      state.remoteColleges.rows.find((c) => String(c.id) === slug) ||
+      null;
+    if (!target && state.supabase && !state.remoteColleges.disabled) {
+      try {
+        const { data } = await state.supabase.from("colleges").select(COLLEGE_COLUMNS).eq("slug", slug).maybeSingle();
+        if (data) target = collegeFromRow(data);
+      } catch {
+        /* not found */
+      }
+    }
+    if (!target) return;
+    state.collegeQuery = target.name;
+    state.pinnedCollege = target;
+    const cs = $("#college-search");
+    if (cs) cs.value = target.name;
+    renderColleges();
+    refreshColleges();
+    let tries = 0;
+    const reveal = () => {
+      const el = document.getElementById(`college-${target.id}`);
+      if (el) {
+        el.classList.add("pinned-card");
+        el.scrollIntoView({ block: "center" });
+        return;
+      }
+      if (tries++ < 12) setTimeout(reveal, 300);
+    };
+    setTimeout(reveal, 400);
+  }
+  window.addEventListener("hashchange", () => {
+    if (/^#college-/.test(location.hash || "")) openCollegeFromHash();
+  });
+  openCollegeFromHash();
+
   // Homepage CTAs: jump straight into the full colleges directory.
   $$("[data-explore]").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -3187,6 +3277,7 @@ async function init() {
   // 300ms debounced search so typing stays smooth and Supabase is not hit on every key.
   let collegeSearchTimer = null;
   $("#college-search").addEventListener("input", (e) => {
+    state.pinnedCollege = null;
     state.collegeQuery = e.target.value;
     clearTimeout(collegeSearchTimer);
     collegeSearchTimer = setTimeout(() => refreshColleges(), 300);

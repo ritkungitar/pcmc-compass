@@ -487,3 +487,15 @@ Object.assign(STRINGS.hi, {
   guideLink5: "परीक्षा समाचार और सर्कुलर",
   guideLinkAll: "सभी गाइड और ब्रांच करियर →",
 });
+
+// Pass 6c: share college link
+Object.assign(STRINGS.en, {
+  shareCollege: "Share",
+  shareCopied: "Link copied. Send it to a friend.",
+  shareCopyFail: "Copy this link:",
+});
+Object.assign(STRINGS.hi, {
+  shareCollege: "शेयर करें",
+  shareCopied: "लिंक कॉपी हो गया। दोस्त को भेजें।",
+  shareCopyFail: "यह लिंक कॉपी करें:",
+});

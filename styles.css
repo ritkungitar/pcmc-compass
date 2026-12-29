@@ -3773,3 +3773,8 @@ html[data-theme="dark"] .chip.active {
   background: transparent;
   color: var(--brand);
 }
+
+.college-card.pinned-card {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
