@@ -465,3 +465,25 @@ Object.assign(STRINGS.hi, {
   footerNews: "परीक्षा समाचार और सर्कुलर",
   allNews: "सभी अपडेट →",
 });
+
+// Pass 6b: homepage guides strip
+Object.assign(STRINGS.en, {
+  homeGuidesTitle: "Free guides for your next step",
+  homeGuidesSub: "Short, simple guides and branch notes. Open them any time — no login.",
+  guideLink1: "How to apply for JEE Main",
+  guideLink2: "Documents checklist",
+  guideLink3: "TFW explained",
+  guideLink4: "Which branch to pick?",
+  guideLink5: "Exam news & circulars",
+  guideLinkAll: "All guides & branch careers →",
+});
+Object.assign(STRINGS.hi, {
+  homeGuidesTitle: "अगले कदम के लिए मुफ़्त गाइड",
+  homeGuidesSub: "छोटी, आसान गाइड और ब्रांच जानकारी। कभी भी खोलें — लॉगिन नहीं चाहिए।",
+  guideLink1: "JEE Main के लिए आवेदन कैसे करें",
+  guideLink2: "दस्तावेज़ों की सूची",
+  guideLink3: "TFW की जानकारी",
+  guideLink4: "कौन सी ब्रांच चुनें?",
+  guideLink5: "परीक्षा समाचार और सर्कुलर",
+  guideLinkAll: "सभी गाइड और ब्रांच करियर →",
+});

@@ -16,7 +16,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=4" />
   <style>
     .util-wrap { width: min(900px, calc(100% - 32px)); margin: 26px auto 44px; display: grid; gap: 20px; }
     .util-wrap h1 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 4px 0 6px; line-height: 1.1; }
@@ -66,7 +66,7 @@
       <div class="guide-list" id="guide-list"></div>
     </section>
 
-    <section aria-labelledby="branches-title">
+    <section id="branches" aria-labelledby="branches-title">
       <h2 id="branches-title" data-t="branchesTitle">Which branch should I pick?</h2>
       <p class="small muted" data-t="branchesSub">Short, honest notes on what you study and where it leads. Pay ranges are broad guides only; they depend on the college, your skills and the job market.</p>
       <div class="branch-grid" id="branch-grid"></div>
@@ -451,7 +451,7 @@
           ? '<p><a href="' + d.link.url + '" target="_blank" rel="noopener">' + d.link.text + "</a></p>"
           : "";
         return (
-          "<details" + (idx === 0 ? " open" : "") + "><summary>" + d.title + "</summary>" +
+          '<details id="guide-' + idx + '"' + (idx === 0 ? " open" : "") + "><summary>" + d.title + "</summary>" +
           '<div class="guide-body"><ol>' + steps + "</ol>" +
           '<p class="guide-tip">' + d.tip + "</p>" + link + "</div></details>"
         );
@@ -484,6 +484,25 @@
     });
 
     applyLang();
+    // Open the guide linked from the home page (#guide-0 ... #guide-5).
+    (function openFromHash() {
+      const id = (location.hash || "").replace("#", "");
+      if (!/^guide-\d+$/.test(id)) return;
+      const el = document.getElementById(id);
+      if (el) {
+        el.open = true;
+        setTimeout(() => el.scrollIntoView({ block: "start" }), 60);
+      }
+    })();
+    window.addEventListener("hashchange", function () {
+      const id = (location.hash || "").replace("#", "");
+      if (!/^guide-\d+$/.test(id)) return;
+      const el = document.getElementById(id);
+      if (el) {
+        el.open = true;
+        setTimeout(() => el.scrollIntoView({ block: "start" }), 60);
+      }
+    });
   </script>
 </body>
 </html>

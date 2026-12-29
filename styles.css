@@ -3741,3 +3741,35 @@ html[data-theme="dark"] .chip.active {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-link:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.home-link-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--brand);
+}

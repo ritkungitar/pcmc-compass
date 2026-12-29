@@ -7,8 +7,8 @@ import {
   toDay,
   dayOf,
   diffDays,
-} from "./status.js";
-import { translate } from "./i18n.js";
+} from "./status.js?v=4";
+import { translate } from "./i18n.js?v=4";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -2209,19 +2209,30 @@ function setupSearch() {
     },
   });
 
+  const SEARCH_STOP = new Set([
+    "college", "colleges", "government", "govt", "engineering", "institute", "institutes",
+    "university", "technology", "technical", "of", "and", "the", "for", "in", "at", "a", "an",
+  ]);
   const fetchRemoteColleges = async (rawQuery) => {
-    const clean = rawQuery.replace(/[(),%*\\]/g, " ").replace(/\s+/g, " ").trim();
+    const clean = rawQuery.replace(/[(),%*\\]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
     if (clean.length < 2 || !/^https:\/\//.test(SUPABASE_URL)) return [];
+    const tokens = clean.split(" ").filter(Boolean);
+    const keyTokens = tokens.filter((w) => w.length >= 3 && !SEARCH_STOP.has(w));
+    // Anchor on the last distinctive word (usually the city or branch), then keep rows that match every word.
+    const anchor = (keyTokens.length ? keyTokens : tokens).slice().reverse().find((w) => w.length >= 2) || clean;
     const seq = ++remoteSeq;
     try {
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/colleges?select=slug,name,city,state,type,is_curated&or=(name.ilike.*${encodeURIComponent(clean)}*,city.ilike.*${encodeURIComponent(clean)}*)&order=is_curated.desc,name.asc&limit=4`,
+        `${SUPABASE_URL}/rest/v1/colleges?select=slug,name,city,state,type,is_curated&or=(name.ilike.*${encodeURIComponent(anchor)}*,city.ilike.*${encodeURIComponent(anchor)}*)&order=is_curated.desc,name.asc&limit=80`,
         { headers: { apikey: SUPABASE_ANON_KEY } }
       );
       if (!res.ok) return [];
       const rows = await res.json();
       if (seq !== remoteSeq || !Array.isArray(rows)) return [];
-      return rows.map(remoteCollegeItem);
+      const hay = (r) => `${r.name || ""} ${r.city || ""} ${r.state || ""}`.toLowerCase();
+      const allMatch = rows.filter((r) => tokens.every((w) => hay(r).includes(w)));
+      const picked = (allMatch.length ? allMatch : rows).slice(0, 4);
+      return picked.map(remoteCollegeItem);
     } catch {
       return [];
     }
