@@ -23,7 +23,7 @@ function toast(message, kind = "info") {
 
 let colleges = [];
 let lastResult = null;
-let chanceFilter = "all"; // { exam, score, cat, state, items: [{college, chance}] }
+let chanceFilter = "mine"; // { exam, score, cat, state, items: [{college, chance}] }
 
 function hash01(str) {
   let h = 2166136261;
@@ -324,7 +324,9 @@ function renderSummary() {
 function renderList() {
   if (!lastResult) return;
   const container = $("#pred-list");
-  const filtered = chanceFilter === "all" ? lastResult.items : lastResult.items.filter((it) => it.chance.label.toLowerCase() === chanceFilter);
+  let filtered = lastResult.items;
+  if (chanceFilter === "mine") filtered = lastResult.items.filter((it) => it.chance.label === "Safe" || it.chance.label === "Target");
+  else if (chanceFilter !== "all") filtered = lastResult.items.filter((it) => it.chance.label.toLowerCase() === chanceFilter);
   container.innerHTML = filtered.map((it) => {
     const c = it.college;
     const ch = it.chance;
