@@ -464,6 +464,16 @@ async function init() {
   populateExams();
   populateStates();
 
+  const syncExam = () => {
+    const cfg = PRED_EXAMS[$("#pred-exam").value];
+    const label = document.getElementById("pred-score-label");
+    if (label) label.textContent = cfg.label;
+    const inp = document.getElementById("pred-score");
+    if (inp) { inp.placeholder = cfg.placeholder; inp.min = cfg.min; inp.max = cfg.max; inp.step = cfg.step; }
+  };
+  document.getElementById("pred-exam").addEventListener("change", syncExam);
+  syncExam();
+
   $("#pred-run").addEventListener("click", run);
   $("#pred-score").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); run(); } });
   $("#pred-clear").addEventListener("click", () => {
