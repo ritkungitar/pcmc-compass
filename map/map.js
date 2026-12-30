@@ -205,6 +205,8 @@ function streamLabel(id) {
 
 function populateStreams() {
   const sel = $("#map-stream");
+  // reset to avoid duplicates when called again after AICTE load
+  while (sel.options.length > 1) sel.remove(1);
   for (const s of streamOptions()) {
     const opt = document.createElement("option");
     opt.value = s;
@@ -215,6 +217,7 @@ function populateStreams() {
 
 function populateStates() {
   const sel = $("#map-state");
+  while (sel.options.length > 1) sel.remove(1);
   const states = [...new Set(allColleges.map((c) => c.state).filter(Boolean))].sort();
   for (const s of states) {
     const opt = document.createElement("option");

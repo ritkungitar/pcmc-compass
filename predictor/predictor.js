@@ -11,6 +11,16 @@ function t(key, vars) { return translate(lang, key, vars); }
 
 function esc(s) { return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
+function toast(message, kind = "info") {
+  const wrap = document.getElementById("toast-wrap");
+  if (!wrap) { alert(message); return; }
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = message;
+  wrap.appendChild(el);
+  setTimeout(() => { el.remove(); }, 3200);
+}
+
 let colleges = [];
 let lastResult = null; // { exam, score, cat, state, items: [{college, chance}] }
 
@@ -249,7 +259,7 @@ function run() {
   const raw = parseFloat($("#pred-score").value);
   const cfg = PRED_EXAMS[exam];
   if (!Number.isFinite(raw) || raw < cfg.min || raw > cfg.max) {
-    alert(`Enter a valid ${cfg.label.toLowerCase()} between ${cfg.min} and ${cfg.max}.`);
+    toast(`Enter a valid ${cfg.label.toLowerCase()} between ${cfg.min} and ${cfg.max}.`, "error");
     $("#pred-score").focus();
     return;
   }
@@ -389,7 +399,7 @@ async function shareResult() {
   }
   try {
     await navigator.clipboard.writeText(url);
-    alert(t("predShareDone"));
+    toast(t("predShareDone"));
   } catch {
     prompt("Copy this link:", url);
   }
@@ -408,7 +418,7 @@ function saveAll() {
     for (const it of lastResult.items) set.add(String(it.college.id));
     obj.college = [...set];
     localStorage.setItem(SAVED_KEY, JSON.stringify(obj));
-    alert(t("predSavedDone"));
+    toast(t("predSavedDone"));
   } catch {}
 }
 
@@ -447,7 +457,10 @@ async function init() {
   setupTheme();
   applyLanguage();
 
+  const listEl = document.getElementById("pred-list");
+  if (listEl) listEl.innerHTML = "<p class=\"small muted\">Loading colleges…</p>";
   await loadColleges();
+  if (listEl) listEl.innerHTML = "";
   populateExams();
   populateStates();
 
