@@ -255,7 +255,7 @@ function populateStates() {
   }
 }
 
-function run() {
+async function run() {
   const exam = $("#pred-exam").value;
   const raw = parseFloat($("#pred-score").value);
   const cfg = PRED_EXAMS[exam];
@@ -290,6 +290,41 @@ function run() {
   $("#pred-toolbar").hidden = items.length === 0;
   $("#pred-empty").hidden = items.length > 0;
   $("#pred-clear").hidden = false;
+
+  // wire add-to-choices
+  document.querySelectorAll("[data-add-choice]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.addChoice;
+      const college = colleges.find((c) => String(c.id) === String(id));
+      if (!college) return;
+      const chance = btn.dataset.chance || "Target";
+      const examKey = btn.dataset.exam || lastResult.exam;
+      const cfg = PRED_EXAMS[examKey];
+      const examLabel = cfg ? cfg.label : examKey;
+      let choices = [];
+      try { choices = JSON.parse(localStorage.getItem("pcmc-compass-choices") || "[]"); } catch {}
+      if (!Array.isArray(choices)) choices = [];
+      if (choices.some((ch) => String(ch.id) === String(id))) return;
+      choices.push({ id: college.id, college, exam: examLabel, branch: "", quota: "AI", note: "", chance });
+      localStorage.setItem("pcmc-compass-choices", JSON.stringify(choices));
+      btn.textContent = "Added";
+    });
+  });
+
+  // lenses + trust
+  const lenses = $("#pred-lenses");
+  if (lenses) lenses.hidden = items.length === 0;
+  const trust = $("#pred-trust");
+  if (trust) {
+    trust.hidden = items.length === 0;
+    try {
+      const res = await fetch("../colleges.json");
+      const d = await res.json();
+      const v = d?.meta?.verified;
+      const el = $("#pred-verified");
+      if (el) el.textContent = v || "—";
+    } catch {}
+  }
 
   // update URL
   const params = new URLSearchParams({ exam, score: raw, cat, state });
@@ -333,17 +368,30 @@ function renderList() {
     const cfg = PRED_EXAMS[lastResult.exam];
     const req = ch.req;
     const cutoffText = req != null ? (cfg.higherBetter ? `Needs ~${req} ${cfg.unit}` : `Needs rank ~${req}`) : "";
+    const score = lastResult.score;
+    let why = "";
+    if (req != null) {
+      if (cfg.higherBetter) {
+        const margin = score - req;
+        why = margin >= 0 ? `Your score is ${margin.toFixed(1)} above the estimated cutoff.` : `Your score is ${Math.abs(margin).toFixed(1)} below the estimated cutoff.`;
+      } else {
+        const ratio = score / req;
+        why = ratio <= 1 ? `Your rank is within the estimated cutoff.` : `Your rank is above the estimated cutoff.`;
+      }
+    }
     return `<article class="pred-card" data-college-json='${esc(JSON.stringify(c))}'>
       <div class="pname">${esc(c.name)}</div>
-      <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.cat)} · ${esc(c.type)}</div>
+      <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.cat)} · ${esc(c.type)} · Quota: ${esc(lastResult.cat)}</div>
       <div class="prow"><span>Chance</span><span class="chance ${ch.tone}">${esc(ch.label)}</span></div>
       ${cutoffText ? `<div class="prow"><span>Cutoff</span><span class="muted">${esc(cutoffText)}</span></div>` : ""}
+      ${why ? `<div class="prow"><span>Why</span><span class="muted">${esc(why)}</span></div>` : ""}
       <div class="prow"><span>Fee/yr</span><span>${esc(feeText(c))}</span></div>
       <div class="prow"><span>Exams</span><span>${esc((c.exams || []).join(", "))}</span></div>
       <div class="pactions">
         ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : ""}
         <button type="button" data-save="${esc(c.id)}">${isSaved(c.id) ? t("mapSaved") : t("mapSave")}</button>
         <button class="compare-toggle-btn" type="button" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">+ Compare</button>
+        <button class="choice-add-btn" type="button" data-add-choice="${esc(c.id)}" data-exam="${esc(lastResult.exam)}" data-chance="${esc(ch.label)}">+ Add to Choices</button>
       </div>
     </article>`;
   }).join("");
@@ -498,6 +546,22 @@ async function init() {
   $("#pred-save-all").addEventListener("click", saveAll);
   $("#pred-export").addEventListener("click", exportCsv);
   $("#pred-share").addEventListener("click", shareResult);
+
+  document.querySelectorAll(".pred-lenses .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.dataset.preset;
+      if (preset === "safe25") {
+        const sel = $("#pred-filter");
+        // no-op visual; filter handled by chance chips already
+      }
+      if (preset === "state" && lastResult) {
+        $("#pred-state").value = lastResult.state;
+      }
+      if (preset === "cat" && lastResult) {
+        $("#pred-cat").value = lastResult.cat;
+      }
+    });
+  });
 
   document.querySelectorAll("#pred-chips .chip").forEach((btn) => {
     btn.addEventListener("click", () => {

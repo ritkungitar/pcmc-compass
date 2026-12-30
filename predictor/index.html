@@ -98,6 +98,37 @@
       <div class="pred-result" id="pred-result" hidden role="status" aria-live="polite"></div>
     </section>
 
+    <section class="pred-lenses" id="pred-lenses" hidden>
+      <div class="lens-card">
+        <h3>For students</h3>
+        <p class="small muted">Compare branch vs. college demand. Use chance tags to balance ambition and safety.</p>
+        <div class="chip-row">
+          <button class="chip" data-preset="branch" type="button">Branch-first</button>
+          <button class="chip" data-preset="college" type="button">College-first</button>
+        </div>
+      </div>
+      <div class="lens-card">
+        <h3>For parents</h3>
+        <p class="small muted">Check backup safety: aim for at least 25% Safe choices.</p>
+        <div class="chip-row">
+          <button class="chip" data-preset="safe25" type="button">Show Safe only</button>
+        </div>
+      </div>
+      <div class="lens-card">
+        <h3>For teachers</h3>
+        <p class="small muted">Quick presets for state, category, and eligibility notes.</p>
+        <div class="chip-row">
+          <button class="chip" data-preset="state" type="button">Home state</button>
+          <button class="chip" data-preset="cat" type="button">Category</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pred-trust" id="pred-trust" hidden>
+      <span class="trust-pill">Data trust: Official Ref</span>
+      <span class="trust-pill">Last verified: <span id="pred-verified">—</span></span>
+    </section>
+
     <section class="pred-toolbar" id="pred-toolbar" hidden>
       <div class="pred-chips" id="pred-chips">
         <button class="chip active" data-chance="mine" type="button">My chances</button>
