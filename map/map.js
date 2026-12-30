@@ -301,12 +301,13 @@ function popupHtml(c) {
   const streams = c.streams.length ? c.streams.map(streamLabel).join(", ") : "—";
   const link = c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : "";
   const saveBtn = `<button type="button" data-save="${esc(c.id)}">${saved.has(String(c.id)) ? t("mapSaved") : t("mapSave")}</button>`;
-  return `<div>
+  const compareBtn = `<button type="button" class="compare-toggle-btn" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">+ Compare</button>`;
+  return `<div data-college-json='${JSON.stringify(c).replace(/'/g, "&#39;")}'>
     <div class="pname">${esc(c.name)}</div>
     <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.type || "")}</div>
     <div class="pmeta">${t("feePerYear") || "Fee/yr"}: ${fee}</div>
     <div class="pmeta">${streams}</div>
-    <div class="pactions">${link}${saveBtn}</div>
+    <div class="pactions">${link}${saveBtn}${compareBtn}</div>
   </div>`;
 }
 

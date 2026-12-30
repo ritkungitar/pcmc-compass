@@ -1180,7 +1180,7 @@ function collegeCardHtml(c) {
     ? ""
     : `<button class="link-btn" type="button" data-send-site="${esc(c.name)}">${esc(t("sendSite"))}</button>`;
   return `
-      <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}">
+      <article class="college-card ${chance ? "has-chance" : ""}" id="college-${esc(c.id)}" data-college-json='${esc(JSON.stringify(c))}'>
         <div class="college-head">
           <h3>${esc(c.name)}</h3>
           <div class="college-badges">
@@ -1202,6 +1202,7 @@ function collegeCardHtml(c) {
           ${siteLink}
           ${sendSiteBtn}
           ${shareBtn}
+          <button class="compare-toggle-btn" type="button" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">+ Compare</button>
           ${reportBtn}
           ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">

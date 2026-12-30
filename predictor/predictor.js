@@ -333,7 +333,7 @@ function renderList() {
     const cfg = PRED_EXAMS[lastResult.exam];
     const req = ch.req;
     const cutoffText = req != null ? (cfg.higherBetter ? `Needs ~${req} ${cfg.unit}` : `Needs rank ~${req}`) : "";
-    return `<article class="pred-card">
+    return `<article class="pred-card" data-college-json='${esc(JSON.stringify(c))}'>
       <div class="pname">${esc(c.name)}</div>
       <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.cat)} · ${esc(c.type)}</div>
       <div class="prow"><span>Chance</span><span class="chance ${ch.tone}">${esc(ch.label)}</span></div>
@@ -343,6 +343,7 @@ function renderList() {
       <div class="pactions">
         ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : ""}
         <button type="button" data-save="${esc(c.id)}">${isSaved(c.id) ? t("mapSaved") : t("mapSave")}</button>
+        <button class="compare-toggle-btn" type="button" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">+ Compare</button>
       </div>
     </article>`;
   }).join("");
