@@ -490,11 +490,11 @@ function saveAll() {
 function setupLangToggle() {
   const btn = $("#lang-toggle");
   if (!btn) return;
-  btn.textContent = lang === "en" ? "हिन्दी" : "English";
+  btn.textContent = lang === "en" ? "हिं" : "EN";
   btn.addEventListener("click", () => {
     lang = lang === "en" ? "hi" : "en";
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-    btn.textContent = lang === "en" ? "हिन्दी" : "English";
+    btn.textContent = lang === "en" ? "हिं" : "EN";
     applyLanguage();
     if (lastResult) renderSummary();
   });

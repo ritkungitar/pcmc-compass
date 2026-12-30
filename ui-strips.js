@@ -109,10 +109,40 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
     else run();
   }
+  function setupNavMore() {
+    document.querySelectorAll(".nav-more").forEach((wrap) => {
+      const btn = wrap.querySelector(".nav-more-btn");
+      if (!btn) return;
+      btn.setAttribute("aria-expanded", wrap.classList.contains("open") ? "true" : "false");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = wrap.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".nav-more")) return;
+      document.querySelectorAll(".nav-more.open").forEach((wrap) => {
+        wrap.classList.remove("open");
+        const btn = wrap.querySelector(".nav-more-btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".nav-more.open").forEach((wrap) => {
+        wrap.classList.remove("open");
+        const btn = wrap.querySelector(".nav-more-btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
   function run() {
     injectHowto();
     injectLegend();
     setupGlossary();
+    setupNavMore();
   }
   init();
 })();

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -57,7 +57,6 @@
         <div class="nav-more-menu">
           <a class="nav-link" href="choices/">Choice Filling</a>
           <a class="nav-link" href="finance/" data-i18n="navFinance">Finance &amp; Loans</a>
-          <a class="nav-link nav-plus" href="pro/"><span data-i18n="navPlus">Compass Plus</span><span class="nav-plus-badge">New</span></a>
         </div>
       </div>
     </nav>
@@ -669,6 +668,12 @@
     <p class="small muted"><a href="https://github.com/ritkungitar/pcmc-compass/issues" target="_blank" rel="noopener">Report an issue or suggest a correction ↗</a></p>
   </footer>
 
+  <!-- FLOATING COMPASS PLUS BUTTON -->
+  <a class="plus-fab" href="pro/" aria-label="Compass Plus">
+    <span class="nav-plus-badge">New</span>
+    <span data-i18n="navPlus">Compass Plus</span>
+  </a>
+
   <!-- FLOATING FEEDBACK BUTTON -->
   <button class="fab" id="feedback-fab" type="button" aria-label="Open feedback box">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4V6a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -891,7 +896,7 @@
   <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
   <script src="compare.js"></script>
-  <script type="module" src="script.js?v=20"></script>
+  <script type="module" src="script.js?v=21"></script>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script>
     (function () {

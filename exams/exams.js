@@ -230,11 +230,11 @@ function setupTheme() {
 function setupLangToggle() {
   const btn = document.querySelector("#lang-toggle");
   if (!btn) return;
-  btn.textContent = isHi() ? "English" : "हिन्दी";
+  btn.textContent = isHi() ? "EN" : "हिं";
   btn.addEventListener("click", () => {
     const next = isHi() ? "en" : "hi";
     try { localStorage.setItem("pcmc-compass-lang", next); } catch (e) {}
-    btn.textContent = next === "hi" ? "English" : "हिन्दी";
+    btn.textContent = next === "hi" ? "EN" : "हिं";
     render();
   });
 }

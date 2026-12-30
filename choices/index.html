@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=12" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
   <link rel="stylesheet" href="choices.css" />
 </head>
 <body>
@@ -49,7 +49,6 @@
         <div class="nav-more-menu">
           <a class="nav-link" href="../choices/">Choice Filling</a>
           <a class="nav-link" href="../finance/" data-i18n="navFinance">Finance &amp; Loans</a>
-          <a class="nav-link nav-plus" href="../pro/"><span data-i18n="navPlus">Compass Plus</span><span class="nav-plus-badge">New</span></a>
         </div>
       </div>
     </nav>
@@ -113,8 +112,13 @@
   </footer>
 
   <script src="../compare.js"></script>
-  <script src="../i18n.js?v=14"></script>
+  <script src="../i18n.js?v=15"></script>
   <script type="module" src="choices.js"></script>
   <script src="../ui-strips.js"></script>
+  <!-- FLOATING COMPASS PLUS BUTTON -->
+  <a class="plus-fab" href="../pro/" aria-label="Compass Plus">
+    <span class="nav-plus-badge">New</span>
+    <span data-i18n="navPlus">Compass Plus</span>
+  </a>
 </body>
 </html>

@@ -140,9 +140,9 @@ function applyLanguage() {
     langBtn.setAttribute("aria-label", t("langSwitchAria"));
     langBtn.setAttribute("aria-pressed", state.lang === "hi" ? "true" : "false");
     langBtn.innerHTML =
-      `<span class="lang-opt ${state.lang === "en" ? "on" : ""}">English</span>` +
+      `<span class="lang-opt ${state.lang === "en" ? "on" : ""}">EN</span>` +
       `<span class="lang-sep" aria-hidden="true">|</span>` +
-      `<span class="lang-opt ${state.lang === "hi" ? "on" : ""}">हिन्दी</span>`;
+      `<span class="lang-opt ${state.lang === "hi" ? "on" : ""}">हिं</span>`;
   }
   if (typeof refreshWizardText === "function") refreshWizardText();
   const authLabel = $("#auth-btn-label");
