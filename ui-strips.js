@@ -47,11 +47,17 @@
   function injectLegend() {
     const host = document.getElementById("legend-bar");
     if (!host) return;
-    const items = [
-      { cls: "safe", label: "Safe" }, { cls: "target", label: "Target" }, { cls: "reach", label: "Reach" },
+    const L = isHi();
+  const items = [
+      { cls: "safe", label: L ? "सेफ" : "Safe" },
+      { cls: "target", label: L ? "टारगेट" : "Target" },
+      { cls: "reach", label: L ? "रीच" : "Reach" },
       { cls: "tier", label: "IIT" }, { cls: "tier", label: "NIT" }, { cls: "tier", label: "IIIT" },
-      { cls: "tier", label: "Govt" }, { cls: "tier", label: "AICTE Private" },
-      { cls: "trust", label: "Official Ref" }, { cls: "trust", label: "Benchmark" }, { cls: "trust", label: "Est. Tier" },
+      { cls: "tier", label: L ? "सरकारी" : "Govt" },
+      { cls: "tier", label: L ? "AICTE प्राइवेट" : "AICTE Private" },
+      { cls: "trust", label: L ? "ऑफिशियल रेफ" : "Official Ref" },
+      { cls: "trust", label: L ? "बेंचमार्क" : "Benchmark" },
+      { cls: "trust", label: L ? "अनुमानित टियर" : "Est. Tier" },
     ];
     host.innerHTML = `<div class="legend-bar">${items.map((it) => `<span class="legend-pill ${it.cls}">${esc(it.label)}</span>`).join("")}</div>`;
   }

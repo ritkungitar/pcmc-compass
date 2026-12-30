@@ -12,6 +12,7 @@ let living = "hostel";
 let loanPct = 0;
 
 function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function isHi(){return (localStorage.getItem("pcmc-compass-lang")||"en")==="hi";}
 
 async function loadColleges() {
   const res = await fetch("../colleges.json");
@@ -132,22 +133,22 @@ function renderMatrix() {
   html += "</tr></thead><tbody>";
 
   // Institute Type
-  html += "<tr><td>Institute type</td>";
+  html += `<tr><td>${isHi() ? "संस्थान प्रकार" : "Institute type"}</td>`;
   for (const { c } of computed) html += `<td>${escapeHtml(c.cat)} · ${escapeHtml(c.type)}</td>`;
   html += "</tr>";
 
   // State & City
-  html += "<tr><td>State &amp; city</td>";
+  html += `<tr><td>${isHi() ? "राज्य और शहर" : "State &amp; city"}</td>`;
   for (const { c } of computed) html += `<td>${escapeHtml(c.city)}, ${escapeHtml(c.state)}</td>`;
   html += "</tr>";
 
   // Accepted exams & cutoff
-  html += "<tr><td>Accepted exams</td>";
+  html += `<tr><td>${isHi() ? "स्वीकृत एग्ज़ाम" : "Accepted exams"}</td>`;
   for (const { c } of computed) html += `<td>${escapeHtml((c.exams || []).join(", ")) || "—"}</td>`;
   html += "</tr>";
 
   // Annual tuition
-  html += "<tr><td>Annual tuition</td>";
+  html += `<tr><td>${isHi() ? "वार्षिक ट्यूशन" : "Annual tuition"}</td>`;
   for (const { c, m } of computed) {
     const label = m.tuition.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
     const waiverNote = m.waiver > 0 ? ` <br><span class="small muted">waiver applied</span>` : "";
@@ -156,7 +157,7 @@ function renderMatrix() {
   html += "</tr>";
 
   // 4-year hostel/mess
-  html += "<tr><td>Est. 4-yr hostel/mess</td>";
+  html += `<tr><td>${isHi() ? "अनुमानित 4-साल हॉस्टल/मेस" : "Est. 4-yr hostel/mess"}</td>`;
   for (const { c, m } of computed) {
     const h = m.hostelCost * 4;
     const hlabel = m.hostel.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
@@ -167,15 +168,15 @@ function renderMatrix() {
   // Net 4-year total cost
   const totals = computed.map((x) => x.m.total4);
   const minTotal = Math.min(...totals);
-  html += "<tr><td>Net 4-year total cost</td>";
+  html += `<tr><td>${isHi() ? "नेट 4-साल कुल लागत" : "Net 4-year total cost"}</td>`;
   for (const { m } of computed) {
     const best = m.total4 === minTotal ? "best" : "";
-    html += `<td class="${best}">${fmtINR(m.total4)}${best ? ' <span class="badge-est">Lowest cost</span>' : ""}</td>`;
+    html += `<td class="${best}">${fmtINR(m.total4)}${best ? ` <span class="badge-est">${isHi() ? "सबसे कम लागत" : "Lowest cost"}</span>` : ""}</td>`;
   }
   html += "</tr>";
 
   // Median package
-  html += "<tr><td>Est. median package</td>";
+  html += `<tr><td>${isHi() ? "अनुमानित मीडियन पैकेज" : "Est. median package"}</td>`;
   for (const { c, m } of computed) {
     const plabel = m.package.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
     html += `<td>${fmtINR(m.package.val)}${plabel}</td>`;
@@ -183,27 +184,27 @@ function renderMatrix() {
   html += "</tr>";
 
   // Monthly EMI (loan %)
-  html += "<tr><td>Monthly EMI (loan %)</td>";
+  html += `<tr><td>${isHi() ? "मासिक EMI (लोन %)" : "Monthly EMI (loan %)"}</td>`;
   for (const { m } of computed) html += `<td>${fmtINR(m.emi)}</td>`;
   html += "</tr>";
 
   // Moratorium & refund note
-  html += "<tr><td>Moratorium &amp; refund</td>";
+  html += `<tr><td>${isHi() ? "मोरेटोरियम और रिफंड" : "Moratorium &amp; refund"}</td>`;
   for (const { c } of computed) html += `<td class="small muted">No EMI during study; refund window per college policy.</td>`;
   html += "</tr>";
 
   // Payback
-  html += "<tr><td>Payback period (yrs)</td>";
+  html += `<tr><td>${isHi() ? "पेबैक अवधि (साल)" : "Payback period (yrs)"}</td>`;
   for (const { m } of computed) html += `<td>${m.payback == null ? "—" : fmtNum(m.payback)}</td>`;
   html += "</tr>";
 
   // ROI score
   const rois = computed.map((x) => x.m.roiScore);
   const maxRoi = Math.max(...rois);
-  html += "<tr><td>ROI score</td>";
+  html += `<tr><td>${isHi() ? "ROI स्कोर" : "ROI score"}</td>`;
   for (const { m } of computed) {
     const best = m.roiScore === maxRoi && maxRoi > 0 ? "best" : "";
-    html += `<td class="${best}">${m.roiScore}${best ? ' <span class="badge-est">Best ROI</span>' : ""}</td>`;
+    html += `<td class="${best}">${m.roiScore}${best ? ` <span class="badge-est">${isHi() ? "सर्वश्रेष्ठ ROI" : "Best ROI"}</span>` : ""}</td>`;
   }
   html += "</tr>";
 
@@ -284,6 +285,27 @@ function setupTheme() {
   });
 }
 
+function setupLangToggle() {
+  const btn = document.querySelector("#lang-toggle");
+  if (!btn) return;
+  btn.textContent = isHi() ? "English" : "हिन्दी";
+  btn.addEventListener("click", () => {
+    const next = isHi() ? "en" : "hi";
+    try { localStorage.setItem("pcmc-compass-lang", next); } catch (e) {}
+    btn.textContent = next === "hi" ? "English" : "हिन्दी";
+    applyLangLabels();
+    renderMatrix();
+    renderParentBrief();
+  });
+}
+
+function applyLangLabels() {
+  const hi = isHi();
+  const pb = document.querySelector("#parent-brief-btn"); if (pb) pb.textContent = hi ? "पैरेंट ब्रीफ बनाएं" : "Generate Parent Brief";
+  const th = document.querySelector("#teacher-handout-btn"); if (th) th.textContent = hi ? "टीचर हैंडआउट" : "Teacher Handout";
+  const cl = document.querySelector("#clear-compare"); if (cl) cl.textContent = hi ? "सभी हटाएं" : "Clear all";
+}
+
 async function init() {
   setupTheme();
   await loadColleges();
@@ -326,6 +348,8 @@ async function init() {
   });
   $("#parent-brief-btn")?.addEventListener("click", renderParentBrief);
   $("#teacher-handout-btn")?.addEventListener("click", renderTeacherHandout);
+  setupLangToggle();
+  applyLangLabels();
 
   renderMatrix();
 }

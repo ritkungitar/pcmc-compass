@@ -8,6 +8,7 @@ let data = null;
 let selected = []; // exam ids
 
 function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function isHi(){return (localStorage.getItem("pcmc-compass-lang")||"en")==="hi";}
 
 function loadSelected() {
   try { const raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(raw)) selected = raw; } catch {}
@@ -33,12 +34,13 @@ function daysBetween(a, b) { return Math.round((b - a) / (1000 * 60 * 60 * 24));
 function today() { const d = new Date(); d.setHours(0,0,0,0); return d; }
 
 function countdownText(date) {
-  if (!date) return "Tentative — verify on official portal";
+  const hi = isHi();
+  if (!date) return hi ? "अनुमानित — ऑफिशियल पोर्टल पर सत्यापित करें" : "Tentative — verify on official portal";
   const d = daysBetween(today(), date);
-  if (d < 0) return `${Math.abs(d)} days ago`;
-  if (d === 0) return "Today";
-  if (d === 1) return "In 1 day";
-  return `In ${d} days`;
+  if (d < 0) return hi ? `${Math.abs(d)} दिन पहले` : `${Math.abs(d)} days ago`;
+  if (d === 0) return hi ? "आज" : "Today";
+  if (d === 1) return hi ? "1 दिन में" : "In 1 day";
+  return hi ? `${d} दिन में` : `In ${d} days`;
 }
 
 function groupOf(m, date) {
@@ -97,7 +99,7 @@ function renderChips() {
   const allBtn = $("#toggle-all");
   if (allBtn) {
     const allSelected = selected.length === data.exams.length;
-    allBtn.textContent = allSelected ? "All 14 exams" : "Select all";
+    allBtn.textContent = allSelected ? (isHi() ? "सभी 14 एग्ज़ाम" : "All 14 exams") : (isHi() ? "सभी चुनें" : "Select all");
     allBtn.onclick = () => {
       selected = data.exams.map((e) => e.id);
       saveSelected();
@@ -122,7 +124,9 @@ function overlapAlerts() {
       if (dates[i].exam === dates[j].exam) continue;
       const diff = Math.abs(daysBetween(dates[i].date, dates[j].date));
       if (diff <= 7) {
-        msgs.push(`Overlap Alert: ${dates[i].exam} (${dates[i].milestone}) and ${dates[j].exam} (${dates[j].milestone}) are within ${diff} day(s). Plan carefully.`);
+        msgs.push(isHi()
+      ? `ओवरलैप अलर्ट: ${dates[i].exam} (${dates[i].milestone}) और ${dates[j].exam} (${dates[j].milestone}) ${diff} दिन के भीतर हैं। योजना बनाएं।`
+      : `Overlap Alert: ${dates[i].exam} (${dates[i].milestone}) and ${dates[j].exam} (${dates[j].milestone}) are within ${diff} day(s). Plan carefully.`);
       }
     }
   }
@@ -151,8 +155,8 @@ function renderGroups() {
   function renderCard(item) {
     const { exam, m, date } = item;
     const badgeClass = m.is_tentative ? "tentative" : (groupOf(m, date) === "soon" ? "soon" : "");
-    const badgeText = m.is_tentative ? "Tentative" : countdownText(date);
-    const dateText = date ? `${m.start || ""}${m.end && m.end !== m.start ? " – " + m.end : ""}` : "Date TBA";
+    const badgeText = m.is_tentative ? (isHi() ? "अनुमानित" : "Tentative") : countdownText(date);
+    const dateText = date ? `${m.start || ""}${m.end && m.end !== m.start ? " – " + m.end : ""}` : (isHi() ? "तिथि शीघ्र" : "Date TBA");
     const ics = makeIcs(m, exam);
     return `<div class="milestone-card">
       <div class="mhead">
@@ -161,8 +165,8 @@ function renderGroups() {
       </div>
       <div class="mdates">${escapeHtml(dateText)}</div>
       <div class="mactions">
-        ${m.official_url ? `<a href="${escapeHtml(m.official_url)}" target="_blank" rel="noopener">Official portal</a>` : ""}
-        ${ics ? `<button type="button" data-ics="${escapeHtml(m.id)}" data-exam="${escapeHtml(exam.id)}">Add to Calendar</button>` : ""}
+        ${m.official_url ? `<a href="${escapeHtml(m.official_url)}" target="_blank" rel="noopener">${isHi() ? "ऑफिशियल पोर्टल" : "Official portal"}</a>` : ""}
+        ${ics ? `<button type="button" data-ics="${escapeHtml(m.id)}" data-exam="${escapeHtml(exam.id)}">${isHi() ? "कैलेंडर में जोड़ें" : "Add to Calendar"}</button>` : ""}
       </div>
     </div>`;
   }
@@ -173,9 +177,9 @@ function renderGroups() {
   }
 
   container.innerHTML =
-    groupHtml("Action required soon", soon) +
-    groupHtml("Upcoming", upcoming) +
-    groupHtml("Tentative 2027 window", tentative);
+    groupHtml(isHi() ? "जल्द कार्रवाई जरूरी" : "Action required soon", soon) +
+    groupHtml(isHi() ? "आगामी" : "Upcoming", upcoming) +
+    groupHtml(isHi() ? "अनुमानित 2027 विंडो" : "Tentative 2027 window", tentative);
 
   // wire ics buttons
   container.querySelectorAll("[data-ics]").forEach((btn) => {
@@ -223,8 +227,21 @@ function setupTheme() {
   });
 }
 
+function setupLangToggle() {
+  const btn = document.querySelector("#lang-toggle");
+  if (!btn) return;
+  btn.textContent = isHi() ? "English" : "हिन्दी";
+  btn.addEventListener("click", () => {
+    const next = isHi() ? "en" : "hi";
+    try { localStorage.setItem("pcmc-compass-lang", next); } catch (e) {}
+    btn.textContent = next === "hi" ? "English" : "हिन्दी";
+    render();
+  });
+}
+
 async function init() {
   setupTheme();
+  setupLangToggle();
   const res = await fetch(DATA_URL);
   data = await res.json();
   loadSelected();

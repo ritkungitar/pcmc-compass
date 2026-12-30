@@ -12,6 +12,7 @@ let choices = [];
 let dragIndex = null;
 
 function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function isHi(){return (localStorage.getItem("pcmc-compass-lang")||"en")==="hi";}
 
 async function loadColleges() {
   const res = await fetch(COLLEGES_URL);
@@ -247,9 +248,31 @@ function setupTheme() {
   });
 }
 
+function setupLangToggle() {
+  const btn = document.querySelector("#lang-toggle");
+  if (!btn) return;
+  btn.textContent = isHi() ? "English" : "हिन्दी";
+  btn.addEventListener("click", () => {
+    const next = isHi() ? "en" : "hi";
+    try { localStorage.setItem("pcmc-compass-lang", next); } catch (e) {}
+    btn.textContent = next === "hi" ? "English" : "हिन्दी";
+    applyLangLabels();
+    render();
+  });
+}
+
+function applyLangLabels() {
+  const hi = isHi();
+  const csv = document.querySelector("#export-csv"); if (csv) csv.textContent = hi ? "CSV एक्सपोर्ट" : "Export CSV";
+  const pr = document.querySelector("#print-btn"); if (pr) pr.textContent = hi ? "वर्कशीट प्रिंट" : "Print worksheet";
+  const imp = document.querySelector("#import-btn"); if (imp) imp.textContent = hi ? "शॉर्टलिस्ट से इम्पोर्ट" : "Import from shortlist";
+}
+
 // init
 async function init() {
   setupTheme();
+  setupLangToggle();
+  applyLangLabels();
   await loadColleges();
   loadChoices();
   // resolve college objects
