@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=13";
+import { translate } from "./i18n.js?v=14";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
