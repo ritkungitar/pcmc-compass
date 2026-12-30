@@ -20,7 +20,7 @@ async function loadColleges() {
   colleges = list.map((c) => ({
     id: c.id, name: c.name, city: c.city, state: c.state, cat: c.cat, type: c.type,
     exams: c.exams || [], feeL: c.feeL, annual_fee_min: c.feeMin || null,
-    pkgL: c.pkgL, link: c.link,
+    pkgL: c.pkgL, link: c.link, aicte: false,
   }));
 }
 
@@ -36,7 +36,7 @@ async function fetchAICTE(ids) {
         colleges.push({
           id: r.id, name: r.name, city: r.city, state: r.state, cat: r.cat, type: r.type,
           exams: r.exams || [], feeL: r.feeL || null, annual_fee_min: r.feeMin || null,
-          pkgL: r.pkgL || null, link: r.link,
+          pkgL: r.pkgL || null, link: r.link, aicte: true,
         });
       }
     }
@@ -148,14 +148,19 @@ function renderMatrix() {
 
   // Annual tuition
   html += "<tr><td>Annual tuition</td>";
-  for (const { m } of computed) html += `<td>${fmtINR(m.tuition.val)}${m.tuition.est ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ""}${m.waiver > 0 ? ` <br><span class="small muted">after waiver: ${fmtINR(m.tuitionAfterWaiver / 4 * 1? m.tuitionAfterWaiver : m.tuitionAfterWaiver)}</span>` : ""}</td>`;
+  for (const { c, m } of computed) {
+    const label = m.tuition.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
+    const waiverNote = m.waiver > 0 ? ` <br><span class="small muted">waiver applied</span>` : "";
+    html += `<td>${fmtINR(m.tuition.val)}${label}${waiverNote}</td>`;
+  }
   html += "</tr>";
 
   // 4-year hostel/mess
   html += "<tr><td>Est. 4-yr hostel/mess</td>";
-  for (const { m } of computed) {
+  for (const { c, m } of computed) {
     const h = m.hostelCost * 4;
-    html += `<td>${living === "hostel" ? fmtINR(h) + (m.hostel.est ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : "") : "—"}</td>`;
+    const hlabel = m.hostel.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
+    html += `<td>${living === "hostel" ? fmtINR(h) + hlabel : "—"}</td>`;
   }
   html += "</tr>";
 
@@ -171,7 +176,10 @@ function renderMatrix() {
 
   // Median package
   html += "<tr><td>Est. median package</td>";
-  for (const { m } of computed) html += `<td>${fmtINR(m.package.val)}${m.package.est ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ""}</td>`;
+  for (const { c, m } of computed) {
+    const plabel = m.package.est ? (c.aicte ? ' <span class="badge-est">Est. range (AICTE tier)</span>' : ' <span class="badge-est">Est.</span>') : "";
+    html += `<td>${fmtINR(m.package.val)}${plabel}</td>`;
+  }
   html += "</tr>";
 
   // Payback
