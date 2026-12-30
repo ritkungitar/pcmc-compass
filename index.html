@@ -82,7 +82,7 @@
       <div class="hero-search" role="search">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <label class="sr-only" for="global-search">Search everything</label>
-        <input id="global-search" type="search" autocomplete="off" spellcheck="false" aria-label="Search colleges, exams and branches" placeholder="Search JEE, IIT Madras, CSE, BITSAT…" data-i18n-ph="searchPh" />
+        <input id="global-search" type="search" autocomplete="off" spellcheck="false" autocapitalize="none" enterkeyhint="search" aria-label="Search colleges, exams and branches" placeholder="Search JEE, IIT Madras, CSE, BITSAT…" data-i18n-ph="searchPh" />
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
         <div class="search-results" id="search-results" hidden></div>
       </div>
@@ -362,7 +362,7 @@
             </label>
             <label class="pred-input-wrap">
               <span id="pred-score-label">Percentile (0–100)</span>
-              <input id="pred-score" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 98.5" />
+              <input id="pred-score" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="100" step="0.01" placeholder="e.g. 98.5" />
             </label>
             <label class="select-wrap">
               <span>Category</span>
@@ -390,7 +390,7 @@
           <label class="search-wrap">
             <span class="sr-only">Search colleges</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="college-search" type="search" aria-label="Search the college directory" placeholder="Search by college, city or exam…" data-i18n-ph="searchCollegePh" />
+            <input id="college-search" type="search" autocapitalize="none" enterkeyhint="search" aria-label="Search the college directory" placeholder="Search by college, city or exam…" data-i18n-ph="searchCollegePh" />
           </label>
           <label class="select-wrap">
             <span data-i18n="streamLabel">Stream</span>
