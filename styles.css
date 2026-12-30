@@ -87,19 +87,16 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  overflow-x: clip;
   font-family: var(--font);
   font-size: 15.5px;
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
   transition: background 0.35s ease, color 0.35s ease;
 }
 
@@ -3136,7 +3133,6 @@ html[data-theme="dark"] .chip.active {
   html,
   body {
     max-width: 100%;
-    overflow-x: hidden;
   }
 
   .lang-btn,
@@ -3350,6 +3346,50 @@ html[data-theme="dark"] .chip.active {
   font-size: 0.78rem;
   color: var(--muted);
   text-align: center;
+}
+
+.guardrail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guardrail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.guard-checklist {
+  list-style: none;
+  margin: 8px 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guard-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.guard-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
+
+@media (max-width: 760px) {
+  .guardrail-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .home-section {
@@ -3920,3 +3960,12 @@ html[data-theme="dark"] .chip.active {
 .back-to-top { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--brand, #0e7a57); font-size: 1.1rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm, 0 6px 20px rgba(0,0,0,0.08)); }
 .back-to-top:hover, .back-to-top:focus-visible { border-color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+
+/* ---------- UX/Speed polish ---------- */
+html { scroll-behavior: smooth; }
+@media print {
+  #compare-dock, .compare-dock, .feedback-btn, #feedback-btn, .feedback-fab, #feedback-fab { display: none !important; }
+}
+/* prevent CLS: reserve space for college cards */
+.college-card, .college-row { contain: layout style; }
+img { max-width: 100%; height: auto; }

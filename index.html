@@ -4,6 +4,9 @@
   <script src="gate.js"></script>
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0e7a57" />
   <meta name="color-scheme" content="light dark" />
@@ -29,7 +32,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <style id="genie-inline">
+    .genie-pill{position:fixed;bottom:90px;right:16px;z-index:1000;padding:10px 16px;border-radius:9999px;border:1px solid #e5e7eb;background:#1D1D1F;color:#fff;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+    .genie-pill:hover{opacity:.9;}
+    .genie-drawer{position:fixed;bottom:90px;right:16px;width:360px;max-width:calc(100vw - 32px);max-height:70vh;z-index:1001;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;}
+    .genie-drawer[hidden]{display:none;}
+    .genie-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e5e7eb;background:#1D1D1F;color:#fff;}
+    .genie-body{padding:12px 14px;overflow-y:auto;flex:1;font-size:14px;line-height:1.5;}
+    .genie-msg{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:90%;}
+    .genie-msg.bot{background:#f3f4f6;color:#111;}
+    .genie-msg.user{background:#1D1D1F;color:#fff;margin-left:auto;}
+    .genie-chip{display:inline-block;margin:4px 4px 0 0;padding:6px 10px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:13px;}
+    .genie-input-row{display:flex;gap:6px;padding:10px 14px;border-top:1px solid #e5e7eb;}
+    .genie-input{flex:1;padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;}
+    .genie-send{padding:8px 12px;border:none;border-radius:8px;background:#1D1D1F;color:#fff;cursor:pointer;}
+    .genie-reset{background:transparent;border:none;color:#fff;cursor:pointer;font-size:13px;}
+    .genie-close{background:transparent;border:none;color:#fff;cursor:pointer;font-size:18px;line-height:1;}
+    @media (max-width:480px){.genie-pill{bottom:70px;right:12px;}.genie-drawer{bottom:70px;right:8px;left:8px;width:auto;}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -254,6 +275,32 @@
         <a class="home-link" href="map/">College map of India</a>
         <a class="home-link" href="predictor/">Rank predictor</a>
         <a class="home-link home-link-all" href="guides/" data-i18n="guideLinkAll">All guides &amp; branch careers →</a>
+      </div>
+    </section>
+
+    <section class="home-section guardrail-section" id="guardrail" aria-labelledby="guard-title">
+      <div class="home-section-head">
+        <h2 id="guard-title" data-i18n="guardTitle">Counselling &amp; documents guardrail</h2>
+        <p class="section-lead" data-i18n="guardSub">Certificates, fee-refund vs seat-acceptance windows, and JoSAA/CSAB vs state quota.</p>
+      </div>
+      <div class="guardrail-grid">
+        <article class="panel reveal">
+          <h3 data-i18n="guardNotesTitle">Quick notes</h3>
+          <ul class="tick-list">
+            <li data-i18n="guardNoteCategory">Category, EWS and OBC-NCL certificates must be in the exact format asked by JoSAA/CSAB or the state body. Check the date and validity on the official form.</li>
+            <li data-i18n="guardNoteDomicile">Domicile and income certificates are issued by local authorities. Start early; some states need 4–6 weeks.</li>
+            <li data-i18n="guardNoteRefund">Seat acceptance fee and tuition fee have different refund windows. Read the counselling brochure before you pay.</li>
+            <li data-i18n="guardNoteJoSaa">JoSAA/CSAB covers IITs, NITs, IIITs and GFTIs. State quota (KCET, COMEDK, MHT-CET) covers state and private colleges in that state.</li>
+          </ul>
+        </article>
+        <article class="panel reveal">
+          <div class="guardrail-head">
+            <h3 data-i18n="guardChecklistTitle">Readiness checklist</h3>
+            <span class="small muted"><span data-i18n="guardProgress">Ready items</span>: <strong id="guard-progress-count">0/12</strong></span>
+          </div>
+          <ul class="guard-checklist" id="guard-checklist" aria-live="polite"></ul>
+          <button class="link-btn" id="guard-reset" type="button" data-i18n="guardReset">Reset checklist</button>
+        </article>
       </div>
     </section>
 
@@ -579,6 +626,7 @@
           <button class="btn btn-ghost btn-sm" id="saved-csv" type="button" data-i18n="savedCsv">Download CSV</button>
           <button class="btn btn-ghost btn-sm" id="saved-print" type="button" data-i18n="savedPrint">Print / save PDF</button>
           <button class="btn btn-ghost btn-sm" id="saved-share" type="button" data-i18n="savedShare">Share shortlist</button>
+          <button class="btn btn-ghost btn-sm" id="saved-snapshot" type="button" data-i18n="savedSnapshot">Share snapshot</button>
         </div>
         <div class="saved-grid" id="saved-list"></div>
         <div class="empty-state" id="saved-empty" hidden role="status" aria-live="polite">
@@ -888,6 +936,9 @@
       <p class="eyebrow">Side-by-side</p>
       <h2 id="compare-title" data-i18n="compareTitle">Compare colleges</h2>
       <p class="small muted" id="compare-note" data-i18n="compareNote">Fees and packages are approximate. 4-year total adds an estimated ₹3.0L for hostel and mess. Check the official site before you decide.</p>
+      <div class="compare-tools" id="compare-tools">
+        <button class="btn btn-ghost btn-sm" id="compare-snapshot" type="button" data-i18n="compareSnapshot">Share snapshot</button>
+      </div>
       <div class="compare-scroll" id="compare-table"></div>
     </div>
   </div>
@@ -896,7 +947,26 @@
   <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
   <script src="compare.js"></script>
-  <script type="module" src="script.js?v=21"></script>
+  <script type="module" src="script.js?v=23"></script>
+  <script src="bugcatcher.js?v=1"></script>
+
+  <!-- Compass Genie -->
+  <button id="genie-pill" class="genie-pill" type="button" aria-label="Compass Genie">🧞 Genie</button>
+  <div id="genie-drawer" class="genie-drawer" hidden>
+    <div class="genie-head">
+      <strong>Compass Genie</strong>
+      <div class="genie-head-actions">
+        <button id="genie-reset" class="genie-reset" type="button">Reset</button>
+        <button id="genie-close" class="genie-close" type="button" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div id="genie-body" class="genie-body"></div>
+    <div class="genie-input-row">
+      <input id="genie-input" class="genie-input" type="text" placeholder="Ask anything..." />
+      <button id="genie-send" class="genie-send" type="button">Send</button>
+    </div>
+  </div>
+  <script type="module" src="genie.js?v=9"></script>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script>
     (function () {

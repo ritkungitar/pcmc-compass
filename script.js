@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=14";
+import { translate } from "./i18n.js?v=17";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -156,6 +156,7 @@ function applyLanguage() {
   const compareModal = $("#compare-modal");
   if (compareModal && !compareModal.hidden) renderCompareModal();
   populateDashboard();
+  if (typeof renderGuardrail === "function") renderGuardrail();
 }
 
 const ICONS = {
@@ -1733,6 +1734,11 @@ function setupCompare() {
     renderColleges();
   });
   $("#compare-close").addEventListener("click", () => closeOverlay($("#compare-modal")));
+  $("#compare-snapshot")?.addEventListener("click", async () => {
+    if (state.compare.length < 2) return;
+    const text = snapshotCompareText();
+    await shareSnapshotText(text, t("snapshotTitle") || "PCMC Compass snapshot");
+  });
   $("#compare-modal").addEventListener("click", (e) => {
     if (e.target === $("#compare-modal")) closeOverlay($("#compare-modal"));
   });
@@ -1894,7 +1900,13 @@ function renderPredictionSummary() {
       <span class="chance-badge reach">${reach} Reach</span>
       <span class="small muted">${safe + target + reach} colleges accept ${esc(cfg.label.split("(")[0].trim())}</span>
     </div>
-    <p class="small muted">These tags are estimates from past cutoff ranges, not official offers. Use them to shortlist, then check the official counselling cutoff.</p>`;
+    <p class="small muted">These tags are estimates from past cutoff ranges, not official offers. Use them to shortlist, then check the official counselling cutoff.</p>
+    <div class="pred-tools"><button class="btn btn-ghost btn-sm" id="pred-snapshot" type="button" data-i18n="predSnapshot">${esc(t("predSnapshot") || "Share snapshot")}</button></div>`;
+  const snapBtn = $("#pred-snapshot");
+  if (snapBtn) snapBtn.addEventListener("click", async () => {
+    const text = snapshotPredictorText(safe, target, reach);
+    await shareSnapshotText(text, t("snapshotTitle") || "PCMC Compass snapshot");
+  });
 }
 
 /* ---------- Live circulars & sync pill ---------- */
@@ -2202,6 +2214,119 @@ function shortlistText(rows) {
   return lines.join("\n");
 }
 
+async function shareSnapshotText(text, title) {
+  let shared = false;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: title || "PCMC Compass", text });
+      shared = true;
+    }
+  } catch {
+    /* fall through to copy */
+  }
+  if (shared) {
+    toast(t("snapshotShared") || "Snapshot shared", "success");
+    return;
+  }
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {
+    /* try fallback */
+  }
+  if (!copied) copied = copyTextFallback(text);
+  toast(copied ? (t("snapshotCopied") || "Snapshot copied") : `${t("shareCopyFail") || "Copy failed"}\n${text}`, copied ? "success" : "info");
+}
+
+function snapshotShortlistText() {
+  const rows = savedExportRows();
+  const title = t("snapshotTitle") || "PCMC Compass snapshot";
+  const lines = [title, t("snapshotShortlist"), ""];
+  const colleges = rows.filter((r) => r.type === "college");
+  // Safe/Target/Reach split if predictor active
+  let safe = 0, target = 0, reach = 0;
+  if (state.pred && state.pred.active) {
+    for (const c of state.colleges) {
+      const ch = (typeof chanceFor === "function") ? chanceFor(c) : null;
+      if (!ch) continue;
+      if (ch.label === "Safe") safe++;
+      else if (ch.label === "Target") target++;
+      else reach++;
+    }
+  }
+  // top picks
+  lines.push(t("snapshotTopPicks") + ":");
+  for (const m of rows.slice(0, 8)) {
+    lines.push(`- [${m.badge}] ${m.title}`);
+    if (m.sub) lines.push(`  ${m.sub}`);
+  }
+  if (rows.length > 8) lines.push(`  ...and ${rows.length - 8} more`);
+  lines.push("");
+  if (state.pred && state.pred.active) {
+    lines.push(`${t("snapshotSafeTargetReach")}: ${safe} / ${target} / ${reach}`);
+    lines.push("");
+  }
+  // estimated 4-year cost range
+  const feeLs = colleges.map((m) => {
+    const c = findCollege(m.id);
+    return c && Number.isFinite(c.feeL) ? c.feeL : null;
+  }).filter((x) => x !== null);
+  if (feeLs.length) {
+    const min4 = Math.min(...feeLs) * 4;
+    const max4 = Math.max(...feeLs) * 4;
+    lines.push(`${t("snapshotCostRange")}: ₹${min4.toFixed(1)}–${max4.toFixed(1)} L`);
+    lines.push("");
+  }
+  lines.push(t("snapshotDisclaimer") || "Verified / Estimated — figures are indicative. Confirm on official portals.");
+  return lines.join("\n");
+}
+
+function snapshotPredictorText(safe, target, reach) {
+  const title = t("snapshotTitle") || "PCMC Compass snapshot";
+  const examName = { jeemain: "JEE Main", kcet: "KCET", comedk: "COMEDK", bitsat: "BITSAT" }[state.pred.exam] || state.pred.exam;
+  const valueText = state.pred.exam === "jeemain" ? `${state.pred.score} percentile` : state.pred.exam === "bitsat" ? `${state.pred.score} score` : `rank ${state.pred.score}`;
+  const lines = [title, t("snapshotChance"), ""];
+  lines.push(`Exam: ${examName} ${valueText}`);
+  lines.push(`Category: ${state.pred.cat} · Home state: ${state.pred.state}`);
+  lines.push("");
+  lines.push(`${t("snapshotSafe")}: ${safe} · ${t("snapshotTarget")}: ${target} · ${t("snapshotReach")}: ${reach}`);
+  lines.push("");
+  // top safe colleges
+  const safeCols = state.colleges.filter((c) => {
+    const ch = (typeof chanceFor === "function") ? chanceFor(c) : null;
+    return ch && ch.label === "Safe";
+  }).slice(0, 6);
+  if (safeCols.length) {
+    lines.push(t("snapshotTopSafe") + ":");
+    for (const c of safeCols) lines.push(`- ${c.name} (${c.city})`);
+    lines.push("");
+  }
+  lines.push(t("snapshotDisclaimer") || "Verified / Estimated — figures are indicative. Confirm on official portals.");
+  return lines.join("\n");
+}
+
+function snapshotCompareText() {
+  const title = t("snapshotTitle") || "PCMC Compass snapshot";
+  const cols = state.compare.map((id) => findCollege(id)).filter(Boolean);
+  const lines = [title, t("snapshotCompare"), ""];
+  for (const c of cols) {
+    lines.push(`- ${c.name} (${c.city}, ${c.state})`);
+    lines.push(`  ${t("snapshotFee")}: ${c.fee || "—"} · ${c.cat || ""}`);
+    if (Number.isFinite(c.feeL)) lines.push(`  ~4-${t("snapshotYr")}: ₹${(c.feeL * 4).toFixed(1)} L`);
+  }
+  lines.push("");
+  const feeLs = cols.map((c) => c.feeL).filter((x) => Number.isFinite(x));
+  if (feeLs.length) {
+    lines.push(`${t("snapshotCostRange")}: ₹${(Math.min(...feeLs) * 4).toFixed(1)}–${(Math.max(...feeLs) * 4).toFixed(1)} L`);
+    lines.push("");
+  }
+  lines.push(t("snapshotDisclaimer") || "Verified / Estimated — figures are indicative. Confirm on official portals.");
+  return lines.join("\n");
+}
+
 function csvCell(value) {
   return `"${String(value ?? "").replace(/"/g, '""')}"`;
 }
@@ -2310,6 +2435,7 @@ function setupSavedTools() {
   const csvBtn = $("#saved-csv");
   const printBtn = $("#saved-print");
   const shareBtn = $("#saved-share");
+  const snapshotBtn = $("#saved-snapshot");
   copyBtn?.addEventListener("click", async () => {
     const text = shortlistText(savedExportRows());
     let copied = false;
@@ -2375,6 +2501,11 @@ function setupSavedTools() {
     }
     if (!copied) copied = copyTextFallback(url);
     toast(copied ? t("savedShareCopied") : `${t("shareCopyFail")} ${url}`, copied ? "success" : "info");
+  });
+  snapshotBtn?.addEventListener("click", async () => {
+    if (!totalSaved()) return;
+    const text = snapshotShortlistText();
+    await shareSnapshotText(text, t("snapshotTitle") || "PCMC Compass snapshot");
   });
 }
 
@@ -3456,6 +3587,69 @@ function setupFeedback() {
 
 /* ---------- Wire up ---------- */
 
+/* ---------- Counselling & documents guardrail (localStorage only) ---------- */
+const GUARD_KEY = "pcmc-compass-guardrail";
+const GUARD_ITEMS = Array.from({ length: 12 }, (_, i) => `guardItem${i + 1}`);
+function loadGuardChecked() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GUARD_KEY) || "[]");
+    return Array.isArray(raw) ? raw.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+function saveGuardChecked(list) {
+  try {
+    localStorage.setItem(GUARD_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
+  }
+}
+function updateGuardProgress() {
+  const el = $("#guard-progress-count");
+  if (!el) return;
+  el.textContent = `${loadGuardChecked().length}/${GUARD_ITEMS.length}`;
+}
+function renderGuardrail() {
+  const ul = $("#guard-checklist");
+  if (!ul) return;
+  const checked = new Set(loadGuardChecked());
+  ul.innerHTML = GUARD_ITEMS.map((key, i) => {
+    const is = checked.has(String(i));
+    return `<li class="guard-item"><label class="guard-check"><input type="checkbox" data-guard="${i}" ${is ? "checked" : ""} /><span>${esc(t(key))}</span></label></li>`;
+  }).join("");
+  updateGuardProgress();
+}
+function setupGuardrail() {
+  const ul = $("#guard-checklist");
+  if (ul) {
+    ul.addEventListener("click", (e) => {
+      const cb = e.target && e.target.closest ? e.target.closest("input[data-guard]") : null;
+      if (!cb) return;
+      const idx = String(cb.dataset.guard);
+      const set = new Set(loadGuardChecked());
+      if (cb.checked) set.add(idx);
+      else set.delete(idx);
+      saveGuardChecked([...set]);
+      updateGuardProgress();
+    });
+  }
+  const reset = $("#guard-reset");
+
+  if (reset) {
+    reset.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(GUARD_KEY);
+      } catch {
+        /* ignore */
+      }
+      renderGuardrail();
+
+    });
+  }
+  renderGuardrail();
+}
+
 async function init() {
   // Private preview gate redirected this visitor; do not start the app.
   if (window.__PCMC_LOCKED__) return;
@@ -3472,6 +3666,7 @@ async function init() {
   setupTabs();
   setupReveal();
   setupSearch();
+  setupGuardrail();
   fillStreamSelect();
 
   const now = new Date();
@@ -3778,13 +3973,13 @@ async function init() {
     renderExams(new Date());
   });
 
-  // 300ms debounced search so typing stays smooth and Supabase is not hit on every key.
+  // 150ms debounced search so typing stays smooth on mobile.
   let collegeSearchTimer = null;
   $("#college-search").addEventListener("input", (e) => {
     state.pinnedCollege = null;
     state.collegeQuery = e.target.value;
     clearTimeout(collegeSearchTimer);
-    collegeSearchTimer = setTimeout(() => refreshColleges(), 300);
+    collegeSearchTimer = setTimeout(() => refreshColleges(), 150);
   });
   $("#college-stream").addEventListener("change", (e) => {
     state.collegeStream = e.target.value;
