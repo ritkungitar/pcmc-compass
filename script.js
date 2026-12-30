@@ -2358,10 +2358,10 @@ function setupSavedTools() {
       try {
         await navigator.share({ title: t("savedShareTitle") || "PCMC Compass shortlist", text: t("savedShareText") || "My engineering college shortlist", url });
         toast(t("savedShareCopied"), "success");
-        return;
       } catch (e) {
-        if (e && e.name === "AbortError") return;
+        /* user cancelled or share failed; do not fall back to copying */
       }
+      return;
     }
     let copied = false;
     try {
@@ -3437,10 +3437,10 @@ async function init() {
       try {
         await navigator.share({ title: t("shareCollegeTitle") || "PCMC Compass college", text: t("shareCollegeText") || "College details on PCMC Compass", url });
         toast(t("shareCopied"), "success");
-        return;
       } catch (e) {
-        if (e && e.name === "AbortError") return;
+        /* user cancelled or share failed; do not fall back to copying */
       }
+      return;
     }
     let copied = false;
     try {
