@@ -40,17 +40,61 @@
       </span>
       <span class="brand-text">PCMC <em>Compass</em></span>
     </a>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+    </div>
   </header>
   <main class="nf-wrap">
     <div class="nf-card">
       <div class="nf-code">404</div>
-      <h1>Page not found</h1>
-      <p class="muted">This page does not exist or moved. Go back to the home page and try again.</p>
+      <h1 data-t="title">Page not found</h1>
+      <p class="muted" data-t="msg">This page does not exist or moved. Go back to the home page and try again.</p>
       <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-primary" href="./">Go to home</a>
-        <a class="btn btn-ghost" href="./#colleges">Explore colleges</a>
+        <a class="btn btn-primary" href="./" data-t="homeBtn">Go to home</a>
+        <a class="btn btn-ghost" href="./#colleges" data-t="dirBtn">Explore colleges</a>
       </div>
     </div>
   </main>
+
+  <script>
+    const LANG_KEY = "pcmc-compass-lang";
+    let lang = "en";
+    try { if (localStorage.getItem(LANG_KEY) === "hi") lang = "hi"; } catch (e) {}
+
+    const UI = {
+      en: {
+        title: "Page not found",
+        msg: "This page does not exist or moved. Go back to the home page and try again.",
+        homeBtn: "Go to home",
+        dirBtn: "Explore colleges",
+      },
+      hi: {
+        title: "पेज नहीं मिला",
+        msg: "यह पेज मौजूद नहीं है या बदल गया है। होम पेज पर जाएँ और फिर कोशिश करें।",
+        homeBtn: "होम पर जाएँ",
+        dirBtn: "कॉलेज देखें",
+      },
+    };
+    const t = (k) => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+
+    function applyLang() {
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+      const btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.innerHTML =
+          '<span class="lang-opt ' + (lang === "en" ? "on" : "") + '">English</span>' +
+          '<span class="lang-sep" aria-hidden="true">|</span>' +
+          '<span class="lang-opt ' + (lang === "hi" ? "on" : "") + '">हिन्दी</span>';
+        btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
+      }
+    }
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "hi" ? "en" : "hi";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+    applyLang();
+  </script>
 </body>
 </html>

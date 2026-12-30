@@ -1641,27 +1641,26 @@ async function loadHomeStats() {
   }
   const localStates = new Set(state.colleges.map((c) => c.state).filter(Boolean)).size || 29;
   try {
-    const cached = JSON.parse(sessionStorage.getItem("pcmc-home-states") || "null");
+    const cached = JSON.parse(sessionStorage.getItem("pcmc-home-states-v2") || "null");
     if (cached && cached.n) {
       if (Array.isArray(cached.states)) state.allStates = cached.states;
       set("#home-stat-states", cached.n);
       populateWizardStates();
       return;
     }
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/colleges?select=state`, {
-      headers: { apikey: SUPABASE_ANON_KEY },
-    });
-    if (!res.ok) throw new Error("stats fetch failed");
-    const rows = await res.json();
-    const list = [...new Set((Array.isArray(rows) ? rows : []).map((r) => r.state).filter(Boolean))].sort((a, b) =>
-      a.localeCompare(b)
-    );
+    // Supabase caps a single request at 1000 rows, so fetch the precomputed state list instead.
+    const res = await fetch("data/state_counts.json", { cache: "default" });
+    if (!res.ok) throw new Error("states fetch failed");
+    const data = await res.json();
+    const raw = Array.isArray(data.states) ? data.states.map((s) => s.state).filter(Boolean) : [];
+    const list = [...new Set(raw)].sort((a, b) => a.localeCompare(b));
     state.allStates = list;
     populateWizardStates();
-    if (list.length > 0) {
-      set("#home-stat-states", list.length);
+    const n = (data.meta && Number(data.meta.states)) || list.length;
+    if (n > 0) {
+      set("#home-stat-states", n);
       try {
-        sessionStorage.setItem("pcmc-home-states", JSON.stringify({ n: list.length, states: list }));
+        sessionStorage.setItem("pcmc-home-states-v2", JSON.stringify({ n, states: list }));
       } catch {
         /* ignore */
       }
@@ -2849,7 +2848,8 @@ async function handleUser(user) {
 function fillDashStateOptions() {
   const sel = $("#dash-state");
   if (!sel || sel.dataset.filled === "1") return;
-  const states = [...new Set(state.colleges.map((c) => c.state).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const base = Array.isArray(state.allStates) && state.allStates.length ? state.allStates : state.colleges.map((c) => c.state);
+  const states = [...new Set(base.filter(Boolean))].sort((a, b) => a.localeCompare(b));
   for (const st of states) {
     const o = document.createElement("option");
     o.value = st;
