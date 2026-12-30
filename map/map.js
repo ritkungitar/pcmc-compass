@@ -448,6 +448,21 @@ async function init() {
     let timer;
     search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderMarkers, 200); });
   }
+  const locate = $("#map-locate");
+  if (locate) locate.addEventListener("click", () => {
+    if (!navigator.geolocation) { alert("Geolocation not supported."); return; }
+    locate.textContent = "Locating…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        map.flyTo([latitude, longitude], 9);
+        L.marker([latitude, longitude]).addTo(map).bindPopup("You are here").openPopup();
+        locate.textContent = "Locate me";
+      },
+      () => { locate.textContent = "Locate me"; alert("Could not get location."); },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
   const reset = $("#map-reset");
   if (reset) reset.addEventListener("click", () => {
     $("#map-stream").value = "all";
