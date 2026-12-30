@@ -214,7 +214,9 @@ function doImport() {
 }
 
 function exportCsv() {
-  const rows = [["Priority", "College", "City", "State", "Branch", "Exam/Counseling", "Chance", "Quota", "Note"]];
+  const rows = [isHi()
+    ? ["प्राथमिकता", "कॉलेज", "शहर", "राज्य", "ब्रांच", "एग्ज़ाम/काउंसलिंग", "चांस", "कोटा", "नोट"]
+    : ["Priority", "College", "City", "State", "Branch", "Exam/Counseling", "Chance", "Quota", "Note"]];
   choices.forEach((ch, i) => {
     rows.push([i + 1, ch.college?.name || "", ch.college?.city || "", ch.college?.state || "", ch.branch || "", ch.exam || "", ch.chance || "", ch.quota || "", (ch.note || "").replace(/\n/g, " ")]);
   });

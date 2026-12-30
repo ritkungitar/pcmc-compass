@@ -8,6 +8,7 @@ const $ = (sel) => document.querySelector(sel);
 
 let lang = localStorage.getItem(LANG_KEY) || "en";
 function t(key, vars) { return translate(lang, key, vars); }
+function isHi(){ return lang === "hi"; }
 
 function esc(s) { return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
@@ -434,7 +435,9 @@ function toggleSave(id) {
 
 function exportCsv() {
   if (!lastResult) return;
-  const rows = [["College", "City", "State", "Type", "Chance", "Fee/yr", "Exams"]];
+  const rows = [isHi()
+    ? ["कॉलेज", "शहर", "राज्य", "प्रकार", "चांस", "फीस/वर्ष", "एग्ज़ाम"]
+    : ["College", "City", "State", "Type", "Chance", "Fee/yr", "Exams"]];
   for (const it of lastResult.items) {
     const c = it.college;
     rows.push([c.name, c.city, c.state, c.cat, it.chance.label, feeText(c), (c.exams || []).join("; ")]);

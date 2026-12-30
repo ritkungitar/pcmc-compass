@@ -301,7 +301,7 @@ function popupHtml(c) {
   const streams = c.streams.length ? c.streams.map(streamLabel).join(", ") : "—";
   const link = c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : "";
   const saveBtn = `<button type="button" data-save="${esc(c.id)}">${saved.has(String(c.id)) ? t("mapSaved") : t("mapSave")}</button>`;
-  const compareBtn = `<button type="button" class="compare-toggle-btn" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">+ Compare</button>`;
+  const compareBtn = `<button type="button" class="compare-toggle-btn" data-compare-toggle="${esc(c.id)}" data-compare-name="${esc(c.name)}">${lang === "hi" ? "+ तुलना" : "+ Compare"}</button>`;
   return `<div data-college-json='${JSON.stringify(c).replace(/'/g, "&#39;")}'>
     <div class="pname">${esc(c.name)}</div>
     <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.type || "")}</div>
@@ -319,13 +319,14 @@ function selectCollege(c) {
   const fee = c.fee != null ? "₹" + c.fee.toLocaleString("en-IN") + "/yr" : "—";
   const streams = c.streams.length ? c.streams.map(streamLabel).join(", ") : "—";
   const exams = c.exams.length ? c.exams.join(", ") : "—";
+  const hi = lang === "hi";
   $("#map-selected-body").innerHTML = `
-    <div class="row"><strong>Name</strong> ${esc(c.name)}</div>
-    <div class="row"><strong>City</strong> ${esc(c.city)}, ${esc(c.state)}</div>
-    <div class="row"><strong>Type</strong> ${esc(c.type || "")}</div>
-    <div class="row"><strong>Fee/yr</strong> ${fee}</div>
-    <div class="row"><strong>Streams</strong> ${streams}</div>
-    <div class="row"><strong>Exams</strong> ${exams}</div>
+    <div class="row"><strong>${hi ? "नाम" : "Name"}</strong> ${esc(c.name)}</div>
+    <div class="row"><strong>${hi ? "शहर" : "City"}</strong> ${esc(c.city)}, ${esc(c.state)}</div>
+    <div class="row"><strong>${hi ? "प्रकार" : "Type"}</strong> ${esc(c.type || "")}</div>
+    <div class="row"><strong>${hi ? "फीस/वर्ष" : "Fee/yr"}</strong> ${fee}</div>
+    <div class="row"><strong>${hi ? "स्ट्रीम" : "Streams"}</strong> ${streams}</div>
+    <div class="row"><strong>${hi ? "एग्ज़ाम" : "Exams"}</strong> ${exams}</div>
     <div class="actions">
       ${c.link ? `<a class="btn btn-primary btn-sm" href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : ""}
       <button class="btn btn-ghost btn-sm" id="map-save-btn" type="button">${saved.has(String(c.id)) ? t("mapSaved") : t("mapSave")}</button>
