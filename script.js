@@ -2466,6 +2466,62 @@ function buildSearchIndex() {
   return index;
 }
 
+// Smart search: acronym + intent aliases (client-side only).
+const SEARCH_ALIASES = {
+  nit: ["national institute of technology"],
+  iit: ["indian institute of technology"],
+  iiit: ["indian institute of information technology"],
+  gfti: ["government funded technical institute"],
+  bits: ["birla institute of technology and science"],
+  iisc: ["indian institute of science"],
+  rvce: ["rv college of engineering"],
+  bms: ["bms college of engineering"],
+  msrit: ["ms ramaiah institute of technology"],
+  pes: ["pes university"],
+  vit: ["vellore institute of technology"],
+  srm: ["srm institute of science and technology"],
+  dtu: ["delhi technological university"],
+  nsut: ["netaji subhas university of technology"],
+  coep: ["college of engineering pune"],
+  vjti: ["veermata jijabai technological institute"],
+  jadavpur: ["jadavpur university"],
+  cse: ["computer science", "computer science and engineering"],
+  cs: ["computer science"],
+  ece: ["electronics and communication", "electronics & communication"],
+  eee: ["electrical and electronics", "electrical"],
+  mech: ["mechanical"],
+  it: ["information technology"],
+  jee: ["joint entrance examination", "jee main", "jee advanced"],
+  kcet: ["karnataka common entrance test"],
+  comedk: ["comedk uget"],
+  mhtcet: ["mht cet", "maharashtra cet"],
+  ews: ["economically weaker section"],
+  tfw: ["tuition fee waiver"],
+  obc: ["other backward class"],
+  hs: ["home state"],
+  os: ["other state"],
+};
+const ACRONYM_FILTERS = new Set(Object.keys(SEARCH_ALIASES).filter((k) => /^[a-z]{2,5}$/.test(k)));
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const cur = new Array(b.length + 1);
+  for (let i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= b.length; j++) prev[j] = cur[j];
+  }
+  return prev[b.length];
+}
+function normalizeSearch(s) {
+  return String(s || "").toLowerCase().replace(/[\s\-_.]+/g, "");
+}
+
 let searchIndex = [];
 
 function setupSearch() {
@@ -2535,18 +2591,77 @@ function setupSearch() {
       renderResults([], input.value);
       return;
     }
-    const words = query.split(/\s+/);
+    const words = query.split(/\s+/).filter(Boolean);
+    const normQuery = normalizeSearch(query);
+    const aliasKey = normQuery;
+    const aliasExpansion = (SEARCH_ALIASES[aliasKey] || []).join(" ");
+    const expandedQuery = [query, aliasExpansion].join(" ").trim();
+    const expandedWords = expandedQuery.split(/\s+/).filter(Boolean);
+
+    const synthetic = [];
+    if (ACRONYM_FILTERS.has(aliasKey)) {
+      const full = (SEARCH_ALIASES[aliasKey] || [aliasKey])[0] || aliasKey;
+      synthetic.push({
+        type: "Filter",
+        group: "institutes",
+        title: `${aliasKey.toUpperCase()} — ${full.replace(/\b\w/g, (c) => c.toUpperCase())}`,
+        sub: t("searchGroupInstitutes"),
+        hay: `${aliasKey} ${full}`.toLowerCase(),
+        go: () => {
+          close();
+          activateTab("colleges");
+          resetCollegeFilters({ render: false });
+          state.collegeQuery = aliasKey.toUpperCase();
+          const cs = $("#college-search");
+          if (cs) cs.value = aliasKey.toUpperCase();
+          refreshColleges();
+        },
+      });
+    }
+    if (/predict|rank|chance/.test(query))
+      synthetic.push({ type: "Shortcut", group: "shortcuts", title: t("searchJumpPredictor"), sub: "", hay: "predictor rank chance", go: () => { close(); window.location.href = "predictor/"; } });
+    if (/\bmap\b/.test(query))
+      synthetic.push({ type: "Shortcut", group: "shortcuts", title: t("searchJumpMap"), sub: "", hay: "map college map", go: () => { close(); window.location.href = "map/"; } });
+    if (/compare/.test(query))
+      synthetic.push({ type: "Shortcut", group: "shortcuts", title: t("searchJumpCompare"), sub: "", hay: "compare", go: () => { close(); window.location.href = "compare/"; } });
+
     const scored = [];
     for (const item of searchIndex) {
       let score = 0;
-      if (item.title.toLowerCase().startsWith(query)) score += 6;
-      else if (item.title.toLowerCase().includes(query)) score += 4;
-      if (item.hay.includes(query)) score += 2;
-      for (const w of words) if (item.hay.includes(w)) score += 1;
+      const titleL = item.title.toLowerCase();
+      const titleNorm = normalizeSearch(item.title);
+      const hayL = item.hay;
+      const hayNorm = normalizeSearch(item.hay);
+      if (titleL.startsWith(query)) score += 6;
+      else if (titleL.includes(query)) score += 4;
+      if (hayL.includes(query)) score += 2;
+      if (titleNorm.includes(normQuery)) score += 3;
+      if (hayNorm.includes(normQuery)) score += 2;
+      for (const w of words) if (hayL.includes(w)) score += 1;
+      for (const w of expandedWords) if (hayL.includes(w)) score += 1;
+      if (score === 0 && query.length >= 3) {
+        const hayWords = hayL.split(/\s+/);
+        for (const hw of hayWords) {
+          if (editDistance(normQuery, normalizeSearch(hw)) <= 2) {
+            score += 2;
+            break;
+          }
+        }
+      }
       if (score > 0) scored.push({ item, score });
     }
     scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
-    current = scored.slice(0, 8).map((x) => x.item);
+    const mapped = scored.slice(0, 8).map((x) => x.item);
+    for (const it of mapped) {
+      if (!it.group) {
+        if (it.type === "Exam") it.group = "exams";
+        else if (it.type === "College") it.group = "colleges";
+        else if (it.type === "Stream") it.group = "branches";
+        else if (it.type === "Course") it.group = "courses";
+        else it.group = "colleges";
+      }
+    }
+    current = synthetic.concat(mapped).slice(0, 10);
     active = current.length ? 0 : -1;
     renderResults(current, q);
 
@@ -2559,30 +2674,53 @@ function setupSearch() {
       const seen = new Set(current.map((it) => it.title.toLowerCase()));
       const fresh = remoteItems.filter((it) => !seen.has(it.title.toLowerCase()));
       const exactRemote = fresh.filter((it) => it.exact);
-      const merged = (exactRemote.length ? exactRemote.concat(current, fresh.filter((it) => !it.exact)) : current.concat(fresh)).slice(0, 9);
+      const merged = (exactRemote.length ? exactRemote.concat(current, fresh.filter((it) => !it.exact)) : current.concat(fresh)).slice(0, 10);
       current = merged;
       active = current.length ? 0 : -1;
       renderResults(current, q);
     }, 280);
   };
 
+  const GROUP_ORDER = ["shortcuts", "institutes", "exams", "branches", "colleges", "courses"];
+  const groupLabel = (g) => {
+    const key =
+      g === "shortcuts" ? "searchGroupShortcuts" :
+      g === "institutes" ? "searchGroupInstitutes" :
+      g === "exams" ? "searchGroupExams" :
+      g === "branches" ? "searchGroupBranches" :
+      g === "courses" ? "searchGroupCourses" :
+      "searchGroupColleges";
+    return t(key);
+  };
   const renderResults = (items, q) => {
     if (!items.length) {
       resultsEl.innerHTML = q.trim()
-        ? `<p class="search-empty">No match for “${esc(q.trim())}”. Try "JEE", "CSE" or a city name.</p>`
+        ? `<p class="search-empty">${esc(t("searchEmpty"))}</p>`
         : "";
       resultsEl.hidden = !q.trim();
       return;
     }
-    resultsEl.innerHTML = items
-      .map(
-        (it, i) => `
-        <button class="search-item ${i === active ? "sel" : ""}" type="button" data-idx="${i}">
+    const ordered = items.slice().sort((a, b) => {
+      const ga = GROUP_ORDER.indexOf(a.group || "colleges");
+      const gb = GROUP_ORDER.indexOf(b.group || "colleges");
+      if (ga !== gb) return ga - gb;
+      return 0;
+    });
+    let html = "";
+    let currentGroup = null;
+    ordered.forEach((it, i) => {
+      if (it.group !== currentGroup) {
+        currentGroup = it.group;
+        html += `<div class="search-group">${esc(groupLabel(currentGroup))}</div>`;
+      }
+      const idx = items.indexOf(it);
+      html += `
+        <button class="search-item ${idx === active ? "sel" : ""}" type="button" data-idx="${idx}">
           <span class="search-type">${esc(it.type)}</span>
-          <span class="search-text"><strong>${esc(it.title)}</strong><span class="small muted">${esc(it.sub)}</span></span>
-        </button>`
-      )
-      .join("");
+          <span class="search-text"><strong>${esc(it.title)}</strong><span class="small muted">${esc(it.sub || "")}</span></span>
+        </button>`;
+    });
+    resultsEl.innerHTML = html;
     resultsEl.hidden = false;
     resultsEl.querySelectorAll("[data-idx]").forEach((btn) => {
       btn.addEventListener("mousedown", (e) => {

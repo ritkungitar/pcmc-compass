@@ -305,6 +305,16 @@ Object.assign(STRINGS.en, {
   quickNoteJee: "Quick filter: JEE Main & Advanced",
   quickNoteState: "Quick filter: KCET, MHT-CET, WBJEE, TNEA",
   quickNoteSupport: "Quick filter: Scholarships & TFW friendly (government colleges)",
+  searchEmpty: "No match. Try \"JEE\", \"CSE\" or a city name.",
+  searchGroupShortcuts: "Shortcuts",
+  searchGroupInstitutes: "Institutes",
+  searchGroupExams: "Exams",
+  searchGroupBranches: "Branches & streams",
+  searchGroupColleges: "Colleges",
+  searchGroupCourses: "Courses",
+  searchJumpPredictor: "Jump to Predictor",
+  searchJumpMap: "Jump to College Map",
+  searchJumpCompare: "Jump to Compare",
 });
 
 Object.assign(STRINGS.hi, {
@@ -352,6 +362,16 @@ Object.assign(STRINGS.hi, {
   quickNoteJee: "त्वरित फ़िल्टर: JEE Main और Advanced",
   quickNoteState: "त्वरित फ़िल्टर: KCET, MHT-CET, WBJEE, TNEA",
   quickNoteSupport: "त्वरित फ़िल्टर: छात्रवृत्ति और TFW (सरकारी कॉलेज)",
+  searchEmpty: "कोई मैच नहीं। \"JEE\", \"CSE\" या शहर का नाम आज़माएँ।",
+  searchGroupShortcuts: "शॉर्टकट",
+  searchGroupInstitutes: "संस्थान",
+  searchGroupExams: "परीक्षाएँ",
+  searchGroupBranches: "ब्रांच और स्ट्रीम",
+  searchGroupColleges: "कॉलेज",
+  searchGroupCourses: "कोर्स",
+  searchJumpPredictor: "प्रेडिक्टर पर जाएँ",
+  searchJumpMap: "कॉलेज मैप पर जाएँ",
+  searchJumpCompare: "कम्पेयर पर जाएँ",
 });
 
 // Pass 4: AICTE course and intake info on college cards
