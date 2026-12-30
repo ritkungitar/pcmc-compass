@@ -34,7 +34,8 @@
     if (!main) return;
     const key = main.dataset.howto;
     if (!key || !howto[key]) return;
-    if (document.getElementById("howto-strip")) return;
+    const existingHowto = document.getElementById("howto-strip");
+    if (existingHowto) existingHowto.remove();
     const steps = isHi() ? howto[key].hi : howto[key].en;
     const strip = document.createElement("div");
     strip.id = "howto-strip";
@@ -110,10 +111,33 @@
     document.head.appendChild(s);
   }
 
+  function translateNav() {
+    const L = isHi();
+    document.querySelectorAll(".nav-more-btn").forEach((b) => { b.textContent = L ? "अधिक ▾" : "More ▾"; });
+    document.querySelectorAll(".nav-more-menu a").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (href.indexOf("choices") !== -1) a.textContent = L ? "चॉइस फिलिंग" : "Choice Filling";
+      else if (href.indexOf("finance") !== -1) a.textContent = L ? "फ़ाइनेंस और लोन" : "Finance & Loans";
+    });
+  }
+
+  function refreshStrips() {
+    injectHowto();
+    injectLegend();
+    translateNav();
+  }
+
+  function setupLangWatch() {
+    const btn = document.getElementById("lang-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => setTimeout(refreshStrips, 0));
+  }
+
   function init() {
     injectStyles();
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-    else run();
+    const start = () => { run(); setupLangWatch(); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
   }
   function closeAllNavMore() {
     document.querySelectorAll(".nav-more.open").forEach((wrap) => {
@@ -173,8 +197,7 @@
   }
 
   function run() {
-    injectHowto();
-    injectLegend();
+    refreshStrips();
     setupGlossary();
     setupNavMore();
   }
