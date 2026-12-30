@@ -1,7 +1,7 @@
 import { translate } from "./i18n.js?v=17";
 
 const LANG_KEY = "pcmc-compass-lang";
-const STORE_KEY = "pcmc-genie-chat-v2";
+const STORE_KEY = "pcmc-genie-chat-v3";
 const SAVED_KEY = "pcmc-compass-saved";
 
 function lang() { try { return localStorage.getItem(LANG_KEY) || "en"; } catch (e) { return "en"; } }
@@ -37,10 +37,15 @@ function loadChat() {
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
+
 function formatBotText(text) {
-  const lines = String(text).split(/\n/);
+  const lines = String(text == null ? "" : text).split(/\n/);
   let html = "";
   let inList = false;
   lines.forEach((raw) => {
@@ -52,15 +57,35 @@ function formatBotText(text) {
       return;
     }
     if (inList) { html += "</ul>"; inList = false; }
-    // bold **text**
-    let safe = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const safe = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     html += "<p>" + safe + "</p>";
   });
   if (inList) html += "</ul>";
   return html || escapeHtml(text);
 }
 
-function addMsg(text, role, chips, actions) {
+// Bilingual card titles for topic replies
+const TOPIC_TITLES = {
+  kcet: { en: "KCET", hi: "KCET" },
+  jee: { en: "JEE Main", hi: "JEE Main" },
+  fee: { en: "Fees & Cost", hi: "फीस और खर्च" },
+  compare: { en: "Compare Colleges", hi: "कॉलेज तुलना" },
+  map: { en: "College Map", hi: "कॉलेज मैप" },
+  loan: { en: "Loans & EMI", hi: "लोन और EMI" },
+  cutoff: { en: "Cutoff & Rank", hi: "कटऑफ और रैंक" },
+  docs: { en: "Documents & Refund", hi: "दस्तावेज़ और रिफंड" },
+  timeline: { en: "Timeline & Dates", hi: "टाइमलाइन और तारीखें" },
+  legend: { en: "Legend", hi: "लेजेंड" },
+  glossary: { en: "Glossary", hi: "ग्लॉसरी" },
+  choices: { en: "Choice Filling", hi: "चॉइस फिलिंग" },
+  exams: { en: "Exams", hi: "परीक्षाएँ" },
+};
+function topicTitle(key) {
+  const o = TOPIC_TITLES[key];
+  return o ? (isHi() ? o.hi : o.en) : "";
+}
+
+function addMsg(text, role, chips, actions, title) {
   const body = el("genie-body");
   if (!body) return;
   const div = document.createElement("div");
@@ -68,33 +93,22 @@ function addMsg(text, role, chips, actions) {
   if (role === "user") {
     div.textContent = text;
   } else {
-    div.innerHTML = formatBotText(text);
+    let html = "";
+    if (title) html += '<div class="genie-card-title">' + escapeHtml(title) + "</div>";
+    html += '<div class="genie-card-body">' + formatBotText(text) + "</div>";
+    if (actions && actions.length) {
+      html += '<div class="genie-actions">' + actions.map((a) =>
+        '<button class="genie-action-btn" type="button" data-action="' + escapeHtml(a.id) + '"><span>' + escapeHtml(t(a.label)) + "</span></button>"
+      ).join("") + "</div>";
+    }
+    if (chips && chips.length) {
+      html += '<div class="genie-options">' + chips.map((c) =>
+        '<button class="genie-option" type="button" data-chip="' + escapeHtml(c) + '">' + escapeHtml(t(c)) + "</button>"
+      ).join("") + "</div>";
+    }
+    div.innerHTML = html;
   }
   body.appendChild(div);
-  if (chips && chips.length) {
-    const chipWrap = document.createElement("div");
-    chipWrap.className = "genie-chips";
-    chips.forEach((c) => {
-      const btn = document.createElement("button");
-      btn.className = "genie-chip";
-      btn.textContent = t(c);
-      btn.addEventListener("click", () => handleChip(c));
-      chipWrap.appendChild(btn);
-    });
-    body.appendChild(chipWrap);
-  }
-  if (actions && actions.length) {
-    const actWrap = document.createElement("div");
-    actWrap.className = "genie-actions";
-    actions.forEach((a) => {
-      const btn = document.createElement("button");
-      btn.className = "genie-action-btn";
-      btn.textContent = t(a.label);
-      btn.addEventListener("click", () => handleAction(a.id));
-      actWrap.appendChild(btn);
-    });
-    body.appendChild(actWrap);
-  }
   body.scrollTop = body.scrollHeight;
   saveChat();
 }
@@ -125,28 +139,30 @@ function highlight(sel) {
 
 function showGlossary() {
   const terms = ["Cutoff", "Closing Rank", "HS Quota", "Net Cost", "EMI Moratorium", "Refund Window"];
-  addMsg(t("genieGlossaryIntro"), "bot", [], terms.map((term) => ({ id: "glossaryTerm:" + term, label: term })));
+  addMsg(t("genieGlossaryIntro"), "bot", [], terms.map((term) => ({ id: "glossaryTerm:" + term, label: term })), topicTitle("glossary"));
 }
 
 function handleGlossaryTerm(term) {
   const g = (window.__GENIE_GLOSSARY__ && window.__GENIE_GLOSSARY__[term]) || null;
   const text = g ? (isHi() ? g.hi : g.en) : term;
-  addMsg(term + ": " + text, "bot");
+  addMsg(text, "bot", [], [], term);
 }
 
 // Flows
 const FLOWS = {
   student: {
+    title: "genieChipStudent",
     steps: [
       { q: "genieFlowStudentQ1", chips: ["genieChipJee", "genieChipKcet", "genieChipComedk", "genieChipBitsat", "genieChipState"] },
       { q: "genieFlowStudentQ2", chips: ["genieChipLowFee", "genieChipPlacement", "genieChipLocation", "genieChipBalance"] },
     ],
-    result: (answers) => ({
+    result: () => ({
       text: t("genieFlowStudentResult"),
       actions: [{ id: "openPredictor", label: "genieActPredictor" }, { id: "openMap", label: "genieActMap" }, { id: "openCompare", label: "genieActCompare" }],
     }),
   },
   parent: {
+    title: "genieChipParent",
     steps: [
       { q: "genieFlowParentQ1", chips: ["genieChipCost", "genieChipLoan", "genieChipDocs"] },
     ],
@@ -156,6 +172,7 @@ const FLOWS = {
     }),
   },
   teacher: {
+    title: "genieChipTeacher",
     steps: [
       { q: "genieFlowTeacherQ1", chips: ["genieChipEligibility", "genieChipChoices", "genieChipHandout"] },
     ],
@@ -174,50 +191,64 @@ function startFlow(type) {
   flowAnswers = [];
   if (!flow) return;
   const step = flow.steps[0];
-  addMsg(t(step.q), "bot", step.chips, []);
+  addMsg(t(step.q), "bot", step.chips, [], t(flow.title));
 }
+
+const CHIP_ACTIONS = {
+  genieChipStudent: () => startFlow("student"),
+  genieChipParent: () => startFlow("parent"),
+  genieChipTeacher: () => startFlow("teacher"),
+  genieChipGlossary: () => showGlossary(),
+  genieChipCost: () => handleAction("openCompare"),
+  genieChipLoan: () => handleAction("openFinance"),
+  genieChipDocs: () => handleAction("openDocs"),
+  genieChipChoices: () => handleAction("openChoices"),
+  genieChipCompare: () => handleAction("openCompare"),
+  genieChipMap: () => handleAction("openMap"),
+  genieChipPredictor: () => handleAction("openPredictor"),
+  genieChipTimeline: () => handleAction("openTimeline"),
+  genieChipLegend: () => handleAction("openLegend"),
+  genieChipExams: () => handleAction("openExams"),
+  genieChipFinance: () => handleAction("openFinance"),
+  genieChipGuardrail: () => handleAction("openDocs"),
+};
 
 function handleChip(chip) {
   addMsg(t(chip), "user");
   if (flow) {
+    const cur = flow;
+    const title = t(cur.title);
     flowAnswers.push(chip);
     const idx = flowAnswers.length;
-    if (idx < flow.steps.length) {
-      const step = flow.steps[idx];
-      setTimeout(() => addMsg(t(step.q), "bot", step.chips, []), 200);
+    if (idx < cur.steps.length) {
+      const step = cur.steps[idx];
+      setTimeout(() => addMsg(t(step.q), "bot", step.chips, [], title), 200);
     } else {
-      const r = flow.result(flowAnswers);
-      setTimeout(() => addMsg(r.text, "bot", [], r.actions), 200);
+      const r = cur.result(flowAnswers);
+      setTimeout(() => addMsg(r.text, "bot", [], r.actions, title), 200);
       flow = null;
     }
     return;
   }
-  // quick-reply chips map to flows/actions
-  const map = {
-    genieChipStudent: () => startFlow("student"),
-    genieChipParent: () => startFlow("parent"),
-    genieChipTeacher: () => startFlow("teacher"),
-    genieChipGlossary: () => showGlossary(),
-  };
-  if (map[chip]) setTimeout(map[chip], 200);
+  if (CHIP_ACTIONS[chip]) setTimeout(CHIP_ACTIONS[chip], 200);
   else handleAction(chip);
 }
 
 // Keyword matching
 const KEYWORDS = [
-  { keys: ["kcet", "karnataka"], reply: "genieKwKcet", chips: ["genieChipGlossary"], actions: [{ id: "openExams", label: "genieActExams" }] },
-  { keys: ["jee", "main", "advanced"], reply: "genieKwJee", chips: ["genieChipGlossary"], actions: [{ id: "openPredictor", label: "genieActPredictor" }] },
-  { keys: ["fee", "fees", "cost", "lakh", "फीस"], reply: "genieKwFee", chips: ["genieChipCost"], actions: [{ id: "openCompare", label: "genieActCompare" }] },
-  { keys: ["compare"], reply: "genieKwCompare", chips: [], actions: [{ id: "openCompare", label: "genieActCompare" }] },
-  { keys: ["map", "location", "near"], reply: "genieKwMap", chips: [], actions: [{ id: "openMap", label: "genieActMap" }] },
-  { keys: ["loan", "emi", "finance"], reply: "genieKwLoan", chips: ["genieChipLoan"], actions: [{ id: "openFinance", label: "genieActFinance" }] },
-  { keys: ["cutoff", "rank", "closing"], reply: "genieKwCutoff", chips: ["genieChipGlossary"], actions: [{ id: "openPredictor", label: "genieActPredictor" }] },
-  { keys: ["document", "refund", "docs"], reply: "genieKwDocs", chips: ["genieChipDocs"], actions: [{ id: "openDocs", label: "genieActDocs" }] },
-  { keys: ["timeline", "date", "deadline"], reply: "genieKwTimeline", chips: [], actions: [{ id: "openTimeline", label: "genieActTimeline" }] },
-  { keys: ["legend"], reply: "genieKwLegend", chips: [], actions: [{ id: "openLegend", label: "genieActLegend" }] },
-  { keys: ["glossary"], reply: "genieKwGlossary", chips: [], actions: [{ id: "openGlossary", label: "genieActGlossary" }] },
-  { keys: ["choice", "choices", "filling"], reply: "genieKwChoices", chips: ["genieChipChoices"], actions: [{ id: "openChoices", label: "genieActChoices" }] },
-  { keys: ["exam", "exams"], reply: "genieKwExams", chips: [], actions: [{ id: "openExams", label: "genieActExams" }] },
+  { keys: ["kcet", "karnataka"], title: "kcet", reply: "genieKwKcet", chips: ["genieChipGlossary"], actions: [{ id: "openExams", label: "genieActExams" }] },
+  { keys: ["jee", "main", "advanced"], title: "jee", reply: "genieKwJee", chips: ["genieChipGlossary"], actions: [{ id: "openPredictor", label: "genieActPredictor" }] },
+  { keys: ["fee", "fees", "cost", "lakh", "फीस"], title: "fee", reply: "genieKwFee", chips: ["genieChipCost"], actions: [{ id: "openCompare", label: "genieActCompare" }] },
+  { keys: ["compare"], title: "compare", reply: "genieKwCompare", chips: [], actions: [{ id: "openCompare", label: "genieActCompare" }] },
+  { keys: ["map", "location", "near"], title: "map", reply: "genieKwMap", chips: [], actions: [{ id: "openMap", label: "genieActMap" }] },
+  { keys: ["loan", "emi", "finance"], title: "loan", reply: "genieKwLoan", chips: ["genieChipLoan"], actions: [{ id: "openFinance", label: "genieActFinance" }] },
+  { keys: ["cutoff", "rank", "closing"], title: "cutoff", reply: "genieKwCutoff", chips: ["genieChipGlossary"], actions: [{ id: "openPredictor", label: "genieActPredictor" }] },
+  { keys: ["document", "refund", "docs"], title: "docs", reply: "genieKwDocs", chips: ["genieChipDocs"], actions: [{ id: "openDocs", label: "genieActDocs" }] },
+  { keys: ["timeline", "date", "deadline"], title: "timeline", reply: "genieKwTimeline", chips: [], actions: [{ id: "openTimeline", label: "genieActTimeline" }] },
+  { keys: ["legend"], title: "legend", reply: "genieKwLegend", chips: [], actions: [{ id: "openLegend", label: "genieActLegend" }] },
+  { keys: ["glossary"], title: "glossary", reply: "genieKwGlossary", chips: [], actions: [{ id: "openGlossary", label: "genieActGlossary" }] },
+  { keys: ["choice", "choices", "filling"], title: "choices", reply: "genieKwChoices", chips: ["genieChipChoices"], actions: [{ id: "openChoices", label: "genieActChoices" }] },
+  { keys: ["exam", "exams"], title: "exams", reply: "genieKwExams", chips: [], actions: [{ id: "openExams", label: "genieActExams" }] },
 ];
 
 function matchKeyword(q) {
@@ -241,7 +272,7 @@ function doSend() {
   addMsg(q, "user");
   const k = matchKeyword(q);
   if (k) {
-    setTimeout(() => addMsg(t(k.reply), "bot", k.chips, k.actions), 200);
+    setTimeout(() => addMsg(t(k.reply), "bot", k.chips, k.actions, topicTitle(k.title)), 200);
   } else {
     const suggestions = fallbackSuggestions();
     setTimeout(() => addMsg(t("genieFallback"), "bot", [], suggestions.map((s) => ({ id: "glossaryTerm:" + s, label: s }))), 200);
@@ -283,6 +314,17 @@ function init() {
   if (sendBtn) sendBtn.addEventListener("click", doSend);
   const input = el("genie-input");
   if (input) input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doSend(); } });
+
+  // Delegated clicks: works for restored chat HTML too.
+  const bodyEl = el("genie-body");
+  if (bodyEl) {
+    bodyEl.addEventListener("click", (e) => {
+      const chipEl = e.target.closest("[data-chip]");
+      if (chipEl) { handleChip(chipEl.getAttribute("data-chip")); return; }
+      const actEl = e.target.closest("[data-action]");
+      if (actEl) { handleAction(actEl.getAttribute("data-action")); return; }
+    });
+  }
 
   // expose glossary
   if (!window.__GENIE_GLOSSARY__) {

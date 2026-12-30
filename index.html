@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <style id="genie-inline">
     .genie-pill{position:fixed;bottom:90px;right:16px;z-index:1000;padding:12px 18px;border-radius:9999px;border:none;background:#1D1D1F;color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;transition:transform .15s ease,box-shadow .15s ease;}
     .genie-pill:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.3);}
@@ -59,6 +59,13 @@
     .genie-quickstart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0;}
     .genie-quickstart button{padding:10px 8px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#1D1D1F;text-align:center;transition:all .15s ease;}
     .genie-quickstart button:hover{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    .genie-card-title{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;}
+    .genie-card-body p{margin:0 0 4px;}
+    .genie-card-body p:last-child{margin-bottom:0;}
+    .genie-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px;}
+    .genie-option{display:flex;align-items:center;justify-content:center;padding:10px 10px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:#1D1D1F;text-align:center;transition:all .15s ease;}
+    .genie-option:hover{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    @media (max-width:480px){.genie-options{grid-template-columns:1fr;}}
     @media (max-width:480px){.genie-pill{bottom:70px;right:12px;padding:10px 14px;}.genie-drawer{bottom:70px;right:8px;left:8px;width:auto;max-height:72vh;}}
   </style>
 </head>
@@ -976,7 +983,7 @@
       <button id="genie-send" class="genie-send" type="button">Send</button>
     </div>
   </div>
-  <script type="module" src="genie.js?v=10"></script>
+  <script type="module" src="genie.js?v=11"></script>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script>
     (function () {
@@ -988,6 +995,6 @@
       b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
     })();
   </script>
-  <script src="ui-strips.js"></script>
+  <script src="ui-strips.js?v=2"></script>
 </body>
 </html>

@@ -45,8 +45,14 @@
 
   // Inject legend bar
   function injectLegend() {
-    const host = document.getElementById("legend-bar");
-    if (!host) return;
+    let host = document.getElementById("legend-bar");
+    if (!host) {
+      const main = document.querySelector("main");
+      if (!main) return;
+      host = document.createElement("div");
+      host.id = "legend-bar";
+      main.insertBefore(host, main.firstChild);
+    }
     const L = isHi();
   const items = [
       { cls: "safe", label: L ? "सेफ" : "Safe" },
@@ -109,31 +115,59 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
     else run();
   }
+  function closeAllNavMore() {
+    document.querySelectorAll(".nav-more.open").forEach((wrap) => {
+      wrap.classList.remove("open");
+      const btn = wrap.querySelector(".nav-more-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  function positionNavMenu(wrap) {
+    const btn = wrap.querySelector(".nav-more-btn");
+    const menu = wrap.querySelector(".nav-more-menu");
+    if (!btn || !menu) return;
+    if (!window.matchMedia("(max-width: 1280px)").matches) return;
+    const r = btn.getBoundingClientRect();
+    const mw = menu.offsetWidth || 200;
+    let left = Math.min(r.left, window.innerWidth - mw - 8);
+    if (left < 8) left = 8;
+    menu.style.position = "fixed";
+    menu.style.top = (r.bottom + 6) + "px";
+    menu.style.left = left + "px";
+    menu.style.right = "auto";
+    menu.style.zIndex = "1200";
+  }
   function setupNavMore() {
     document.querySelectorAll(".nav-more").forEach((wrap) => {
       const btn = wrap.querySelector(".nav-more-btn");
+      const menu = wrap.querySelector(".nav-more-menu");
       if (!btn) return;
       btn.setAttribute("aria-expanded", wrap.classList.contains("open") ? "true" : "false");
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const open = wrap.classList.toggle("open");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const willOpen = !wrap.classList.contains("open");
+        closeAllNavMore();
+        if (willOpen) {
+          wrap.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          positionNavMenu(wrap);
+        }
       });
+      if (menu) {
+        menu.addEventListener("click", (e) => { e.stopPropagation(); });
+      }
     });
     document.addEventListener("click", (e) => {
       if (e.target.closest(".nav-more")) return;
-      document.querySelectorAll(".nav-more.open").forEach((wrap) => {
-        wrap.classList.remove("open");
-        const btn = wrap.querySelector(".nav-more-btn");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-      });
+      closeAllNavMore();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      document.querySelectorAll(".nav-more.open").forEach((wrap) => {
-        wrap.classList.remove("open");
-        const btn = wrap.querySelector(".nav-more-btn");
-        if (btn) btn.setAttribute("aria-expanded", "false");
+      if (e.key === "Escape") closeAllNavMore();
+    });
+    window.addEventListener("resize", () => {
+      closeAllNavMore();
+      document.querySelectorAll(".nav-more-menu").forEach((m) => {
+        m.style.position = ""; m.style.top = ""; m.style.left = ""; m.style.right = ""; m.style.zIndex = "";
       });
     });
   }
