@@ -1205,7 +1205,7 @@ function collegeCardHtml(c) {
           ${reportBtn}
           ${moreBtn}
           <label class="compare-check ${compared ? "on" : ""}" title="Add to compare (max 3)">
-            <input type="checkbox" data-compare="${esc(c.id)}" ${compared ? "checked" : ""} />
+            <input type="checkbox" data-compare="${esc(c.id)}" aria-label="Compare ${esc(c.name)}" ${compared ? "checked" : ""} />
             <span class="compare-box" aria-hidden="true"></span>
             <span>${esc(t("compare"))}</span>
           </label>
