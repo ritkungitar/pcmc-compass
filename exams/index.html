@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../gate.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D1D1F" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Exam command center — PCMC Compass</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pcmc-compass-theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=12" />
+  <link rel="stylesheet" href="exams.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow glow-a"></div>
+    <div class="ambient-glow glow-b"></div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../" aria-label="PCMC Compass home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">PCMC <em>Compass</em></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-link" href="../#colleges">Colleges</a>
+      <a class="nav-link" href="../map/">College Map</a>
+      <a class="nav-link" href="../predictor/">Predictor</a>
+      <a class="nav-link" href="../choices/">Choice Filling</a>
+      <a class="nav-link" href="../exams/">Exams</a>
+      <a class="nav-link" href="../finance/">Finance &amp; Loans</a>
+      <a class="nav-link nav-plus" href="../pro/"><span>Compass Plus</span><span class="nav-plus-badge">New</span></a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <button class="theme-toggle icon-btn" id="theme-toggle" type="button" aria-label="Switch dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="exams-page">
+    <section class="exams-hero">
+      <a class="back-link" href="../">← Home</a>
+      <h1>Exam &amp; counseling command center</h1>
+      <p class="lead">Track all 14 exams, countdowns, and overlaps. Export to calendar.</p>
+    </section>
+
+    <section class="exams-toolbar">
+      <div class="pill-row" id="exam-chips"></div>
+      <div class="toolbar-actions">
+        <button class="btn btn-ghost" id="toggle-all" type="button">All 14 exams</button>
+        <button class="btn btn-primary" id="export-ics" type="button">Export My 2027 Exam Schedule (.ics)</button>
+      </div>
+    </section>
+
+    <div id="overlap-alerts" class="warnings"></div>
+
+    <section id="milestone-groups"></section>
+  </main>
+
+  <footer class="footer">
+    <p class="small muted">Data: official exam portals. Always verify dates on the official site before you pay a fee.</p>
+    <p class="small muted"><a href="https://github.com/ritkungitar/pcmc-compass/issues" target="_blank" rel="noopener">Report an issue ↗</a></p>
+  </footer>
+
+  <script src="../compare.js"></script>
+  <script src="../i18n.js?v=14"></script>
+  <script type="module" src="exams.js"></script>
+</body>
+</html>

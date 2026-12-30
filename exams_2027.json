@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "title": "PCMC entrance exams 2027 schedule",
+    "last_verified": "2026-12-30",
+    "note": "Dates collected from official exam websites. Many 2027 dates are tentative. Always confirm on the official portal before paying a fee."
+  },
+  "exams": [
+    {
+      "id": "jeemain",
+      "name": "JEE Main 2027",
+      "body": "National Testing Agency (NTA)",
+      "link": "https://jeemain.nta.nic.in/",
+      "checkUrl": "https://jeemain.nta.nic.in/",
+      "milestones": [
+        {
+          "id": "jeemain-reg",
+          "title": "Registration",
+          "start": null,
+          "end": "2026-11-22",
+          "is_tentative": false,
+          "official_url": "https://jeemain.nta.nic.in/"
+        },
+        {
+          "id": "jeemain-exam",
+          "title": "Exam",
+          "start": "2027-01-20",
+          "end": "2027-01-28",
+          "is_tentative": false,
+          "official_url": "https://jeemain.nta.nic.in/"
+        },
+        {
+          "id": "jeemain-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://jeemain.nta.nic.in/"
+        },
+        {
+          "id": "jeemain-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://jeemain.nta.nic.in/"
+        }
+      ]
+    },
+    {
+      "id": "jeeadvanced",
+      "name": "JEE Advanced 2027",
+      "body": "IIT Delhi (organising institute)",
+      "link": "https://jeeadv.ac.in/",
+      "checkUrl": "https://jeeadv.ac.in/",
+      "milestones": [
+        {
+          "id": "jeeadvanced-exam",
+          "title": "Exam",
+          "start": "2027-05-23",
+          "end": "2027-05-23",
+          "is_tentative": false,
+          "official_url": "https://jeeadv.ac.in/"
+        },
+        {
+          "id": "jeeadvanced-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://jeeadv.ac.in/"
+        },
+        {
+          "id": "jeeadvanced-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://jeeadv.ac.in/"
+        }
+      ]
+    },
+    {
+      "id": "bitsat",
+      "name": "BITSAT 2027",
+      "body": "BITS Pilani",
+      "link": "https://admissions.bits-pilani.ac.in/",
+      "checkUrl": "https://admissions.bits-pilani.ac.in/",
+      "milestones": [
+        {
+          "id": "bitsat-reg",
+          "title": "Registration",
+          "start": "2026-12-28",
+          "end": "2027-03-23",
+          "is_tentative": false,
+          "official_url": "https://admissions.bits-pilani.ac.in/"
+        },
+        {
+          "id": "bitsat-exam",
+          "title": "Exam",
+          "start": "2027-04-20",
+          "end": "2027-04-22",
+          "is_tentative": false,
+          "official_url": "https://admissions.bits-pilani.ac.in/"
+        },
+        {
+          "id": "bitsat-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://admissions.bits-pilani.ac.in/"
+        },
+        {
+          "id": "bitsat-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://admissions.bits-pilani.ac.in/"
+        }
+      ]
+    },
+    {
+      "id": "kcet",
+      "name": "KCET 2027",
+      "body": "Karnataka Examinations Authority (KEA)",
+      "link": "https://cetonline.karnataka.gov.in/kea/",
+      "checkUrl": "https://cetonline.karnataka.gov.in/kea/",
+      "milestones": [
+        {
+          "id": "kcet-reg",
+          "title": "Registration",
+          "start": "2027-01-10",
+          "end": "2027-02-10",
+          "is_tentative": false,
+          "official_url": "https://cetonline.karnataka.gov.in/kea/"
+        },
+        {
+          "id": "kcet-exam",
+          "title": "Exam",
+          "start": "2027-04-16",
+          "end": "2027-04-17",
+          "is_tentative": false,
+          "official_url": "https://cetonline.karnataka.gov.in/kea/"
+        },
+        {
+          "id": "kcet-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cetonline.karnataka.gov.in/kea/"
+        },
+        {
+          "id": "kcet-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cetonline.karnataka.gov.in/kea/"
+        }
+      ]
+    },
+    {
+      "id": "comedk",
+      "name": "COMEDK UGET 2027",
+      "body": "COMEDK",
+      "link": "https://www.comedk.org/",
+      "checkUrl": "https://www.comedk.org/",
+      "milestones": [
+        {
+          "id": "comedk-exam",
+          "title": "Exam",
+          "start": "2027-05-08",
+          "end": "2027-05-08",
+          "is_tentative": false,
+          "official_url": "https://www.comedk.org/"
+        },
+        {
+          "id": "comedk-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.comedk.org/"
+        },
+        {
+          "id": "comedk-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.comedk.org/"
+        }
+      ]
+    },
+    {
+      "id": "mhtcet",
+      "name": "MHT CET 2027 (PCM)",
+      "body": "Maharashtra State CET Cell",
+      "link": "https://cetcell.mahacet.org/",
+      "checkUrl": "https://cetcell.mahacet.org/",
+      "milestones": [
+        {
+          "id": "mhtcet-exam",
+          "title": "Exam",
+          "start": "2027-04-16",
+          "end": "2027-05-15",
+          "is_tentative": true,
+          "official_url": "https://cetcell.mahacet.org/"
+        },
+        {
+          "id": "mhtcet-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cetcell.mahacet.org/"
+        },
+        {
+          "id": "mhtcet-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cetcell.mahacet.org/"
+        }
+      ]
+    },
+    {
+      "id": "wbjee",
+      "name": "WBJEE 2027",
+      "body": "WBJEE Board, West Bengal",
+      "link": "https://wbjeeb.nic.in/",
+      "checkUrl": "https://wbjeeb.nic.in/",
+      "milestones": [
+        {
+          "id": "wbjee-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://wbjeeb.nic.in/"
+        },
+        {
+          "id": "wbjee-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://wbjeeb.nic.in/"
+        }
+      ]
+    },
+    {
+      "id": "viteee",
+      "name": "VITEEE 2027",
+      "body": "VIT (Vellore, Chennai, AP, Bhopal)",
+      "link": "https://viteee.vit.ac.in/",
+      "checkUrl": "https://viteee.vit.ac.in/",
+      "milestones": [
+        {
+          "id": "viteee-reg",
+          "title": "Registration",
+          "start": "2026-10-20",
+          "end": "2027-03-31",
+          "is_tentative": false,
+          "official_url": "https://viteee.vit.ac.in/"
+        },
+        {
+          "id": "viteee-exam",
+          "title": "Exam",
+          "start": "2027-04-27",
+          "end": "2027-05-02",
+          "is_tentative": true,
+          "official_url": "https://viteee.vit.ac.in/"
+        },
+        {
+          "id": "viteee-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://viteee.vit.ac.in/"
+        },
+        {
+          "id": "viteee-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://viteee.vit.ac.in/"
+        }
+      ]
+    },
+    {
+      "id": "aeee",
+      "name": "AEEE 2027 (Amrita)",
+      "body": "Amrita Vishwa Vidyapeetham",
+      "link": "https://aeee.amrita.edu/",
+      "checkUrl": "https://aeee.amrita.edu/",
+      "milestones": [
+        {
+          "id": "aeee-reg",
+          "title": "Registration",
+          "start": "2026-11-07",
+          "end": null,
+          "is_tentative": false,
+          "official_url": "https://aeee.amrita.edu/"
+        },
+        {
+          "id": "aeee-exam",
+          "title": "Exam",
+          "start": "2027-04-15",
+          "end": "2027-05-07",
+          "is_tentative": true,
+          "official_url": "https://aeee.amrita.edu/"
+        },
+        {
+          "id": "aeee-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://aeee.amrita.edu/"
+        },
+        {
+          "id": "aeee-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://aeee.amrita.edu/"
+        }
+      ]
+    },
+    {
+      "id": "met",
+      "name": "MET 2027 (Manipal)",
+      "body": "Manipal Academy of Higher Education (MAHE)",
+      "link": "https://manipal.edu/",
+      "checkUrl": "https://manipal.edu/",
+      "milestones": [
+        {
+          "id": "met-reg",
+          "title": "Registration",
+          "start": "2026-10-19",
+          "end": "2027-03-15",
+          "is_tentative": false,
+          "official_url": "https://manipal.edu/"
+        },
+        {
+          "id": "met-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://manipal.edu/"
+        },
+        {
+          "id": "met-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://manipal.edu/"
+        }
+      ]
+    },
+    {
+      "id": "keam",
+      "name": "KEAM 2027 (Kerala)",
+      "body": "Commissioner for Entrance Examinations (CEE), Kerala",
+      "link": "https://cee.kerala.gov.in/",
+      "checkUrl": "https://cee.kerala.gov.in/",
+      "milestones": [
+        {
+          "id": "keam-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cee.kerala.gov.in/"
+        },
+        {
+          "id": "keam-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://cee.kerala.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "tnea",
+      "name": "TNEA 2027 (Tamil Nadu, no exam)",
+      "body": "Directorate of Technical Education, Tamil Nadu",
+      "link": "https://www.tneaonline.org/",
+      "checkUrl": "https://www.tneaonline.org/",
+      "milestones": [
+        {
+          "id": "tnea-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.tneaonline.org/"
+        },
+        {
+          "id": "tnea-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.tneaonline.org/"
+        }
+      ]
+    },
+    {
+      "id": "gujcet",
+      "name": "GUJCET 2027",
+      "body": "Gujarat Secondary and Higher Secondary Education Board",
+      "link": "https://gujcet.gseb.org/",
+      "checkUrl": "https://gujcet.gseb.org/",
+      "milestones": [
+        {
+          "id": "gujcet-reg",
+          "title": "Registration",
+          "start": "2026-12-16",
+          "end": "2026-12-30",
+          "is_tentative": false,
+          "official_url": "https://gujcet.gseb.org/"
+        },
+        {
+          "id": "gujcet-exam",
+          "title": "Exam",
+          "start": "2027-03-28",
+          "end": "2027-03-28",
+          "is_tentative": false,
+          "official_url": "https://gujcet.gseb.org/"
+        },
+        {
+          "id": "gujcet-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://gujcet.gseb.org/"
+        },
+        {
+          "id": "gujcet-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://gujcet.gseb.org/"
+        }
+      ]
+    },
+    {
+      "id": "srmjeee",
+      "name": "SRMJEEE 2027",
+      "body": "SRM Institute of Science and Technology",
+      "link": "https://www.srmist.edu.in/admission-india/engineering/",
+      "checkUrl": "https://www.srmist.edu.in/admission-india/engineering/",
+      "milestones": [
+        {
+          "id": "srmjeee-reg",
+          "title": "Registration",
+          "start": "2026-11-04",
+          "end": "2027-04-02",
+          "is_tentative": false,
+          "official_url": "https://www.srmist.edu.in/admission-india/engineering/"
+        },
+        {
+          "id": "srmjeee-exam",
+          "title": "Exam",
+          "start": "2027-04-17",
+          "end": "2027-04-18",
+          "is_tentative": true,
+          "official_url": "https://www.srmist.edu.in/admission-india/engineering/"
+        },
+        {
+          "id": "srmjeee-result",
+          "title": "Result",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.srmist.edu.in/admission-india/engineering/"
+        },
+        {
+          "id": "srmjeee-counseling",
+          "title": "Counseling / Seat acceptance",
+          "start": null,
+          "end": null,
+          "is_tentative": true,
+          "official_url": "https://www.srmist.edu.in/admission-india/engineering/"
+        }
+      ]
+    }
+  ]
+}

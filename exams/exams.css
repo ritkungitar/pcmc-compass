@@ -1,0 +1,25 @@
+.exams-page { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; }
+.exams-hero { padding: 24px 0 12px; }
+.exams-hero h1 { margin: 6px 0 4px; font-size: clamp(24px, 4vw, 34px); }
+.exams-toolbar { display: grid; gap: 12px; margin-bottom: 16px; }
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-row .chip { padding: 6px 12px; border-radius: 9999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 13px; }
+.pill-row .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+html[data-theme="dark"] .pill-row .chip.active { color: #1D1D1F; background: #F5F5F7; border-color: #F5F5F7; }
+.toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.warnings { display: grid; gap: 6px; margin-bottom: 16px; }
+.warning { padding: 8px 12px; border-radius: 10px; font-size: 13px; border: 1px solid var(--line); background: var(--surface-2); }
+.warning.amber { border-color: #D97706; color: #D97706; }
+.milestone-group { margin-bottom: 20px; }
+.milestone-group h2 { font-size: 18px; margin-bottom: 8px; }
+.milestone-list { display: grid; gap: 8px; }
+.milestone-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px; display: grid; gap: 6px; }
+.milestone-card .mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.milestone-card .mtitle { font-weight: 700; }
+.milestone-card .mbadge { font-size: 11px; padding: 2px 8px; border-radius: 9999px; background: var(--brand-soft); color: var(--muted); font-variant-numeric: tabular-nums; }
+.milestone-card .mbadge.soon { background: rgba(225,29,72,0.12); color: #E11D48; }
+.milestone-card .mbadge.tentative { background: rgba(217,119,6,0.12); color: #D97706; }
+.milestone-card .mdates { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.milestone-card .mactions { display: flex; gap: 6px; flex-wrap: wrap; }
+.milestone-card .mactions button, .milestone-card .mactions a { padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; text-decoration: none; }
+.tabular { font-variant-numeric: tabular-nums; }
