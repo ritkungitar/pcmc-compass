@@ -34,22 +34,32 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css?v=16" />
   <style id="genie-inline">
-    .genie-pill{position:fixed;bottom:90px;right:16px;z-index:1000;padding:10px 16px;border-radius:9999px;border:1px solid #e5e7eb;background:#1D1D1F;color:#fff;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);}
-    .genie-pill:hover{opacity:.9;}
-    .genie-drawer{position:fixed;bottom:90px;right:16px;width:360px;max-width:calc(100vw - 32px);max-height:70vh;z-index:1001;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;}
+    .genie-pill{position:fixed;bottom:90px;right:16px;z-index:1000;padding:12px 18px;border-radius:9999px;border:none;background:#1D1D1F;color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;transition:transform .15s ease,box-shadow .15s ease;}
+    .genie-pill:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.3);}
+    .genie-drawer{position:fixed;bottom:90px;right:16px;width:400px;max-width:calc(100vw - 24px);max-height:78vh;z-index:1001;background:#fff;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;font-family:inherit;}
     .genie-drawer[hidden]{display:none;}
-    .genie-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e5e7eb;background:#1D1D1F;color:#fff;}
-    .genie-body{padding:12px 14px;overflow-y:auto;flex:1;font-size:14px;line-height:1.5;}
-    .genie-msg{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:90%;}
-    .genie-msg.bot{background:#f3f4f6;color:#111;}
-    .genie-msg.user{background:#1D1D1F;color:#fff;margin-left:auto;}
-    .genie-chip{display:inline-block;margin:4px 4px 0 0;padding:6px 10px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:13px;}
-    .genie-input-row{display:flex;gap:6px;padding:10px 14px;border-top:1px solid #e5e7eb;}
-    .genie-input{flex:1;padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;}
-    .genie-send{padding:8px 12px;border:none;border-radius:8px;background:#1D1D1F;color:#fff;cursor:pointer;}
-    .genie-reset{background:transparent;border:none;color:#fff;cursor:pointer;font-size:13px;}
-    .genie-close{background:transparent;border:none;color:#fff;cursor:pointer;font-size:18px;line-height:1;}
-    @media (max-width:480px){.genie-pill{bottom:70px;right:12px;}.genie-drawer{bottom:70px;right:8px;left:8px;width:auto;}}
+    .genie-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #e5e7eb;background:linear-gradient(135deg,#1D1D1F 0%,#2a2a2e 100%);color:#fff;}
+    .genie-body{padding:14px 16px;overflow-y:auto;flex:1;font-size:14px;line-height:1.55;background:#fafafa;}
+    .genie-msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:88%;word-wrap:break-word;}
+    .genie-msg.bot{background:#fff;color:#111;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+    .genie-msg.user{background:#1D1D1F;color:#fff;margin-left:auto;border-bottom-right-radius:4px;}
+    .genie-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;}.genie-chip{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:13px;font-weight:500;color:#1D1D1F;transition:all .15s ease;}.genie-chip:hover{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    .genie-input-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #e5e7eb;background:#fff;}
+    .genie-input{flex:1;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;outline:none;transition:border-color .15s ease;}.genie-input:focus{border-color:#1D1D1F;}
+    .genie-send{padding:10px 16px;border:none;border-radius:10px;background:#1D1D1F;color:#fff;cursor:pointer;font-weight:600;font-size:14px;}.genie-send:hover{opacity:.9;}
+    .genie-reset{background:transparent;border:none;color:#fff;cursor:pointer;font-size:13px;font-weight:500;padding:4px 8px;border-radius:6px;}.genie-reset:hover{background:rgba(255,255,255,.15);}
+    .genie-close{background:transparent;border:none;color:#fff;cursor:pointer;font-size:20px;line-height:1;padding:2px 6px;border-radius:6px;}.genie-close:hover{background:rgba(255,255,255,.15);}
+    .genie-msg.bot strong{color:#1D1D1F;}
+    .genie-msg ul{margin:6px 0 2px 18px;padding:0;}
+    .genie-msg li{margin:2px 0;}
+    .genie-actions{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;}
+    .genie-action-btn{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:#1D1D1F;transition:all .15s ease;text-align:left;}
+    .genie-action-btn:hover{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    .genie-action-btn::after{content:"→";opacity:.6;}
+    .genie-quickstart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0;}
+    .genie-quickstart button{padding:10px 8px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#1D1D1F;text-align:center;transition:all .15s ease;}
+    .genie-quickstart button:hover{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+    @media (max-width:480px){.genie-pill{bottom:70px;right:12px;padding:10px 14px;}.genie-drawer{bottom:70px;right:8px;left:8px;width:auto;max-height:72vh;}}
   </style>
 </head>
 <body>
@@ -951,7 +961,7 @@
   <script src="bugcatcher.js?v=1"></script>
 
   <!-- Compass Genie -->
-  <button id="genie-pill" class="genie-pill" type="button" aria-label="Compass Genie">🧞 Genie</button>
+  <button id="genie-pill" class="genie-pill" type="button" aria-label="Compass Genie"><span class="genie-emoji">🧞</span> Genie</button>
   <div id="genie-drawer" class="genie-drawer" hidden>
     <div class="genie-head">
       <strong>Compass Genie</strong>
@@ -966,7 +976,7 @@
       <button id="genie-send" class="genie-send" type="button">Send</button>
     </div>
   </div>
-  <script type="module" src="genie.js?v=9"></script>
+  <script type="module" src="genie.js?v=10"></script>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script>
     (function () {

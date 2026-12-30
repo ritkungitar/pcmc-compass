@@ -36,12 +36,40 @@ function loadChat() {
   } catch (e) {}
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function formatBotText(text) {
+  const lines = String(text).split(/\n/);
+  let html = "";
+  let inList = false;
+  lines.forEach((raw) => {
+    const line = raw.trim();
+    if (!line) { if (inList) { html += "</ul>"; inList = false; } return; }
+    if (/^[-•*]\s+/.test(line)) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += "<li>" + escapeHtml(line.replace(/^[-•*]\s+/, "")) + "</li>";
+      return;
+    }
+    if (inList) { html += "</ul>"; inList = false; }
+    // bold **text**
+    let safe = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    html += "<p>" + safe + "</p>";
+  });
+  if (inList) html += "</ul>";
+  return html || escapeHtml(text);
+}
+
 function addMsg(text, role, chips, actions) {
   const body = el("genie-body");
   if (!body) return;
   const div = document.createElement("div");
   div.className = "genie-msg " + (role === "user" ? "user" : "bot");
-  div.textContent = text;
+  if (role === "user") {
+    div.textContent = text;
+  } else {
+    div.innerHTML = formatBotText(text);
+  }
   body.appendChild(div);
   if (chips && chips.length) {
     const chipWrap = document.createElement("div");
