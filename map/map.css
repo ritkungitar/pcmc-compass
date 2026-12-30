@@ -1,4 +1,6 @@
 .map-page { max-width: 1280px; margin: 0 auto; padding: 0 16px 40px; }
+.back-link { display: inline-block; margin-bottom: 8px; color: var(--accent, #7c5cff); text-decoration: none; font-size: 14px; }
+.back-link:hover { text-decoration: underline; }
 .map-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 12px; }
 .map-hero h1 { margin: 6px 0 4px; font-size: clamp(24px, 4vw, 34px); }
 .map-search input { width: min(320px, 90vw); padding: 10px 12px; border: 1px solid var(--border, #d7dddf); border-radius: 10px; font: inherit; }

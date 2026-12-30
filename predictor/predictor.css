@@ -1,3 +1,8 @@
+.back-link { display: inline-block; margin-bottom: 8px; color: var(--accent, #7c5cff); text-decoration: none; font-size: 14px; }
+.back-link:hover { text-decoration: underline; }
+.pred-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.pred-chips .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border, #d7dddf); background: transparent; color: inherit; cursor: pointer; font-size: 13px; }
+.pred-chips .chip.active { background: var(--accent, #7c5cff); color: #fff; border-color: var(--accent, #7c5cff); }
 .pred-page { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; }
 .pred-hero { padding: 24px 0 12px; }
 .pred-hero h1 { margin: 6px 0 4px; font-size: clamp(24px, 4vw, 34px); }

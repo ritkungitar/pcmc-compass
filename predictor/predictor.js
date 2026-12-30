@@ -22,7 +22,8 @@ function toast(message, kind = "info") {
 }
 
 let colleges = [];
-let lastResult = null; // { exam, score, cat, state, items: [{college, chance}] }
+let lastResult = null;
+let chanceFilter = "all"; // { exam, score, cat, state, items: [{college, chance}] }
 
 function hash01(str) {
   let h = 2166136261;
@@ -323,13 +324,18 @@ function renderSummary() {
 function renderList() {
   if (!lastResult) return;
   const container = $("#pred-list");
-  container.innerHTML = lastResult.items.map((it) => {
+  const filtered = chanceFilter === "all" ? lastResult.items : lastResult.items.filter((it) => it.chance.label.toLowerCase() === chanceFilter);
+  container.innerHTML = filtered.map((it) => {
     const c = it.college;
     const ch = it.chance;
+    const cfg = PRED_EXAMS[lastResult.exam];
+    const req = ch.req;
+    const cutoffText = req != null ? (cfg.higherBetter ? `Needs ~${req} ${cfg.unit}` : `Needs rank ~${req}`) : "";
     return `<article class="pred-card">
       <div class="pname">${esc(c.name)}</div>
       <div class="pmeta">${esc(c.city)}, ${esc(c.state)} · ${esc(c.cat)} · ${esc(c.type)}</div>
       <div class="prow"><span>Chance</span><span class="chance ${ch.tone}">${esc(ch.label)}</span></div>
+      ${cutoffText ? `<div class="prow"><span>Cutoff</span><span class="muted">${esc(cutoffText)}</span></div>` : ""}
       <div class="prow"><span>Fee/yr</span><span>${esc(feeText(c))}</span></div>
       <div class="prow"><span>Exams</span><span>${esc((c.exams || []).join(", "))}</span></div>
       <div class="pactions">
@@ -339,7 +345,7 @@ function renderList() {
     </article>`;
   }).join("");
 
-  $("#pred-count").textContent = `${lastResult.items.length} colleges · ${t("predSortedBy")}`;
+  $("#pred-count").textContent = `${filtered.length} of ${lastResult.items.length} colleges · ${t("predSortedBy")}`;
 
   container.querySelectorAll("[data-save]").forEach((btn) => {
     btn.addEventListener("click", () => toggleSave(btn.dataset.save));
@@ -489,6 +495,15 @@ async function init() {
   $("#pred-save-all").addEventListener("click", saveAll);
   $("#pred-export").addEventListener("click", exportCsv);
   $("#pred-share").addEventListener("click", shareResult);
+
+  document.querySelectorAll("#pred-chips .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#pred-chips .chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      chanceFilter = btn.dataset.chance;
+      renderList();
+    });
+  });
 
   // load from URL params
   const params = new URLSearchParams(location.search);

@@ -56,6 +56,7 @@
 
   <main id="main-content" class="pred-page">
     <section class="pred-hero">
+      <a class="back-link" href="../">← Home</a>
       <h1 id="pred-title">Rank-to-college predictor</h1>
       <p class="section-lead" id="pred-sub">Enter your score. We tag each college as Safe, Target or Reach, and build a shortlist you can save or share.</p>
     </section>
@@ -94,6 +95,12 @@
     </section>
 
     <section class="pred-toolbar" id="pred-toolbar" hidden>
+      <div class="pred-chips" id="pred-chips">
+        <button class="chip active" data-chance="all" type="button">All</button>
+        <button class="chip" data-chance="safe" type="button">Safe</button>
+        <button class="chip" data-chance="target" type="button">Target</button>
+        <button class="chip" data-chance="reach" type="button">Reach</button>
+      </div>
       <span class="small muted" id="pred-count"></span>
       <div class="pred-toolbar-actions">
         <button class="btn btn-ghost btn-sm" id="pred-save-all" type="button">Save predicted colleges</button>
