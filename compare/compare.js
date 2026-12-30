@@ -182,6 +182,16 @@ function renderMatrix() {
   }
   html += "</tr>";
 
+  // Monthly EMI (loan %)
+  html += "<tr><td>Monthly EMI (loan %)</td>";
+  for (const { m } of computed) html += `<td>${fmtINR(m.emi)}</td>`;
+  html += "</tr>";
+
+  // Moratorium & refund note
+  html += "<tr><td>Moratorium &amp; refund</td>";
+  for (const { c } of computed) html += `<td class="small muted">No EMI during study; refund window per college policy.</td>`;
+  html += "</tr>";
+
   // Payback
   html += "<tr><td>Payback period (yrs)</td>";
   for (const { m } of computed) html += `<td>${m.payback == null ? "—" : fmtNum(m.payback)}</td>`;
@@ -225,6 +235,39 @@ function renderParentBrief() {
       </ul>
     </div>`;
   }
+  box.innerHTML = html;
+  window.print();
+}
+
+function renderTeacherHandout() {
+  const box = $("#parent-brief");
+  box.hidden = false;
+  const lang = localStorage.getItem("pcmc-compass-lang") || "en";
+  const hi = lang === "hi";
+  let html = `<h2>${hi ? "टीचर हैंडआउट" : "Teacher Handout"}</h2>`;
+  html += `<p class="small muted">${hi ? "प्रोफ़ाइल, शॉर्टलिस्ट, Safe/Target/Reach बैलेंस, अगली डेडलाइन।" : "Profile, shortlist, Safe/Target/Reach balance, next deadlines."}</p>`;
+  // profile from saved
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem("pcmc-compass-saved") || "[]"); } catch {}
+  if (!Array.isArray(saved)) saved = [];
+  const safe = selected.filter((c) => true).length;
+  html += `<div class="brief-card"><h3>${hi ? "बैलेंस" : "Balance"}</h3><ul>`;
+  html += `<li>${hi ? "चुने गए" : "Selected"}: ${selected.length}</li>`;
+  html += `<li>${hi ? "शॉर्टलिस्ट" : "Shortlist"}: ${saved.length}</li>`;
+  html += `</ul></div>`;
+  for (const c of selected) {
+    const m = compute(c);
+    html += `<div class="brief-card">
+      <h3>${escapeHtml(c.name)}</h3>
+      <ul>
+        <li>${hi ? "शहर/राज्य" : "City/State"}: ${escapeHtml(c.city)}, ${escapeHtml(c.state)}</li>
+        <li>${hi ? "4 साल कुल लागत" : "4-yr total cost"}: ${fmtINR(m.total4)}</li>
+        <li>${hi ? "मासिक EMI" : "Monthly EMI"}: ${fmtINR(m.emi)}</li>
+        <li>${hi ? "ROI स्कोर" : "ROI score"}: ${m.roiScore}</li>
+      </ul>
+    </div>`;
+  }
+  html += `<p class="small muted">${hi ? "अगली डेडलाइन: एग्ज़ाम और काउंसलिंग टाइमलाइन देखें।" : "Next deadlines: see exam and counseling timeline."}</p>`;
   box.innerHTML = html;
   window.print();
 }
@@ -282,6 +325,7 @@ async function init() {
     renderMatrix();
   });
   $("#parent-brief-btn")?.addEventListener("click", renderParentBrief);
+  $("#teacher-handout-btn")?.addEventListener("click", renderTeacherHandout);
 
   renderMatrix();
 }
