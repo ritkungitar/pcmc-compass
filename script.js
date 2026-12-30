@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=11";
+import { translate } from "./i18n.js?v=12";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -3433,6 +3433,15 @@ async function init() {
     if (!btn) return;
     const slug = btn.dataset.shareCollege;
     const url = `${location.origin}${location.pathname}${location.search}#college-${encodeURIComponent(slug)}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t("shareCollegeTitle") || "PCMC Compass college", text: t("shareCollegeText") || "College details on PCMC Compass", url });
+        toast(t("shareCopied"), "success");
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
     let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {

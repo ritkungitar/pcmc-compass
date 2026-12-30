@@ -528,11 +528,15 @@ Object.assign(STRINGS.hi, {
 Object.assign(STRINGS.en, {
   shareCollege: "Share",
   shareCopied: "Link copied. Send it to a friend.",
+  shareCollegeTitle: "College on PCMC Compass",
+  shareCollegeText: "College details from PCMC Compass.",
   shareCopyFail: "Copy this link:",
 });
 Object.assign(STRINGS.hi, {
   shareCollege: "शेयर करें",
   shareCopied: "लिंक कॉपी हो गया। दोस्त को भेजें।",
+  shareCollegeTitle: "PCMC Compass पर कॉलेज",
+  shareCollegeText: "PCMC Compass से कॉलेज की जानकारी।",
   shareCopyFail: "यह लिंक कॉपी करें:",
 });
 
