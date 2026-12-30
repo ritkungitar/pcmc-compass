@@ -346,9 +346,9 @@ function toggleSave(id) {
     obj.college = [...saved];
     obj.stream = Array.isArray(obj.stream) ? obj.stream : [];
     obj.course = Array.isArray(obj.course) ? obj.course : [];
-    localStorage.setItem(SAVED_KEY, JSON.stringify(obj));
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) {}
   } catch {
-    localStorage.setItem(SAVED_KEY, JSON.stringify({ exam: [], college: [...saved], stream: [], course: [] }));
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify({ exam: [], college: [...saved], stream: [], course: [] })); } catch (e) {}
   }
   renderMarkers();
   // update selected button label if present
@@ -370,7 +370,7 @@ function setupLangToggle() {
   btn.textContent = lang === "en" ? "हिन्दी" : "English";
   btn.addEventListener("click", () => {
     lang = lang === "en" ? "hi" : "en";
-    localStorage.setItem(LANG_KEY, lang);
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     btn.textContent = lang === "en" ? "हिन्दी" : "English";
     applyLanguage();
     renderMarkers();
@@ -397,7 +397,7 @@ function setupTheme() {
     const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("pcmc-compass-theme", next);
+    try { localStorage.setItem("pcmc-compass-theme", next); } catch (e) {}
   });
 }
 

@@ -306,7 +306,7 @@ async function run() {
       if (!Array.isArray(choices)) choices = [];
       if (choices.some((ch) => String(ch.id) === String(id))) return;
       choices.push({ id: college.id, college, exam: examLabel, branch: "", quota: "AI", note: "", chance });
-      localStorage.setItem("pcmc-compass-choices", JSON.stringify(choices));
+      try { localStorage.setItem("pcmc-compass-choices", JSON.stringify(choices)); } catch (e) {}
       btn.textContent = "Added";
     });
   });
@@ -369,14 +369,19 @@ function renderList() {
     const req = ch.req;
     const cutoffText = req != null ? (cfg.higherBetter ? `Needs ~${req} ${cfg.unit}` : `Needs rank ~${req}`) : "";
     const score = lastResult.score;
+    const hi = (localStorage.getItem("pcmc-compass-lang") || "en") === "hi";
     let why = "";
     if (req != null) {
       if (cfg.higherBetter) {
         const margin = score - req;
-        why = margin >= 0 ? `Your score is ${margin.toFixed(1)} above the estimated cutoff.` : `Your score is ${Math.abs(margin).toFixed(1)} below the estimated cutoff.`;
+        why = margin >= 0
+          ? (hi ? `आपका स्कोर अनुमानित कटऑफ से ${margin.toFixed(1)} अधिक है।` : `Your score is ${margin.toFixed(1)} above the estimated cutoff.`)
+          : (hi ? `आपका स्कोर अनुमानित कटऑफ से ${Math.abs(margin).toFixed(1)} कम है।` : `Your score is ${Math.abs(margin).toFixed(1)} below the estimated cutoff.`);
       } else {
         const ratio = score / req;
-        why = ratio <= 1 ? `Your rank is within the estimated cutoff.` : `Your rank is above the estimated cutoff.`;
+        why = ratio <= 1
+          ? (hi ? `आपका रैंक अनुमानित कटऑफ के भीतर है।` : `Your rank is within the estimated cutoff.`)
+          : (hi ? `आपका रैंक अनुमानित कटऑफ से अधिक है।` : `Your rank is above the estimated cutoff.`);
       }
     }
     return `<article class="pred-card" data-college-json='${esc(JSON.stringify(c))}'>
@@ -422,7 +427,7 @@ function toggleSave(id) {
     obj.course = Array.isArray(obj.course) ? obj.course : [];
     if (obj.college.includes(id)) obj.college = obj.college.filter((x) => x !== id);
     else obj.college.push(id);
-    localStorage.setItem(SAVED_KEY, JSON.stringify(obj));
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) {}
   } catch {}
   renderList();
 }
@@ -474,7 +479,7 @@ function saveAll() {
     const set = new Set(obj.college);
     for (const it of lastResult.items) set.add(String(it.college.id));
     obj.college = [...set];
-    localStorage.setItem(SAVED_KEY, JSON.stringify(obj));
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) {}
     toast(t("predSavedDone"));
   } catch {}
 }
@@ -485,7 +490,7 @@ function setupLangToggle() {
   btn.textContent = lang === "en" ? "हिन्दी" : "English";
   btn.addEventListener("click", () => {
     lang = lang === "en" ? "hi" : "en";
-    localStorage.setItem(LANG_KEY, lang);
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     btn.textContent = lang === "en" ? "हिन्दी" : "English";
     applyLanguage();
     if (lastResult) renderSummary();
@@ -505,7 +510,7 @@ function setupTheme() {
     const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("pcmc-compass-theme", next);
+    try { localStorage.setItem("pcmc-compass-theme", next); } catch (e) {}
   });
 }
 

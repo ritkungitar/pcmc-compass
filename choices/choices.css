@@ -40,3 +40,8 @@
 .import-row select { flex: 1 1 auto; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--surface); color: var(--ink); }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
 @media (max-width: 640px) { .choice-fields { grid-template-columns: 1fr; } }
+
+@media print {
+  .topbar, .ambient, footer, .howto-strip, #legend-bar { display: none !important; }
+  .balance-meter, .warnings { display: none !important; }
+}

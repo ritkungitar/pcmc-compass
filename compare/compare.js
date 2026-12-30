@@ -280,7 +280,7 @@ function setupTheme() {
     const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("pcmc-compass-theme", next);
+    try { localStorage.setItem("pcmc-compass-theme", next); } catch (e) {}
   });
 }
 

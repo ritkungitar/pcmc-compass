@@ -4,7 +4,7 @@
   function get() {
     try { const raw = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(raw) ? raw : []; } catch { return []; }
   }
-  function set(list) { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 4))); updateDock(); }
+  function set(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 4))); } catch (e) {} updateDock(); }
   function has(id) { return get().some((c) => String(c.id) === String(id)); }
   function toggle(college) {
     const list = get();

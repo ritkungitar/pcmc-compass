@@ -39,3 +39,10 @@ html[data-theme="dark"] .compare-toggle-btn.is-on { color: #1D1D1F; background: 
   .compare-table td { border-bottom: 1px solid var(--line); }
   .compare-table td:first-child { position: static; }
 }
+
+@media print {
+  .topbar, .ambient, footer, .howto-strip, #legend-bar { display: none !important; }
+  #compare-matrix-wrap, #compare-empty, .compare-controls { display: none !important; }
+  #parent-brief { display: block !important; }
+  #parent-brief .brief-card { break-inside: avoid; page-break-inside: avoid; }
+}
