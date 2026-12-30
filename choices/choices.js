@@ -236,8 +236,20 @@ function copyShareUrl() {
   }).catch(() => { prompt("Copy this URL:", url); });
 }
 
+function setupTheme() {
+  const btn = document.querySelector("#theme-toggle");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("pcmc-compass-theme", next);
+  });
+}
+
 // init
 async function init() {
+  setupTheme();
   await loadColleges();
   loadChoices();
   // resolve college objects

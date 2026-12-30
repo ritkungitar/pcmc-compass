@@ -212,7 +212,19 @@ function render() {
   renderGroups();
 }
 
+function setupTheme() {
+  const btn = document.querySelector("#theme-toggle");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("pcmc-compass-theme", next);
+  });
+}
+
 async function init() {
+  setupTheme();
   const res = await fetch(DATA_URL);
   data = await res.json();
   loadSelected();

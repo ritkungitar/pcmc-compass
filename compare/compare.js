@@ -98,7 +98,7 @@ function compute(c) {
   const n = 84;
   const emi = loanAmt > 0 ? (loanAmt * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : 0;
   const payback = pk.val > 0 ? total4 / pk.val : null;
-  const roiScore = pk.val > 0 ? Math.min(100, Math.round((pk.val / (total4 / 4)) * 10)) : 0;
+  const roiScore = (pk.val > 0 && total4 > 0) ? Math.min(100, Math.round((pk.val / (total4 / 4)) * 10)) : 0;
   const estFlags = [];
   if (tu.est) estFlags.push("tuition");
   if (ho.est) estFlags.push("hostel");
@@ -230,10 +230,19 @@ function renderParentBrief() {
 }
 
 // init
+function setupTheme() {
+  const btn = document.querySelector("#theme-toggle");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("pcmc-compass-theme", next);
+  });
+}
+
 async function init() {
-  // lang/theme toggles are handled by global script? compare page loads i18n.js. Setup minimal.
-  try { if (window.setupLangToggle) window.setupLangToggle(); } catch {}
-  try { if (window.setupTheme) window.setupTheme(); } catch {}
+  setupTheme();
   await loadColleges();
 
   // read ids
