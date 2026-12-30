@@ -1,34 +1,58 @@
-/* PCMC Compass — education loan affiliate partners (placeholder config).
-   Replace the placeholder names and URLs before going live.
-   Every partner shown on /finance/ must carry the "Sponsored / Affiliate Partner" badge. */
+/* PCMC Compass — official bank education-loan pages.
+   These are NOT sponsored listings. PCMC Compass takes no fee and is not a lender.
+   Always compare offers and read the official terms before you sign. */
 
 export const AFFILIATES = {
   loanPartners: [
     {
-      id: "loan-partner-1",
-      name: "YOUR_LOAN_PARTNER_1",
-      tagline: "Compare education loan options for engineering studies (placeholder).",
-      rateText: "Interest rate: check partner site",
-      url: "YOUR_AFFILIATE_LINK_HERE",
-      badge: "Sponsored / Affiliate Partner",
+      id: "sbi-education-loan",
+      name: "State Bank of India (SBI)",
+      tagline: "Education loan for studies in India and abroad. Check eligibility, margin money and repayment terms.",
+      rateText: "Interest rate: as per SBI schedule — check the official page",
+      url: "https://sbi.co.in/web/personal-banking/loans/education-loans",
+      badge: "Official bank page",
     },
     {
-      id: "loan-partner-2",
-      name: "YOUR_LOAN_PARTNER_2",
-      tagline: "Education loan with flexible repayment (placeholder).",
-      rateText: "Interest rate: check partner site",
-      url: "YOUR_AFFILIATE_LINK_HERE",
-      badge: "Sponsored / Affiliate Partner",
+      id: "pnb-education-loan",
+      name: "Punjab National Bank (PNB)",
+      tagline: "PNB education loan schemes for higher studies, including PM-Vidyalaxmi-linked loans.",
+      rateText: "Interest rate: as per PNB schedule — check the official page",
+      url: "https://www.pnbindia.in/education-loan.html",
+      badge: "Official bank page",
     },
     {
-      id: "loan-partner-3",
-      name: "YOUR_LOAN_PARTNER_3",
-      tagline: "Loan against admission offer (placeholder).",
-      rateText: "Interest rate: check partner site",
-      url: "YOUR_AFFILIATE_LINK_HERE",
-      badge: "Sponsored / Affiliate Partner",
+      id: "bob-education-loan",
+      name: "Bank of Baroda",
+      tagline: "Baroda education loan for engineering and other professional courses.",
+      rateText: "Interest rate: as per Bank of Baroda schedule — check the official page",
+      url: "https://www.bankofbaroda.in/personal-banking/loans/education-loan",
+      badge: "Official bank page",
+    },
+    {
+      id: "canara-education-loan",
+      name: "Canara Bank",
+      tagline: "Canara Bank education loan for students of approved institutions.",
+      rateText: "Interest rate: as per Canara Bank schedule — check the official page",
+      url: "https://canarabank.com/education-loan/",
+      badge: "Official bank page",
+    },
+    {
+      id: "hdfc-education-loan",
+      name: "HDFC Bank",
+      tagline: "HDFC Bank education loan with flexible repayment options.",
+      rateText: "Interest rate: as per HDFC Bank schedule — check the official page",
+      url: "https://www.hdfcbank.com/personal/borrow/popular-loans/education-loan",
+      badge: "Official bank page",
+    },
+    {
+      id: "axis-education-loan",
+      name: "Axis Bank",
+      tagline: "Axis Bank education loan for higher studies in India and abroad.",
+      rateText: "Interest rate: as per Axis Bank schedule — check the official page",
+      url: "https://www.axisbank.com/retail/loans/education-loan",
+      badge: "Official bank page",
     },
   ],
   disclaimer:
-    "Loans shown here are paid partner listings. PCMC Compass may earn a fee if you apply through a partner link. This does not change our free college data. Compare all offers and read the official terms before you sign.",
+    "These are official bank pages, not sponsored listings. PCMC Compass takes no fee and is not a lender. Compare all offers and read the official terms before you sign.",
 };

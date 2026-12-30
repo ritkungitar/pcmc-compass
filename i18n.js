@@ -531,3 +531,7 @@ Object.assign(STRINGS.hi, {
   shareCopied: "लिंक कॉपी हो गया। दोस्त को भेजें।",
   shareCopyFail: "यह लिंक कॉपी करें:",
 });
+
+// Pass 8: address label on college cards
+Object.assign(STRINGS.en, { addressLabel: "Address" });
+Object.assign(STRINGS.hi, { addressLabel: "पता" });

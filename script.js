@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=9";
+import { translate } from "./i18n.js?v=10";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -1165,6 +1165,9 @@ function collegeCardHtml(c) {
   const uniLine = uniClean
     ? `<p class="college-extra small muted"><strong>${esc(t("universityLabel"))}:</strong> ${esc(uniClean)}</p>`
     : "";
+  const addressLine = c.address
+    ? `<p class="college-extra small muted"><strong>${esc(t("addressLabel"))}:</strong> ${esc(c.address)}</p>`
+    : "";
   const noLinkLine = c.link ? "" : `<p class="college-extra small muted">${esc(t("noLinkNote"))}</p>`;
   const sourceLine = c.isCurated
     ? `<p class="college-extra college-source small muted">${esc(t("curatedSource"))}</p>`
@@ -1192,7 +1195,7 @@ function collegeCardHtml(c) {
         </div>
         <p class="college-loc">${esc(c.city)}${c.city && c.state ? ", " : ""}${esc(c.state)}${c.type ? ` · ${esc(c.type === "Government" ? "Government" : c.type === "Private" ? "Private" : c.type)}` : ""}</p>
         <div class="college-facts">${facts}</div>
-        ${courseLine}${uniLine}${noLinkLine}
+        ${courseLine}${uniLine}${addressLine}${noLinkLine}
         <div class="college-streams">${streamTags}${extraTags}</div>
         ${c.note ? `<p class="college-note">${esc(c.note)}</p>` : ""}
         <div class="college-foot">
