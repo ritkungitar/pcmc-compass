@@ -22,6 +22,7 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="stylesheet" href="../styles.css?v=10" />
   <style>
     .util-wrap { width: min(980px, calc(100% - 32px)); margin: 26px auto 40px; display: grid; gap: 22px; }
@@ -95,6 +96,32 @@
       </div>
     </section>
 
+    <section aria-labelledby="emi-title">
+      <h2 id="emi-title" data-t="emiTitle">Loan EMI calculator</h2>
+      <p class="small muted" data-t="emiSub">Estimate your monthly payment before you talk to a bank. Indicative only.</p>
+      <div class="util-card">
+        <div class="util-grid">
+          <div class="field">
+            <label data-t="emiAmountLabel">Loan amount (INR)</label>
+            <input type="number" id="emi-amount" min="0" step="1000" value="500000" />
+          </div>
+          <div class="field">
+            <label data-t="emiRateLabel">Interest rate (% per year)</label>
+            <input type="number" id="emi-rate" min="0" step="0.1" value="9.5" />
+          </div>
+          <div class="field">
+            <label data-t="emiTenureLabel">Tenure (years)</label>
+            <input type="number" id="emi-tenure" min="1" step="1" value="7" />
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="emi-calc" type="button" data-t="emiBtn">Calculate</button>
+        </div>
+        <div id="emi-result" aria-live="polite"></div>
+        <p class="small muted" data-t="emiNote">Indicative estimate only. The bank sets the real rate and charges. Read the official terms.</p>
+      </div>
+    </section>
+
     <section aria-labelledby="loans-title">
       <h2 id="loans-title" data-t="loansTitle">Compare Education Loans</h2>
       <p class="small muted" data-t="loansSub">These are official bank education-loan pages, not sponsored listings. PCMC Compass takes no fee and is not a lender. Compare every offer and read the official terms before you sign.</p>
@@ -150,6 +177,16 @@
         loanGuideBtn: "Read the guide ↗",
         loansTitle: "Compare Education Loans",
         loansSub: "These are official bank education-loan pages, not sponsored listings. PCMC Compass takes no fee and is not a lender. Compare every offer and read the official terms before you sign.",
+        emiTitle: "Loan EMI calculator",
+        emiSub: "Estimate your monthly payment before you talk to a bank. Indicative only.",
+        emiAmountLabel: "Loan amount (INR)",
+        emiRateLabel: "Interest rate (% per year)",
+        emiTenureLabel: "Tenure (years)",
+        emiBtn: "Calculate",
+        emiNote: "Indicative estimate only. The bank sets the real rate and charges. Read the official terms.",
+        emiMonthly: "Monthly EMI",
+        emiTotal: "Total amount paid",
+        emiInterest: "Total interest",
         placeholderNote: "Partner names and links are placeholders until real partners are added.",
         footerTitle: "Finance hub",
         footerNote: "PCMC Compass is not a lender or a government body. Scheme details can change. Always check official websites.",
@@ -183,6 +220,16 @@
         loanGuideBtn: "गाइड पढ़ें ↗",
         loansTitle: "शिक्षा लोन की तुलना करें",
         loansSub: "ये आधिकारिक बैंक शिक्षा लोन पेज हैं, स्पॉन्सर्ड लिस्टिंग नहीं। PCMC Compass कोई फ़ीस नहीं लेता और न लोन देता है। हर ऑफ़र तुलना करें और साइन करने से पहले आधिकारिक शर्तें पढ़ें।",
+        emiTitle: "लोन EMI कैलकुलेटर",
+        emiSub: "बैंक से बात करने से पहले अपनी मासिक किस्त का अनुमान लगाएँ। सिर्फ़ अनुमान है।",
+        emiAmountLabel: "लोन राशि (INR)",
+        emiRateLabel: "ब्याज दर (% प्रति वर्ष)",
+        emiTenureLabel: "अवधि (वर्ष)",
+        emiBtn: "गणना करें",
+        emiNote: "सिर्फ़ अनुमान। असली दर और शुल्क बैंक तय करता है। आधिकारिक शर्तें पढ़ें।",
+        emiMonthly: "मासिक EMI",
+        emiTotal: "कुल भुगतान",
+        emiInterest: "कुल ब्याज",
         placeholderNote: "असली पार्टनर जुड़ने तक नाम और लिंक प्लेसहोल्डर हैं।",
         footerTitle: "फ़ाइनेंस हब",
         footerNote: "PCMC Compass न लोन देने वाली संस्था है न सरकारी निकाय। योजना की जानकारी बदल सकती है। हमेशा आधिकारिक वेबसाइट जाँचें।",
@@ -233,7 +280,36 @@
         btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
       }
       renderLoans();
+      calculateEmi();
     }
+
+    function fmt(n) {
+      return new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 0 }).format(Math.round(n));
+    }
+    function calculateEmi() {
+      const P = parseFloat(document.getElementById("emi-amount").value) || 0;
+      const annual = parseFloat(document.getElementById("emi-rate").value) || 0;
+      const years = parseFloat(document.getElementById("emi-tenure").value) || 0;
+      const r = annual / 12 / 100;
+      const n = years * 12;
+      const out = document.getElementById("emi-result");
+      if (P <= 0 || n <= 0) { out.innerHTML = ""; return; }
+      let emi;
+      if (r === 0) emi = P / n;
+      else emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = emi * n;
+      const interest = total - P;
+      out.innerHTML =
+        '<div class="util-grid" style="margin-top:8px">' +
+        '<div class="util-card"><span class="util-badge">' + esc(t("emiMonthly")) + '</span><strong style="font-size:1.4rem">₹' + fmt(emi) + '</strong></div>' +
+        '<div class="util-card"><span class="util-badge">' + esc(t("emiTotal")) + '</span><strong style="font-size:1.4rem">₹' + fmt(total) + '</strong></div>' +
+        '<div class="util-card"><span class="util-badge">' + esc(t("emiInterest")) + '</span><strong style="font-size:1.4rem">₹' + fmt(interest) + '</strong></div>' +
+        '</div>';
+    }
+    document.getElementById("emi-calc").addEventListener("click", calculateEmi);
+    ["emi-amount", "emi-rate", "emi-tenure"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calculateEmi);
+    });
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       lang = lang === "hi" ? "en" : "hi";
