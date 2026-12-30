@@ -4,6 +4,7 @@
 .map-search input { width: min(320px, 90vw); padding: 10px 12px; border: 1px solid var(--border, #d7dddf); border-radius: 10px; font: inherit; }
 .map-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
 @media (max-width: 900px) { .map-layout { grid-template-columns: 1fr; } .map-sidebar { order: 2; } }
+@media (max-width: 640px) { .map-canvas { height: 52vh; min-height: 320px; } .map-sidebar { order: 0; padding: 12px; } .map-hero { flex-direction: column; align-items: flex-start; } }
 .map-sidebar { background: var(--surface, #fff); border: 1px solid var(--border, #d7dddf); border-radius: 14px; padding: 16px; position: sticky; top: 72px; }
 .map-sidebar-title { margin: 0 0 10px; font-size: 16px; }
 .map-field { display: block; margin-bottom: 12px; }
