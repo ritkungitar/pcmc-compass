@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=10";
+import { translate } from "./i18n.js?v=11";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -2354,6 +2354,15 @@ function setupSavedTools() {
     const code = encodeShortlist(state.saved);
     if (!code) return;
     const url = `${location.origin}${location.pathname}${location.search}#shortlist=${code}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t("savedShareTitle") || "PCMC Compass shortlist", text: t("savedShareText") || "My engineering college shortlist", url });
+        toast(t("savedShareCopied"), "success");
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
     let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
