@@ -62,7 +62,16 @@ let map, clusterLayer, aicteLayer;
 let allColleges = []; // normalized
 let filtered = [];
 let coords = {};
-let saved = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]").map(String));
+function loadSavedSet() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "{}");
+    const list = Array.isArray(raw?.college) ? raw.college : [];
+    return new Set(list.map(String));
+  } catch {
+    return new Set();
+  }
+}
+let saved = loadSavedSet();
 
 function normalizeCurated(list) {
   return list.map((c) => {
@@ -315,7 +324,6 @@ function selectCollege(c) {
     <div class="row"><strong>Exams</strong> ${exams}</div>
     <div class="actions">
       ${c.link ? `<a class="btn btn-primary btn-sm" href="${esc(c.link)}" target="_blank" rel="noopener">${t("mapOpenPage")}</a>` : ""}
-      ${c.curated ? `<a class="btn btn-ghost btn-sm" href="../colleges/${esc(c.id)}.html">${t("mapOpenPage")}</a>` : ""}
       <button class="btn btn-ghost btn-sm" id="map-save-btn" type="button">${saved.has(String(c.id)) ? t("mapSaved") : t("mapSave")}</button>
     </div>
   `;
@@ -326,7 +334,18 @@ function selectCollege(c) {
 function toggleSave(id) {
   id = String(id);
   if (saved.has(id)) saved.delete(id); else saved.add(id);
-  localStorage.setItem(SAVED_KEY, JSON.stringify([...saved]));
+  // persist in the same shape the rest of the site uses
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "{}");
+    const obj = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+    obj.exam = Array.isArray(obj.exam) ? obj.exam : [];
+    obj.college = [...saved];
+    obj.stream = Array.isArray(obj.stream) ? obj.stream : [];
+    obj.course = Array.isArray(obj.course) ? obj.course : [];
+    localStorage.setItem(SAVED_KEY, JSON.stringify(obj));
+  } catch {
+    localStorage.setItem(SAVED_KEY, JSON.stringify({ exam: [], college: [...saved], stream: [], course: [] }));
+  }
   renderMarkers();
   // update selected button label if present
   const b = $("#map-save-btn");
