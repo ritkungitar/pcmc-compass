@@ -3819,3 +3819,7 @@ html[data-theme="dark"] .chip.active {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* Skip to main content (accessibility) */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; padding: 8px 12px; background: var(--brand, #0e7a57); color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { left: 12px; top: 12px; }

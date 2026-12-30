@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <style>
     .nf-wrap { min-height: 70vh; display: grid; place-items: center; padding: 40px 16px; text-align: center; }
     .nf-card { max-width: 520px; display: grid; gap: 12px; }
@@ -29,6 +29,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="ambient" aria-hidden="true">
     <div class="ambient-grid"></div>
     <div class="ambient-glow glow-a"></div>
@@ -45,7 +46,7 @@
       <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language"></button>
     </div>
   </header>
-  <main class="nf-wrap">
+  <main id="main-content" class="nf-wrap">
     <div class="nf-card">
       <div class="nf-code">404</div>
       <h1 data-t="title">Page not found</h1>
