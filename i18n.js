@@ -500,6 +500,7 @@ Object.assign(STRINGS.en, {
   savedPrintNote: "Always check official dates and fees before you apply or pay.",
   savedShare: "Share shortlist",
   savedShareCopied: "Shortlist link copied. Open it to load these items.",
+  savedShareDone: "Shortlist shared.",
   savedShareTitle: "My PCMC Compass shortlist",
   savedShareText: "My engineering college shortlist from PCMC Compass.",
   savedSharedToast: "Shortlist loaded from the shared link.",
@@ -517,6 +518,7 @@ Object.assign(STRINGS.hi, {
   savedPrintNote: "आवेदन या भुगतान से पहले आधिकारिक तारीखें और फ़ीस ज़रूर जाँचें।",
   savedShare: "शॉर्टलिस्ट शेयर करें",
   savedShareCopied: "शॉर्टलिस्ट लिंक कॉपी हो गया। इसे खोलने पर ये आइटम लोड होंगे।",
+  savedShareDone: "शॉर्टलिस्ट शेयर हो गई।",
   savedShareTitle: "मेरी PCMC Compass शॉर्टलिस्ट",
   savedShareText: "PCMC Compass से मेरी इंजीनियरिंग कॉलेज शॉर्टलिस्ट।",
   savedSharedToast: "शेयर किए लिंक से शॉर्टलिस्ट लोड हो गई।",
@@ -528,6 +530,7 @@ Object.assign(STRINGS.hi, {
 Object.assign(STRINGS.en, {
   shareCollege: "Share",
   shareCopied: "Link copied. Send it to a friend.",
+  shareDone: "Link shared.",
   shareCollegeTitle: "College on PCMC Compass",
   shareCollegeText: "College details from PCMC Compass.",
   shareCopyFail: "Copy this link:",
@@ -535,6 +538,7 @@ Object.assign(STRINGS.en, {
 Object.assign(STRINGS.hi, {
   shareCollege: "शेयर करें",
   shareCopied: "लिंक कॉपी हो गया। दोस्त को भेजें।",
+  shareDone: "लिंक शेयर हो गया।",
   shareCollegeTitle: "PCMC Compass पर कॉलेज",
   shareCollegeText: "PCMC Compass से कॉलेज की जानकारी।",
   shareCopyFail: "यह लिंक कॉपी करें:",

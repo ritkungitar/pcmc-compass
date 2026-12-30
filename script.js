@@ -8,7 +8,7 @@ import {
   dayOf,
   diffDays,
 } from "./status.js?v=9";
-import { translate } from "./i18n.js?v=12";
+import { translate } from "./i18n.js?v=13";
 
 /* ============================================================
    API KEYS — fill these before deploying to your domain
@@ -2357,7 +2357,7 @@ function setupSavedTools() {
     if (navigator.share) {
       try {
         await navigator.share({ title: t("savedShareTitle") || "PCMC Compass shortlist", text: t("savedShareText") || "My engineering college shortlist", url });
-        toast(t("savedShareCopied"), "success");
+        toast(t("savedShareDone"), "success");
       } catch (e) {
         /* user cancelled or share failed; do not fall back to copying */
       }
@@ -3436,7 +3436,7 @@ async function init() {
     if (navigator.share) {
       try {
         await navigator.share({ title: t("shareCollegeTitle") || "PCMC Compass college", text: t("shareCollegeText") || "College details on PCMC Compass", url });
-        toast(t("shareCopied"), "success");
+        toast(t("shareDone"), "success");
       } catch (e) {
         /* user cancelled or share failed; do not fall back to copying */
       }
