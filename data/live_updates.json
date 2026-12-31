@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastChecked": "2026-12-30T17:59:43+05:30",
+    "lastChecked": "2026-12-31T05:54:27+05:30",
     "source": "Official exam portals",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "note": "Circulars are collected from official exam portals. Always open the official link before you pay a fee or act on a date.",
     "portalsReachable": 3,
     "portalsTotal": 6
@@ -13,42 +13,42 @@
       "name": "NTA — JEE Main",
       "url": "https://jeemain.nta.nic.in/",
       "status": "unreachable",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     },
     {
       "id": "josaa",
       "name": "JoSAA",
       "url": "https://josaa.nic.in/",
       "status": "ok",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     },
     {
       "id": "bitsat",
       "name": "BITSAT — BITS Pilani",
       "url": "https://admissions.bits-pilani.ac.in/",
       "status": "unreachable",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     },
     {
       "id": "kea-kcet",
       "name": "KEA — KCET",
       "url": "https://cetonline.karnataka.gov.in/kea/",
       "status": "unreachable",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     },
     {
       "id": "comedk",
       "name": "COMEDK UGET",
       "url": "https://www.comedk.org/",
       "status": "ok",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     },
     {
       "id": "viteee",
       "name": "VITEEE",
       "url": "https://viteee.vit.ac.in/",
       "status": "ok",
-      "lastChecked": "2026-12-30T17:59:43+05:30"
+      "lastChecked": "2026-12-31T05:54:27+05:30"
     }
   ],
   "circulars": [
