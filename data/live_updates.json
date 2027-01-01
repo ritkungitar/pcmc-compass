@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastChecked": "2026-12-31T18:02:47+05:30",
+    "lastChecked": "2027-01-01T05:54:36+05:30",
     "source": "Official exam portals",
-    "verified": "2026-12-31",
+    "verified": "2027-01-01",
     "note": "Circulars are collected from official exam portals. Always open the official link before you pay a fee or act on a date.",
     "portalsReachable": 3,
     "portalsTotal": 6
@@ -13,42 +13,42 @@
       "name": "NTA — JEE Main",
       "url": "https://jeemain.nta.nic.in/",
       "status": "unreachable",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     },
     {
       "id": "josaa",
       "name": "JoSAA",
       "url": "https://josaa.nic.in/",
       "status": "ok",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     },
     {
       "id": "bitsat",
       "name": "BITSAT — BITS Pilani",
       "url": "https://admissions.bits-pilani.ac.in/",
       "status": "unreachable",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     },
     {
       "id": "kea-kcet",
       "name": "KEA — KCET",
       "url": "https://cetonline.karnataka.gov.in/kea/",
       "status": "unreachable",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     },
     {
       "id": "comedk",
       "name": "COMEDK UGET",
       "url": "https://www.comedk.org/",
       "status": "ok",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     },
     {
       "id": "viteee",
       "name": "VITEEE",
       "url": "https://viteee.vit.ac.in/",
       "status": "ok",
-      "lastChecked": "2026-12-31T18:02:47+05:30"
+      "lastChecked": "2027-01-01T05:54:36+05:30"
     }
   ],
   "circulars": [
@@ -57,24 +57,6 @@
       "portal": "COMEDK",
       "title": "Click Here for Notification of COMEDK UGET 2027 Exam Date",
       "url": "https://www.comedk.org/uploads/Notification-of-UG-Entrance-Test-Date.pdf",
-      "date": "2026-12-29",
-      "verified": false,
-      "source": "scraper"
-    },
-    {
-      "id": "scrape-4480224db28b",
-      "portal": "JoSAA",
-      "title": "Joint Seat Allocation Authority Admission and eCounselling Services for Session 2026",
-      "url": "https://josaa.nic.in",
-      "date": "2026-12-29",
-      "verified": false,
-      "source": "scraper"
-    },
-    {
-      "id": "scrape-ad9b3f249ded",
-      "portal": "JoSAA",
-      "title": "Round 5 Seat Allocation Result for JoSAA 2026 has been announced.",
-      "url": "https://josaa.nic.in/round-5-seat-allocation-result-for-josaa-2026-has-been-announced/",
       "date": "2026-12-29",
       "verified": false,
       "source": "scraper"
@@ -89,37 +71,10 @@
       "source": "scraper"
     },
     {
-      "id": "scrape-829719df430a",
-      "portal": "JoSAA",
-      "title": "JoSAA Schedule 2026",
-      "url": "https://josaa.nic.in/document/josaa-schedule-2026/",
-      "date": "2026-12-29",
-      "verified": false,
-      "source": "scraper"
-    },
-    {
       "id": "scrape-9f45a83d27f7",
       "portal": "JoSAA",
       "title": "Install “ Sandes “ to get counselling related messages.",
       "url": "https://play.google.com/store/apps/details?id=in.nic.gimkerala&hl=en_IN&gl=US",
-      "date": "2026-12-29",
-      "verified": false,
-      "source": "scraper"
-    },
-    {
-      "id": "scrape-6daa0cce5924",
-      "portal": "COMEDK",
-      "title": "About UGET and Notification 2026",
-      "url": "https://www.comedk.org/about-uget-and-notification-2026",
-      "date": "2026-12-29",
-      "verified": false,
-      "source": "scraper"
-    },
-    {
-      "id": "scrape-82ea7adf89a1",
-      "portal": "COMEDK",
-      "title": "UGET 2026 Counselling",
-      "url": "https://www.comedk.org/counselling-document-2026",
       "date": "2026-12-29",
       "verified": false,
       "source": "scraper"
