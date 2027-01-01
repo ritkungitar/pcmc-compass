@@ -107,7 +107,8 @@
         <div class="util-grid">
           <div class="field">
             <label data-t="emiAmountLabel">Loan amount (INR)</label>
-            <input type="number" id="emi-amount" min="0" step="1000" value="500000" />
+            <input type="number" id="emi-amount" min="0" max="9999999999" step="1000" value="500000" inputmode="numeric" />
+            <p class="small" id="emi-amount-warn" aria-live="polite" hidden style="color:#b42318;margin:6px 0 0"></p>
           </div>
           <div class="field">
             <label data-t="emiRateLabel">Interest rate (% per year)</label>
@@ -186,6 +187,7 @@
         emiTitle: "Loan EMI calculator",
         emiSub: "Estimate your monthly payment before you talk to a bank. Indicative only.",
         emiAmountLabel: "Loan amount (INR)",
+        emiAmountWarn: "We get it, you are rich. But we can not show your whole wealth here. The loan amount can have at most 10 digits (up to ₹9,99,99,99,999).",
         emiRateLabel: "Interest rate (% per year)",
         emiTenureLabel: "Tenure (years)",
         emiBtn: "Calculate",
@@ -229,6 +231,7 @@
         emiTitle: "लोन EMI कैलकुलेटर",
         emiSub: "बैंक से बात करने से पहले अपनी मासिक किस्त का अनुमान लगाएँ। सिर्फ़ अनुमान है।",
         emiAmountLabel: "लोन राशि (INR)",
+        emiAmountWarn: "समझ गए, आप अमीर हैं। पर हम आपकी पूरी दौलत यहाँ नहीं दिखा सकते। लोन राशि में ज़्यादा से ज़्यादा 10 अंक हो सकते हैं (₹9,99,99,99,999 तक)।",
         emiRateLabel: "ब्याज दर (% प्रति वर्ष)",
         emiTenureLabel: "अवधि (वर्ष)",
         emiBtn: "गणना करें",
@@ -286,11 +289,27 @@
         btn.setAttribute("aria-label", lang === "en" ? "Switch language to Hindi" : "भाषा अंग्रेज़ी में बदलें");
       }
       renderLoans();
+      const warn = document.getElementById("emi-amount-warn");
+      if (warn && !warn.hidden) warn.textContent = t("emiAmountWarn");
       calculateEmi();
     }
 
     function fmt(n) {
       return new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 0 }).format(Math.round(n));
+    }
+    function sanitizeAmount() {
+      const el = document.getElementById("emi-amount");
+      const warn = document.getElementById("emi-amount-warn");
+      const raw = el.value || "";
+      const digits = raw.replace(/\D/g, "");
+      const tooBig = digits.length > 10 || /[eE]/.test(raw);
+      if (tooBig) {
+        el.value = digits.slice(0, 10);
+        if (warn) { warn.textContent = t("emiAmountWarn"); warn.hidden = false; }
+      } else if (warn && !warn.hidden) {
+        warn.hidden = true;
+        warn.textContent = "";
+      }
     }
     function calculateEmi() {
       const P = parseFloat(document.getElementById("emi-amount").value) || 0;
@@ -314,7 +333,10 @@
     }
     document.getElementById("emi-calc").addEventListener("click", calculateEmi);
     ["emi-amount", "emi-rate", "emi-tenure"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", calculateEmi);
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "emi-amount") sanitizeAmount();
+        calculateEmi();
+      });
     });
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
